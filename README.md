@@ -9,12 +9,12 @@
 2. **Authentication → Sign In / Providers → Email**: *Confirm email* **ausschalten**.
    *Allow new users to sign up* kann ebenfalls aus – Registrierung läuft nur über Einladungscodes.
 
-### 2. Werte in GitHub hinterlegen
+### 2. Secrets in GitHub hinterlegen
+URL und publishable Key stehen bereits in `src/lib/config.ts` (öffentlich, das ist so gedacht).
 Im Repo unter **Settings → Secrets and variables → Actions**:
 
 | Art | Name | Woher |
 |---|---|---|
-| Variable | `SUPABASE_ANON_KEY` | dort: *anon public* bzw. *publishable* Key |
 | Secret | `SUPABASE_DB_PASSWORD` | Datenbank-Passwort aus Schritt 1 |
 | Secret | `SUPABASE_ACCESS_TOKEN` | supabase.com → Account → Access Tokens → *Generate new token* |
 

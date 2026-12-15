@@ -2,7 +2,7 @@
 // im Frontend zu stehen – geschützt werden die Daten über Row-Level-Security in der Datenbank.
 // NIEMALS den service_role / secret Key hier eintragen!
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL || 'https://fbtqsqvkblgofwwpdvva.supabase.co'
-export const SUPABASE_ANON_KEY: string = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
+export const SUPABASE_ANON_KEY: string = import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_Y_Ql3SK2RBOPjpPXCjlRWw_JTpG6D4u'
 
 export const isConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
 
