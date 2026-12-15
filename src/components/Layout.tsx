@@ -4,6 +4,7 @@ import { Logo } from './Logo'
 const nav = [
   { to: '/', label: 'Start', icon: '🏠', end: true },
   { to: '/entdecken', label: 'Entdecken', icon: '🧭', end: false },
+  { to: '/kalender', label: 'Kalender', icon: '📅', end: false },
   { to: '/einstellungen', label: 'Einstellungen', icon: '⚙️', end: false },
 ]
 

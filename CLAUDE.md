@@ -27,10 +27,11 @@ public/content/          ← ALLE Lerninhalte (JSON). Format: CONTENT.md
   sprachen/chinesisch/einheiten/<id>.json  ← Lernpfad-Einheiten (Wörter, Sätze, Zeichen)
 scripts/validate-content.mjs  ← prüft Inhalte, läuft vor jedem Build
 src/
-  pages/                 ← Seiten (Home, Entdecken, LernfeldSeite, KursSeite, LektionSeite, Wiederholen, PfadSitzung, Einstellungen, Login, Register)
+  pages/                 ← Seiten (Home, Entdecken, LernfeldSeite, KursSeite, LektionSeite, Wiederholen, PfadSitzung, Kalender, Einstellungen, Login, Register)
   components/            ← Karteikarten (Spaced Repetition), Quiz, Markdown, Layout, Logo
   components/pfad/       ← Lernpfad: PfadUebersicht (geschwungener Pfad), Uebungen (alle Übungstypen), Hanzi (Pinyin über Zeichen)
-  lib/                   ← content.ts (Typen + Laden), srs.ts (Wiederholungsplan), auth.tsx, supabase.ts, config.ts, theme.ts, speech.ts (Vorlesen + Spracherkennung)
+  lib/                   ← content.ts (Typen + Laden), srs.ts (Wiederholungsplan), auth.tsx, supabase.ts, config.ts, theme.ts, speech.ts (Vorlesen + Spracherkennung),
+                           aktivitaet.ts (Lernzeit-Erfassung für den Kalender: useLernzeit, Login-Tage)
   lib/pfad/              ← typen.ts, generator.ts (Pfad + Übungen erzeugen), fortschritt.ts (XP, Serie, Sync), pinyin.ts, daten.ts
   styles.css             ← komplettes Design, CSS-Variablen für Tag/Nacht
 supabase/migrations/     ← Datenbankschema (nur neue Dateien anlegen, nie alte ändern)
@@ -56,7 +57,8 @@ supabase/functions/      ← Edge Functions (register = Registrierung mit Einlad
    bekommt RLS **und** ausdrückliche `grant`s (neue Supabase-Projekte vergeben keine Rechte automatisch).
 8. **Login:** nur Benutzername + Passwort (intern `<name>@users.brainguide.app`, keine Mails). Registrierung nur
    über die Edge Function `register` mit Einladungscode.
-9. **Design:** schlicht, modern, Akzent `#E63946`, Tag-/Nachtmodus. Neue UI nutzt die vorhandenen Klassen
+9. **Supabase-Abfragen** starten erst mit `await`/`.then()` – ein `void supabase.from(...)…` ohne `.then()` sendet nichts.
+10. **Design:** schlicht, modern, Akzent `#E63946`, Tag-/Nachtmodus. Neue UI nutzt die vorhandenen Klassen
    (`card`, `btn`, `btn primary`, `grid`, `list`, `muted`, `segmented` …) aus `src/styles.css`.
 
 ## Stand & Fahrplan
@@ -67,5 +69,7 @@ supabase/functions/      ← Edge Functions (register = Registrierung mit Einlad
 - ✅ Chinesisch-Lernpfad: 12 Einheiten (Töne bis Redewendungen), endlose Meisterrunden, 8 Übungsarten, XP/Serie/
   Tagesziel, „Springen“-Test, Truhen, Karteikarten; Tabelle `pfad_fortschritt`. Neue Übungstypen: `lib/pfad/generator.ts`
   + `components/pfad/Uebungen.tsx`
-- ⏳ Phase 3: Kalender (Login-Tage, Lernzeit automatisch + manuell nachtragbar in den Einstellungen)
+- ✅ Phase 3: Kalender (`/kalender`): Login-Tage, Lerntage farblich nach Dauer, Serie, Tagesdetail (was/wie lange/
+  wie viele richtig), Lernzeit nachtragen. Tabellen `login_tage`, `lern_aktivitaet`, RPC `aktivitaet_erfassen`.
+  **Jede Lernansicht muss `useLernzeit()` aufrufen** (siehe `docs/neue-funktion.md`), sonst fehlt sie im Kalender.
 - ⏳ Phase 4: Termine/Erinnerungen pro Lernfeld, Web-Push (iPhone nur als installierte PWA), iCal-Feed

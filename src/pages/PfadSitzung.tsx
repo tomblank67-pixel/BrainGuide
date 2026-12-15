@@ -9,6 +9,7 @@ import type { Aufgabe } from '../lib/pfad/typen'
 import { kannVorlesen } from '../lib/speech'
 import { AufgabeAnzeige, type Ergebnis, type Pruefer } from '../components/pfad/Uebungen'
 import type { Hilfe } from '../components/pfad/Hanzi'
+import { useLernzeit } from '../lib/aktivitaet'
 
 const LOB = ['Super!', 'Richtig!', 'Klasse!', 'Stark!', 'Genau so!', 'Perfekt!', '太好了!', '很好!']
 
@@ -49,6 +50,8 @@ export function PfadSitzung() {
       knotenId={knotenId}
       sitzung={sitzung}
       sprache={daten!.kurs.sprache ?? 'zh-CN'}
+      feld={feld}
+      kursId={kursId}
       stand={stand}
       speichern={speichern}
       beenden={() => navigate(zurueck, { replace: true, state: { von: knotenId } })}
@@ -65,7 +68,11 @@ function Runde({
   speichern,
   beenden,
   alleIds,
+  feld,
+  kursId,
 }: {
+  feld: string
+  kursId: string
   knotenId: string
   sitzung: NonNullable<ReturnType<typeof baueSitzung>>
   sprache: string
@@ -90,6 +97,18 @@ function Runde({
   const start = useRef(Date.now())
   const wortStats = useRef<Record<string, { r: number; f: number }>>({})
   const lob = useRef(LOB[0])
+  const { aufgabe: lernAufgabe } = useLernzeit(
+    ende
+      ? null
+      : {
+          lernfeld: feld,
+          kurs: kursId,
+          bereich: sitzung.einheit.id,
+          // Alle Runden einer Einheit werden pro Tag zusammengezählt → Titel der Einheit.
+          titel: sitzung.einheit.titel,
+          art: 'pfad',
+        },
+  )
 
   const setPruefer = useCallback((p: Pruefer | null) => setPrueferState(() => p), [])
   const eintrag = schlange[pos]
@@ -104,6 +123,7 @@ function Runde({
       setErgebnis(e)
       setPrueferState(null)
       const ok = e.status !== 'falsch'
+      if (e.status !== 'neutral') lernAufgabe(ok)
       for (const w of eintrag.a.woerter) {
         const s = (wortStats.current[w] ??= { r: 0, f: 0 })
         if (ok) s.r++
@@ -124,7 +144,7 @@ function Runde({
         if (!eintrag.wiederholung) setSchlange((q) => [...q, { ...eintrag, wiederholung: true }])
       }
     },
-    [ergebnis, eintrag],
+    [ergebnis, eintrag, lernAufgabe],
   )
 
   const pruefen = useCallback(() => {

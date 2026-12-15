@@ -13,6 +13,7 @@ import { KursSeite } from './pages/KursSeite'
 import { LektionSeite } from './pages/LektionSeite'
 import { Wiederholen } from './pages/Wiederholen'
 import { PfadSitzung } from './pages/PfadSitzung'
+import { Kalender } from './pages/Kalender'
 
 function Splash({ text }: { text?: string }) {
   return (
@@ -48,6 +49,7 @@ function AppRoutes() {
         <Route path="lernfeld/:feld/:kurs" element={<KursSeite />} />
         <Route path="lernfeld/:feld/:kurs/wiederholen" element={<Wiederholen />} />
         <Route path="lernfeld/:feld/:kurs/:lektion" element={<LektionSeite />} />
+        <Route path="kalender" element={<Kalender />} />
         <Route path="einstellungen" element={<Einstellungen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

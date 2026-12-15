@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import { isConfigured, usernameToEmail } from './config'
+import { loginTagMerken } from './aktivitaet'
 
 export type Profile = { id: string; username: string; is_admin: boolean }
 
@@ -37,6 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setProfile(null)
       return
     }
+    void loginTagMerken(userId)
     supabase
       .from('profiles')
       .select('id, username, is_admin')

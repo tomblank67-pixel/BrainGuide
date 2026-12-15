@@ -4,8 +4,20 @@ import { kartenSchluessel, loadKurs, loadLektion, type Kurs, type Lektion } from
 import { Markdown } from '../components/Markdown'
 import { Karteikarten } from '../components/Karteikarten'
 import { Quiz } from '../components/Quiz'
+import { useLernzeit, type LernArt } from '../lib/aktivitaet'
 
 type Tab = 'lernen' | 'zusammenfassung' | 'karten' | 'quiz'
+
+const ART: Record<Tab, LernArt> = { lernen: 'lesen', zusammenfassung: 'lesen', karten: 'karten', quiz: 'quiz' }
+
+function tabsFuer(lektion: Lektion) {
+  const tabs: [Tab, string, string][] = []
+  if (lektion.lerntext) tabs.push(['lernen', '📖', 'Lernen'])
+  if (lektion.zusammenfassung) tabs.push(['zusammenfassung', '📝', 'Kurzfassung'])
+  if (lektion.karten?.length) tabs.push(['karten', '🃏', 'Karten'])
+  if (lektion.quiz?.length) tabs.push(['quiz', '❓', 'Quiz'])
+  return tabs
+}
 
 export function LektionSeite() {
   const { feld = '', kurs: kursId = '', lektion: lektionId = '' } = useParams()
@@ -23,15 +35,14 @@ export function LektionSeite() {
       .catch(() => setFehler(true))
   }, [feld, kursId, lektionId])
 
+  const tabs = lektion ? tabsFuer(lektion) : []
+  const tab = (tabs.find(([t]) => t === params.get('tab'))?.[0] ?? tabs[0]?.[0]) as Tab | undefined
+  const { aufgabe } = useLernzeit(
+    lektion && tab ? { lernfeld: feld, kurs: kursId, bereich: lektionId, titel: lektion.titel, art: ART[tab] } : null,
+  )
+
   if (fehler) return <p className="error">Diese Lektion gibt es (noch) nicht.</p>
   if (!kurs || !lektion) return <p className="muted">Lädt…</p>
-
-  const tabs: [Tab, string, string][] = []
-  if (lektion.lerntext) tabs.push(['lernen', '📖', 'Lernen'])
-  if (lektion.zusammenfassung) tabs.push(['zusammenfassung', '📝', 'Kurzfassung'])
-  if (lektion.karten?.length) tabs.push(['karten', '🃏', 'Karten'])
-  if (lektion.quiz?.length) tabs.push(['quiz', '❓', 'Quiz'])
-  const tab = (tabs.find(([t]) => t === params.get('tab'))?.[0] ?? tabs[0]?.[0]) as Tab | undefined
 
   const index = kurs.lektionen.findIndex((l) => l.id === lektionId)
   const naechste = kurs.lektionen[index + 1]
@@ -67,9 +78,10 @@ export function LektionSeite() {
               sprache: kurs.sprache,
             }))}
             leerText="Alle Karten dieser Lektion sind gerade gelernt."
+            onAntwort={aufgabe}
           />
         )}
-        {tab === 'quiz' && <Quiz key={lektionId} fragen={lektion.quiz!} />}
+        {tab === 'quiz' && <Quiz key={lektionId} fragen={lektion.quiz!} onAntwort={aufgabe} />}
       </div>
 
       {naechste && (

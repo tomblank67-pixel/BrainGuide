@@ -13,7 +13,7 @@ function pruefe(eingabe: string, antworten: string[]): 'richtig' | 'fast' | 'fal
   return 'falsch'
 }
 
-export function Quiz({ fragen }: { fragen: QuizFrage[] }) {
+export function Quiz({ fragen, onAntwort }: { fragen: QuizFrage[]; onAntwort?: (richtig: boolean) => void }) {
   const [index, setIndex] = useState(0)
   const [punkte, setPunkte] = useState(0)
   const [gewaehlt, setGewaehlt] = useState<number | null>(null)
@@ -57,6 +57,7 @@ export function Quiz({ fragen }: { fragen: QuizFrage[] }) {
     setGewaehlt(i)
     const ok = i === f.richtig
     setErgebnis(ok ? 'richtig' : 'falsch')
+    onAntwort?.(ok)
     if (ok) setPunkte((p) => p + 1)
   }
 
@@ -66,6 +67,7 @@ export function Quiz({ fragen }: { fragen: QuizFrage[] }) {
     if (f.typ !== 'eingabe' || !eingabe.trim()) return
     const r = pruefe(eingabe, f.antworten)
     setErgebnis(r)
+    onAntwort?.(r !== 'falsch')
     if (r !== 'falsch') setPunkte((p) => p + 1)
   }
 

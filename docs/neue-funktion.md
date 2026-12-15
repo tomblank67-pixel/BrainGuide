@@ -12,6 +12,26 @@ Für alles, was Code braucht (Kalender, Push, neuer Quiztyp, neue Seite …). Er
 - PWA über `vite-plugin-pwa` (`vite.config.ts`). Für Web-Push muss später auf `injectManifest` mit eigenem
   Service Worker umgestellt werden.
 
+## Neue Lernansicht / Übungsart → Lernkalender anschließen
+
+Jede Seite, auf der gelernt wird, ruft `useLernzeit()` aus `src/lib/aktivitaet.ts` auf. Sonst taucht die Zeit
+nicht im Kalender auf.
+
+```tsx
+const { aufgabe } = useLernzeit(
+  geladen ? { lernfeld, kurs, bereich: lektionOderEinheitId, titel: 'Anzeigename', art: 'quiz' } : null,
+)
+// bei jeder beantworteten Aufgabe:
+aufgabe(richtig)
+```
+
+- `art`: `lesen`, `karten`, `quiz`, `wiederholen`, `pfad` (neue Arten: Check-Constraint in einer **neuen** Migration
+  erweitern und `ART_ICON`/`ART_TEXT` in `src/pages/Kalender.tsx` ergänzen).
+- Den Hook **vor** frühen `return`s aufrufen (React-Hook-Regeln); `null` übergeben, solange nichts geladen ist
+  oder die Runde beendet ist.
+- Gemessen wird nur aktive Zeit (Tab sichtbar, Interaktion in den letzten 2 Minuten); gespeichert alle 30 s und beim
+  Verlassen. Einträge desselben Tages mit gleichem `lernfeld/kurs/bereich/art` werden aufaddiert.
+
 ## Datenbank-Änderung
 
 1. Neue Datei `supabase/migrations/<JJJJMMTTHHMMSS>_<name>.sql` (Zeitstempel größer als alle vorhandenen).

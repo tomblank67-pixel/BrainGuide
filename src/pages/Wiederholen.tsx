@@ -5,6 +5,7 @@ import { Karteikarten, type SitzungsKarte } from '../components/Karteikarten'
 import { ladePfad } from '../lib/pfad/daten'
 import { usePfadStand } from '../lib/pfad/fortschritt'
 import { satzText, teile } from '../lib/pfad/generator'
+import { useLernzeit } from '../lib/aktivitaet'
 
 // Wiederholt alle neuen und fälligen Karten eines ganzen Kurses.
 // Bei Lernpfad-Kursen: die Wörter aller Einheiten, die man schon begonnen hat.
@@ -13,6 +14,9 @@ export function Wiederholen() {
   const [kurs, setKurs] = useState<Kurs | null>(null)
   const [karten, setKarten] = useState<SitzungsKarte[] | null>(null)
   const { stand, geladen } = usePfadStand(`${feld}/${kursId}`)
+  const { aufgabe } = useLernzeit(
+    kurs ? { lernfeld: feld, kurs: kursId, bereich: '', titel: kurs.pfad ? 'Karteikarten' : 'Wiederholen', art: 'wiederholen' } : null,
+  )
 
   useEffect(() => {
     if (!geladen) return
@@ -53,7 +57,7 @@ export function Wiederholen() {
       <Link to={`/lernfeld/${feld}/${kursId}`} className="back">← {kurs?.titel ?? 'Zurück'}</Link>
       <h1 className="page-title">{kurs?.pfad ? '🃏 Karteikarten' : '🔁 Wiederholen'}</h1>
       {kurs?.pfad && <p className="muted">Alle Wörter deiner begonnenen Einheiten – mit Wiederholungsplan (Spaced Repetition).</p>}
-      {karten ? <Karteikarten karten={karten} praefix={`${feld}/${kursId}/`} /> : <p className="muted">Lädt…</p>}
+      {karten ? <Karteikarten karten={karten} praefix={`${feld}/${kursId}/`} onAntwort={aufgabe} /> : <p className="muted">Lädt…</p>}
     </>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { supabase } from '../lib/supabase'
 import { useTheme, type ThemeChoice } from '../lib/theme'
@@ -81,6 +82,13 @@ export function Einstellungen() {
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="card settings-section">
+        <h2>Lernzeit nachtragen</h2>
+        <p className="muted small">
+          Ohne App gelernt? Im <Link to="/kalender">Kalender</Link> auf den Tag tippen und „＋ Nachtragen“ wählen.
+        </p>
       </section>
 
       {profile?.is_admin && <Einladungen />}

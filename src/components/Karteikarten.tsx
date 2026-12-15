@@ -12,6 +12,8 @@ type Props = {
   /** true = nur fällige/neue Karten; false = alle Karten üben. */
   nurFaellige?: boolean
   leerText?: string
+  /** Wird bei jeder Bewertung aufgerufen (für den Lernkalender). */
+  onAntwort?: (richtig: boolean) => void
 }
 
 function VorlesenKnopf({ text, sprache }: { text: string; sprache?: string }) {
@@ -30,7 +32,7 @@ function VorlesenKnopf({ text, sprache }: { text: string; sprache?: string }) {
   )
 }
 
-export function Karteikarten({ karten, praefix, nurFaellige = true, leerText }: Props) {
+export function Karteikarten({ karten, praefix, nurFaellige = true, leerText, onAntwort }: Props) {
   const [staende, setStaende] = useState<Map<string, KartenStand> | null>(null)
   const [stapel, setStapel] = useState<SitzungsKarte[]>([])
   const [umgedreht, setUmgedreht] = useState(false)
@@ -77,6 +79,7 @@ export function Karteikarten({ karten, praefix, nurFaellige = true, leerText }: 
     const neu = naechsterStand(staende.get(aktuell.schluessel), aktuell.schluessel, b)
     staende.set(aktuell.schluessel, neu)
     speichereStand(neu)
+    onAntwort?.(b > 1)
     setUmgedreht(false)
     // "Nochmal" kommt in dieser Sitzung noch einmal dran.
     setStapel((s) => (b === 1 ? [...s.slice(1), s[0]] : s.slice(1)))

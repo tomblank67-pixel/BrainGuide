@@ -499,3 +499,51 @@ a.card.row { gap: 14px; }
 .fast .btn.primary { background: var(--fast); border-color: var(--fast); box-shadow: 0 4px 0 #b45309; }
 .neutral .btn.primary { background: var(--info); border-color: var(--info); box-shadow: 0 4px 0 #1d4ed8; }
 .falsch .btn.primary { box-shadow: 0 4px 0 #a51d2b; }
+
+/* Kalender */
+.kal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.kal-stat { border-top-width: 1px; align-items: center; text-align: center; gap: 2px; padding: 14px 8px; }
+.kal-stat strong { font-size: 1.25rem; white-space: nowrap; }
+.kal { margin-top: 14px; border-top-width: 1px; }
+.kal-kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.kal-kopf strong { text-transform: capitalize; font-size: 1.05rem; }
+.kal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.kal-wt { text-align: center; padding: 4px 0; }
+.kal-tag {
+  aspect-ratio: 1; border: 0; border-radius: 10px; cursor: pointer; font: inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  background: var(--bg); color: var(--text); position: relative;
+}
+.kal-nr { font-weight: 600; font-size: 0.9rem; line-height: 1.1; }
+.kal-min { font-size: 0.62rem; opacity: 0.9; line-height: 1; }
+.kal-tag.eingeloggt { background: color-mix(in srgb, var(--muted) 28%, var(--bg)); }
+.kal-tag.stufe-1, .kal-punkt.stufe-1 { background: color-mix(in srgb, var(--brand) 25%, var(--bg)); }
+.kal-tag.stufe-2, .kal-punkt.stufe-2 { background: color-mix(in srgb, var(--brand) 48%, var(--bg)); }
+.kal-tag.stufe-3, .kal-punkt.stufe-3 { background: color-mix(in srgb, var(--brand) 75%, var(--bg)); color: #fff; }
+.kal-tag.stufe-4, .kal-punkt.stufe-4 { background: var(--brand); color: #fff; }
+.kal-tag.heute { box-shadow: inset 0 0 0 2px var(--text); }
+.kal-tag.gewaehlt { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 1px; }
+.kal-tag.zukunft { opacity: 0.35; cursor: default; }
+.kal-legende { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+.kal-legende span { display: inline-flex; align-items: center; gap: 3px; }
+.kal-punkt { display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: var(--bg); }
+.kal-punkt.eingeloggt { background: color-mix(in srgb, var(--muted) 28%, var(--bg)); }
+.kal-detail { margin-top: 14px; border-top-width: 1px; gap: 12px; }
+.kal-detail-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.kal-detail-kopf .btn { white-space: nowrap; }
+.kal-detail h2 { font-size: 1.05rem; }
+.kal-gruppe { border-top: 1px solid var(--border); padding-top: 12px; }
+.kal-gruppe-kopf { display: flex; justify-content: space-between; align-items: baseline; }
+.kal-liste { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.kal-liste li { display: flex; align-items: center; gap: 10px; }
+.kal-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--bg); display: grid; place-items: center; flex-shrink: 0; }
+.kal-dauer { font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.kal-form { background: var(--bg); padding: 14px; border-radius: 14px; }
+.kal-form input { background: var(--surface); }
+select {
+  font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); width: 100%;
+}
+@media (max-width: 680px) {
+  .bottomnav a { padding: 4px 8px; }
+}
