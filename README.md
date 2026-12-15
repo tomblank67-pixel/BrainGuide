@@ -14,9 +14,7 @@ Im Repo unter **Settings → Secrets and variables → Actions**:
 
 | Art | Name | Woher |
 |---|---|---|
-| Variable | `SUPABASE_URL` | Supabase → Project Settings → API (Project URL) |
 | Variable | `SUPABASE_ANON_KEY` | dort: *anon public* bzw. *publishable* Key |
-| Variable | `SUPABASE_PROJECT_REF` | der Teil `xxxx` aus `https://xxxx.supabase.co` |
 | Secret | `SUPABASE_DB_PASSWORD` | Datenbank-Passwort aus Schritt 1 |
 | Secret | `SUPABASE_ACCESS_TOKEN` | supabase.com → Account → Access Tokens → *Generate new token* |
 
