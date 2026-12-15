@@ -38,5 +38,6 @@ npm install
 VITE_SUPABASE_URL=… VITE_SUPABASE_ANON_KEY=… npm run dev
 ```
 
-- Lerninhalte: siehe [`CONTENT.md`](CONTENT.md)
+- Lerninhalte: siehe [`CONTENT.md`](CONTENT.md), Anleitungen für Erweiterungen in [`docs/`](docs/)
+- Prompt-Vorlagen für neue Chats: [`docs/prompt-vorlagen.md`](docs/prompt-vorlagen.md)
 - Datenbank-Änderungen: neue Datei in `supabase/migrations/` – wird per Action automatisch eingespielt.

@@ -9,6 +9,9 @@ import { Home } from './pages/Home'
 import { Entdecken } from './pages/Entdecken'
 import { LernfeldSeite } from './pages/LernfeldSeite'
 import { Einstellungen } from './pages/Einstellungen'
+import { KursSeite } from './pages/KursSeite'
+import { LektionSeite } from './pages/LektionSeite'
+import { Wiederholen } from './pages/Wiederholen'
 
 function Splash({ text }: { text?: string }) {
   return (
@@ -38,7 +41,10 @@ function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="entdecken" element={<Entdecken />} />
-        <Route path="lernfeld/:id" element={<LernfeldSeite />} />
+        <Route path="lernfeld/:feld" element={<LernfeldSeite />} />
+        <Route path="lernfeld/:feld/:kurs" element={<KursSeite />} />
+        <Route path="lernfeld/:feld/:kurs/wiederholen" element={<Wiederholen />} />
+        <Route path="lernfeld/:feld/:kurs/:lektion" element={<LektionSeite />} />
         <Route path="einstellungen" element={<Einstellungen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
