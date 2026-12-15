@@ -1,0 +1,302 @@
+{
+  "id": "zeit",
+  "titel": "Zeit & Tage",
+  "beschreibung": "Uhrzeit, Wochentage und Datum.",
+  "emoji": "⏰",
+  "stufe": 2,
+  "tipps": "### Zeit steht vorne\nZeitangaben stehen **vor** dem Verb – direkt nach dem Subjekt oder ganz vorne: 我**晚上**喝茶 / **晚上**我喝茶.\n\n### Uhrzeit\n三点 = 3 Uhr, 三点半 = **halb vier** (3:30!), 三点十分 = 3:10.\n\n### Wochentage\n星期 + Zahl: 星期一 = Montag … 星期六 = Samstag. Sonntag: 星期天 oder 星期日.\n\n### Vergangenheit\nVerben ändern sich nicht: **昨天**是星期天 = Gestern war Sonntag. Das Zeitwort zeigt die Zeit.",
+  "woerter": [
+    {
+      "id": "jintian",
+      "zh": "今天",
+      "py": "jīntiān",
+      "de": "heute"
+    },
+    {
+      "id": "mingtian",
+      "zh": "明天",
+      "py": "míngtiān",
+      "de": "morgen"
+    },
+    {
+      "id": "zuotian",
+      "zh": "昨天",
+      "py": "zuótiān",
+      "de": "gestern"
+    },
+    {
+      "id": "xianzai",
+      "zh": "现在",
+      "py": "xiànzài",
+      "de": "jetzt"
+    },
+    {
+      "id": "dian",
+      "zh": "点",
+      "py": "diǎn",
+      "de": "Uhr",
+      "alt": [
+        "Punkt"
+      ]
+    },
+    {
+      "id": "fen",
+      "zh": "分",
+      "py": "fēn",
+      "de": "Minute"
+    },
+    {
+      "id": "xingqi",
+      "zh": "星期",
+      "py": "xīngqī",
+      "de": "Woche"
+    },
+    {
+      "id": "yue",
+      "zh": "月",
+      "py": "yuè",
+      "de": "Monat",
+      "alt": [
+        "Mond"
+      ]
+    },
+    {
+      "id": "hao-datum",
+      "zh": "号",
+      "py": "hào",
+      "de": "Tag (im Datum)",
+      "alt": [
+        "Nummer"
+      ]
+    },
+    {
+      "id": "nian",
+      "zh": "年",
+      "py": "nián",
+      "de": "Jahr"
+    },
+    {
+      "id": "zaoshang",
+      "zh": "早上",
+      "py": "zǎoshang",
+      "de": "morgens",
+      "alt": [
+        "Morgen (Tageszeit)",
+        "am Morgen"
+      ]
+    },
+    {
+      "id": "wanshang",
+      "zh": "晚上",
+      "py": "wǎnshang",
+      "de": "abends",
+      "alt": [
+        "Abend",
+        "am Abend"
+      ]
+    },
+    {
+      "id": "ban",
+      "zh": "半",
+      "py": "bàn",
+      "de": "halb",
+      "alt": [
+        "Hälfte"
+      ]
+    },
+    {
+      "id": "xingqitian",
+      "zh": "星期天",
+      "py": "xīngqītiān",
+      "de": "Sonntag"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "现在 几 点",
+      "py": "xiànzài jǐ diǎn",
+      "de": "Wie spät ist es jetzt?",
+      "alt": [
+        "Wie spät ist es?"
+      ]
+    },
+    {
+      "id": "s2",
+      "zh": "现在 三 点 半",
+      "py": "xiànzài sān diǎn bàn",
+      "de": "Es ist jetzt halb vier.",
+      "alt": [
+        "Jetzt ist es halb vier.",
+        "Es ist halb vier."
+      ],
+      "luecke": 3,
+      "falsch": [
+        "分",
+        "个"
+      ],
+      "erklaerung": "Achtung: 三点半 ist 3:30 – auf Deutsch also „halb vier“!"
+    },
+    {
+      "id": "s3",
+      "zh": "今天 星期 几",
+      "py": "jīntiān xīngqī jǐ",
+      "de": "Welcher Wochentag ist heute?",
+      "alt": [
+        "Was ist heute für ein Tag?"
+      ],
+      "luecke": 2,
+      "falsch": [
+        "什么",
+        "吗"
+      ],
+      "erklaerung": "Wochentage sind Zahlen – deshalb fragt man mit 几."
+    },
+    {
+      "id": "s4",
+      "zh": "今天 星期一",
+      "py": "jīntiān xīngqīyī",
+      "de": "Heute ist Montag."
+    },
+    {
+      "id": "s5",
+      "zh": "明天 是 五 月 一 号",
+      "py": "míngtiān shì wǔ yuè yī hào",
+      "de": "Morgen ist der erste Mai.",
+      "alt": [
+        "Morgen ist der 1. Mai."
+      ],
+      "erklaerung": "Datum vom Großen zum Kleinen: Jahr → Monat → Tag."
+    },
+    {
+      "id": "s6",
+      "zh": "我 晚上 喝 茶",
+      "py": "wǒ wǎnshang hē chá",
+      "de": "Ich trinke abends Tee.",
+      "alt": [
+        "Abends trinke ich Tee."
+      ],
+      "erklaerung": "Zeitangaben stehen vor dem Verb."
+    },
+    {
+      "id": "s7",
+      "zh": "昨天 是 星期天",
+      "py": "zuótiān shì xīngqītiān",
+      "de": "Gestern war Sonntag.",
+      "luecke": 0,
+      "falsch": [
+        "明天",
+        "现在"
+      ],
+      "erklaerung": "Chinesische Verben haben keine Vergangenheitsform – 昨天 zeigt die Zeit."
+    },
+    {
+      "id": "s8",
+      "zh": "我 早上 七 点 吃 饭",
+      "py": "wǒ zǎoshang qī diǎn chī fàn",
+      "de": "Ich esse morgens um sieben Uhr.",
+      "alt": [
+        "Morgens um sieben esse ich.",
+        "Ich esse um sieben Uhr morgens."
+      ]
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-ming",
+      "zh": "明",
+      "py": "míng",
+      "de": "hell",
+      "teile": [
+        {
+          "zh": "日",
+          "de": "Sonne"
+        },
+        {
+          "zh": "月",
+          "de": "Mond"
+        }
+      ],
+      "merk": "Sonne und Mond zusammen – hell. 明天 = der „helle“, nächste Tag."
+    },
+    {
+      "id": "z-xing",
+      "zh": "星",
+      "py": "xīng",
+      "de": "Stern",
+      "teile": [
+        {
+          "zh": "日",
+          "de": "Sonne"
+        },
+        {
+          "zh": "生",
+          "de": "gibt den Laut shēng"
+        }
+      ]
+    },
+    {
+      "id": "z-zao",
+      "zh": "早",
+      "py": "zǎo",
+      "de": "früh",
+      "teile": [
+        {
+          "zh": "日",
+          "de": "Sonne"
+        },
+        {
+          "zh": "十",
+          "de": "zehn / Kreuz"
+        }
+      ],
+      "merk": "Die Sonne steht gerade über dem Horizont."
+    },
+    {
+      "id": "z-zuo",
+      "zh": "昨",
+      "py": "zuó",
+      "de": "gestern",
+      "teile": [
+        {
+          "zh": "日",
+          "de": "Sonne, Tag"
+        },
+        {
+          "zh": "乍",
+          "de": "gibt den Laut"
+        }
+      ]
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-ri",
+      "a": {
+        "zh": "日",
+        "py": "rì",
+        "de": "Sonne/Tag"
+      },
+      "b": {
+        "zh": "目",
+        "py": "mù",
+        "de": "Auge"
+      },
+      "merk": "日 hat einen Querstrich in der Mitte, 目 zwei."
+    },
+    {
+      "id": "v-wu",
+      "a": {
+        "zh": "午",
+        "py": "wǔ",
+        "de": "Mittag"
+      },
+      "b": {
+        "zh": "牛",
+        "py": "niú",
+        "de": "Rind"
+      },
+      "merk": "牛 – der senkrechte Strich ragt oben heraus (Horn)."
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "id": "orte",
+  "titel": "Orte & Wege",
+  "beschreibung": "Wo ist was? Wie komme ich hin?",
+  "emoji": "🗺️",
+  "stufe": 3,
+  "tipps": "### 在 – sich befinden\n在 + Ort: 我**在**学校 = Ich bin in der Schule. (Nicht 是!) Wo? = 哪儿: 你在**哪儿**？\n\n### 去 und 来\n去 = weg vom Sprecher (hingehen), 来 = zum Sprecher (herkommen).\n\n### Verkehrsmittel\n坐 + Fahrzeug + 去 + Ziel: 我**坐**火车**去**北京. Wie? = 怎么, steht vor dem Verb: 你**怎么**去？\n\n### Reihenfolge im Satz\nWer – wann – wo/wie – was tut: 我 明天 坐火车 去北京.",
+  "woerter": [
+    {
+      "id": "zai",
+      "zh": "在",
+      "py": "zài",
+      "de": "sich befinden",
+      "alt": [
+        "in",
+        "sein (an einem Ort)"
+      ]
+    },
+    {
+      "id": "nar",
+      "zh": "哪儿",
+      "py": "nǎr",
+      "de": "wo",
+      "alt": [
+        "wohin"
+      ]
+    },
+    {
+      "id": "zher",
+      "zh": "这儿",
+      "py": "zhèr",
+      "de": "hier"
+    },
+    {
+      "id": "nar-dort",
+      "zh": "那儿",
+      "py": "nàr",
+      "de": "dort"
+    },
+    {
+      "id": "qu",
+      "zh": "去",
+      "py": "qù",
+      "de": "gehen (hin)",
+      "alt": [
+        "fahren",
+        "hingehen"
+      ]
+    },
+    {
+      "id": "lai",
+      "zh": "来",
+      "py": "lái",
+      "de": "kommen"
+    },
+    {
+      "id": "xuexiao",
+      "zh": "学校",
+      "py": "xuéxiào",
+      "de": "Schule"
+    },
+    {
+      "id": "yiyuan",
+      "zh": "医院",
+      "py": "yīyuàn",
+      "de": "Krankenhaus"
+    },
+    {
+      "id": "shangdian",
+      "zh": "商店",
+      "py": "shāngdiàn",
+      "de": "Geschäft",
+      "alt": [
+        "Laden"
+      ]
+    },
+    {
+      "id": "huochezhan",
+      "zh": "火车站",
+      "py": "huǒchēzhàn",
+      "de": "Bahnhof"
+    },
+    {
+      "id": "huoche",
+      "zh": "火车",
+      "py": "huǒchē",
+      "de": "Zug",
+      "hinweis": "Wörtlich „Feuerwagen“."
+    },
+    {
+      "id": "zenme",
+      "zh": "怎么",
+      "py": "zěnme",
+      "de": "wie"
+    },
+    {
+      "id": "zuo",
+      "zh": "坐",
+      "py": "zuò",
+      "de": "sitzen",
+      "alt": [
+        "fahren mit"
+      ]
+    },
+    {
+      "id": "zou",
+      "zh": "走",
+      "py": "zǒu",
+      "de": "gehen",
+      "alt": [
+        "laufen",
+        "zu Fuß gehen"
+      ]
+    },
+    {
+      "id": "yuan",
+      "zh": "远",
+      "py": "yuǎn",
+      "de": "weit",
+      "alt": [
+        "fern"
+      ]
+    },
+    {
+      "id": "jin",
+      "zh": "近",
+      "py": "jìn",
+      "de": "nah"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "你 在 哪儿",
+      "py": "nǐ zài nǎr",
+      "de": "Wo bist du?",
+      "luecke": 1,
+      "falsch": [
+        "是",
+        "去"
+      ],
+      "erklaerung": "在 + Ort = sich befinden. Hier passt kein 是."
+    },
+    {
+      "id": "s2",
+      "zh": "我 在 学校",
+      "py": "wǒ zài xuéxiào",
+      "de": "Ich bin in der Schule."
+    },
+    {
+      "id": "s3",
+      "zh": "火车站 在 哪儿",
+      "py": "huǒchēzhàn zài nǎr",
+      "de": "Wo ist der Bahnhof?"
+    },
+    {
+      "id": "s4",
+      "zh": "我 去 商店",
+      "py": "wǒ qù shāngdiàn",
+      "de": "Ich gehe ins Geschäft.",
+      "alt": [
+        "Ich gehe zum Geschäft.",
+        "Ich gehe in den Laden."
+      ],
+      "luecke": 1,
+      "falsch": [
+        "来",
+        "在"
+      ],
+      "erklaerung": "去 = von hier weg zu einem Ziel."
+    },
+    {
+      "id": "s5",
+      "zh": "你 怎么 去 医院",
+      "py": "nǐ zěnme qù yīyuàn",
+      "de": "Wie kommst du zum Krankenhaus?",
+      "alt": [
+        "Wie fährst du ins Krankenhaus?",
+        "Wie gehst du ins Krankenhaus?"
+      ],
+      "luecke": 1,
+      "falsch": [
+        "什么",
+        "几"
+      ],
+      "erklaerung": "怎么 + Verb fragt nach dem Wie."
+    },
+    {
+      "id": "s6",
+      "zh": "我 坐 火车 去",
+      "py": "wǒ zuò huǒchē qù",
+      "de": "Ich fahre mit dem Zug hin.",
+      "alt": [
+        "Ich nehme den Zug."
+      ],
+      "erklaerung": "Verkehrsmittel: 坐 + Fahrzeug steht vor dem Hauptverb 去."
+    },
+    {
+      "id": "s7",
+      "zh": "学校 很 近",
+      "py": "xuéxiào hěn jìn",
+      "de": "Die Schule ist sehr nah.",
+      "alt": [
+        "Die Schule ist ganz nah."
+      ]
+    },
+    {
+      "id": "s8",
+      "zh": "他 明天 来 我 家",
+      "py": "tā míngtiān lái wǒ jiā",
+      "de": "Er kommt morgen zu mir nach Hause.",
+      "alt": [
+        "Morgen kommt er zu mir nach Hause.",
+        "Er kommt morgen zu mir."
+      ],
+      "luecke": 2,
+      "falsch": [
+        "去",
+        "在"
+      ],
+      "erklaerung": "来 = zum Sprecher hin. Er kommt zu mir → 来."
+    },
+    {
+      "id": "s9",
+      "zh": "我们 走 去 吧",
+      "py": "wǒmen zǒu qù ba",
+      "de": "Lass uns zu Fuß hingehen.",
+      "alt": [
+        "Gehen wir zu Fuß hin."
+      ]
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-yuan",
+      "zh": "远",
+      "py": "yuǎn",
+      "de": "weit",
+      "teile": [
+        {
+          "zh": "辶",
+          "de": "gehen"
+        },
+        {
+          "zh": "元",
+          "de": "gibt den Laut yuán"
+        }
+      ],
+      "merk": "辶 (gehen) steht bei Bewegung und Entfernung."
+    },
+    {
+      "id": "z-jin",
+      "zh": "近",
+      "py": "jìn",
+      "de": "nah",
+      "teile": [
+        {
+          "zh": "辶",
+          "de": "gehen"
+        },
+        {
+          "zh": "斤",
+          "de": "gibt den Laut jīn"
+        }
+      ]
+    },
+    {
+      "id": "z-dian",
+      "zh": "店",
+      "py": "diàn",
+      "de": "Laden",
+      "teile": [
+        {
+          "zh": "广",
+          "de": "Gebäude"
+        },
+        {
+          "zh": "占",
+          "de": "gibt den Laut zhàn"
+        }
+      ]
+    },
+    {
+      "id": "z-zuo",
+      "zh": "坐",
+      "py": "zuò",
+      "de": "sitzen",
+      "teile": [
+        {
+          "zh": "人",
+          "de": "Mensch"
+        },
+        {
+          "zh": "人",
+          "de": "Mensch"
+        },
+        {
+          "zh": "土",
+          "de": "Erde"
+        }
+      ],
+      "merk": "Zwei Menschen sitzen auf der Erde."
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-zai",
+      "a": {
+        "zh": "在",
+        "py": "zài",
+        "de": "sich befinden"
+      },
+      "b": {
+        "zh": "再",
+        "py": "zài",
+        "de": "wieder (in 再见)"
+      },
+      "merk": "Gleicher Laut! 在 enthält 土 (Erde, Ort), 再 nicht."
+    },
+    {
+      "id": "v-qu",
+      "a": {
+        "zh": "去",
+        "py": "qù",
+        "de": "hingehen"
+      },
+      "b": {
+        "zh": "来",
+        "py": "lái",
+        "de": "herkommen"
+      },
+      "merk": "去 = weg vom Sprecher, 来 = zum Sprecher hin."
+    }
+  ]
+}

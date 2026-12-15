@@ -18,7 +18,7 @@ public/content/
         └── <lektion-2>.json
 ```
 
-Beispiel: `public/content/sprachen/chinesisch/hsk1-begruessung.json`
+Beispiel: `public/content/sprachen/<kurs>/<lektion>.json`. Sonderfall **Lernpfad-Kurse** (Chinesisch) → Abschnitt [Lernpfad](#lernpfad-kurse-z-b-chinesisch).
 
 **Jede Datei muss in der Ebene darüber eingetragen sein**, sonst erscheint sie nicht (das Prüfskript warnt).
 Reihenfolge in den Listen = Reihenfolge in der App.
@@ -146,3 +146,70 @@ Im Kurs gibt es zusätzlich „Wiederholen“ über alle Lektionen.
 - 8–20 Karten und 5–10 Quizfragen pro Lektion; lieber mehr kleine Lektionen.
 - `lerntext` erklärt, `zusammenfassung` sind 3–8 Stichpunkte, Karten fragen ab, Quiz mischt Richtungen.
 - Bei Sprachen: `vorne` = Fremdsprache, `hinten` = Deutsch; im Quiz auch Deutsch → Fremdsprache abfragen.
+
+## Lernpfad-Kurse (z. B. Chinesisch)
+
+Ein Kurs mit `"pfad"` in `kurs.json` wird nicht als Lektionsliste, sondern als **endloser Lernpfad** angezeigt
+(Duolingo-Prinzip). Die App erzeugt aus jeder **Einheit** automatisch die Knoten (Neue Wörter, Sätze, Truhe,
+Schriftzeichen, Hören & Sprechen, Grammatik, Schwache Wörter, Meilenstein) und alle Übungen
+(Auswahl, Paare, Satzbau, Satzpuzzle, Lückentext, Pinyin-/Ton-Drill, Radikale, Minimalpaare, Nachzeichnen, Diktat,
+Sprechen). Nach der letzten Einheit folgen automatisch endlose „Meisterrunden“ aus allem Gelernten.
+
+```
+public/content/sprachen/chinesisch/
+├── kurs.json                  "pfad": { "einheiten": ["grundlagen", "ich-und-du", …] }
+└── einheiten/
+    ├── grundlagen.json
+    └── …
+```
+
+`kurs.json`: wie oben, zusätzlich `"pfad": { "einheiten": [...] }` und `"lektionen": []`. Reihenfolge = Reihenfolge im Pfad.
+**Neue Einheit = neue Datei in `einheiten/` + ID ans Ende von `pfad.einheiten`** (nie mitten hinein, sonst
+verschiebt sich der Pfad für alle, die schon weiter sind).
+
+### `einheiten/<id>.json`
+
+```json
+{
+  "id": "essen",
+  "titel": "Essen & Trinken",
+  "beschreibung": "Ein Satz für das Einheiten-Banner",
+  "emoji": "🍜",
+  "stufe": 2,
+  "tipps": "### Markdown\nGrammatik-Tipps, erscheinen über „📖 Tipps“ am Banner.",
+  "woerter": [
+    { "id": "cha", "zh": "茶", "py": "chá", "de": "Tee", "alt": ["Tee (Getränk)"], "hinweis": "Optional: Merkhilfe" }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "我 想 喝 茶",
+      "py": "wǒ xiǎng hē chá",
+      "de": "Ich möchte Tee trinken.",
+      "alt": ["Ich will Tee trinken."],
+      "luecke": 1,
+      "falsch": ["是", "有"],
+      "erklaerung": "想 + Verb = etwas tun möchten."
+    }
+  ],
+  "zeichen": [
+    { "id": "z-cha", "zh": "茶", "py": "chá", "de": "Tee", "teile": [{ "zh": "艹", "de": "Gras" }, { "zh": "木", "de": "Baum" }], "merk": "Optional" }
+  ],
+  "verwechslungen": [
+    { "id": "v-he", "a": { "zh": "喝", "py": "hē", "de": "trinken" }, "b": { "zh": "渴", "py": "kě", "de": "durstig" }, "merk": "Optional" }
+  ]
+}
+```
+
+| Feld | Regeln |
+|---|---|
+| `stufe` | 1–9. Steuert Hilfen und Schwierigkeit: 1–2 Pinyin sichtbar, 3–4 Pinyin erst auf Tippen, ab 5 ohne Pinyin; ab 2 Pinyin tippen, ab 3 Diktat/Deutsch tippen, ab 4 Chinesisch tippen, ab 5 ganze Sätze übersetzen. |
+| `woerter` | ≥ 4, ideal 10–16. `py` mit **Tonzeichen** (nǐ), keine Ziffern. `de` kurz (1–3 Wörter), Synonyme in `alt`. In 4er-Gruppen wird daraus je ein „Neue Wörter“-Knoten. |
+| `saetze` | 6–10. `zh` und `py` **Wort für Wort mit Leerzeichen getrennt, gleich viele Teile**. Keine Satzzeichen in `zh`/`py` – `？`/`！`/`。` werden aus dem Ende von `de` abgeleitet. Mehrsilbige Wörter in `py` zusammenschreiben (`xuésheng`). `alt` = weitere deutsche Übersetzungen (gleiche Wörter in anderer Reihenfolge funktionieren auch beim Satzbau). |
+| `luecke` + `falsch` | optional: Index (ab 0) des Teils, der als Lückentext abgefragt wird, plus 2–3 plausible falsche Optionen (Partikel wie 了, 吗, 的, 在 …). `erklaerung` wird bei Fehlern gezeigt. |
+| `zeichen` | optional: Zerlegung in Radikale/Bestandteile (≥ 2 `teile`). Werden auch zum Nachzeichnen verwendet. |
+| `verwechslungen` | optional: Minimalpaare (ähnliche Zeichen oder gleiche Aussprache), z. B. 买/卖. |
+
+IDs der Einheiten, Wörter und Sätze sind dauerhaft (Fortschritt hängt daran). Fortschritt: Tabelle
+`pfad_fortschritt` (+ `localStorage`); Karteikarten der Wörter laufen über `karten_fortschritt` mit dem Schlüssel
+`<lernfeld>/<kurs>/<einheit>/<wort-id>`.

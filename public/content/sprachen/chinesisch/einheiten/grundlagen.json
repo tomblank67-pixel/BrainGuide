@@ -1,0 +1,296 @@
+{
+  "id": "grundlagen",
+  "titel": "Töne & erste Wörter",
+  "beschreibung": "Die vier Töne, Hallo, Danke und Tschüss.",
+  "emoji": "👋",
+  "stufe": 1,
+  "tipps": "### Die vier Töne\nChinesisch ist eine Tonsprache: Dieselbe Silbe bedeutet je nach Tonhöhe etwas anderes.\n\n| Ton | Zeichen | Verlauf | Beispiel |\n|---|---|---|---|\n| 1 | ā | hoch und gleichbleibend | 妈 mā – Mama |\n| 2 | á | steigend wie bei einer Frage | 麻 má – Hanf |\n| 3 | ǎ | tief, fällt und steigt | 马 mǎ – Pferd |\n| 4 | à | kurz und scharf fallend | 骂 mà – schimpfen |\n| neutral | a | kurz und leicht | 吗 ma – Fragepartikel |\n\n### Pinyin\nPinyin ist die Lautschrift mit lateinischen Buchstaben. In den Übungen kannst du Töne auch als Ziffern tippen: **ni3 hao3** → nǐ hǎo.\n\n### Tonänderung\nTreffen zwei 3. Töne aufeinander, wird der erste zum 2. Ton: 你好 nǐ hǎo spricht man *ní hǎo*.",
+  "woerter": [
+    {
+      "id": "ni-hao",
+      "zh": "你好",
+      "py": "nǐ hǎo",
+      "de": "Hallo",
+      "alt": [
+        "Guten Tag",
+        "Hi"
+      ],
+      "hinweis": "Wörtlich: „du gut“."
+    },
+    {
+      "id": "ni",
+      "zh": "你",
+      "py": "nǐ",
+      "de": "du"
+    },
+    {
+      "id": "wo",
+      "zh": "我",
+      "py": "wǒ",
+      "de": "ich"
+    },
+    {
+      "id": "hao",
+      "zh": "好",
+      "py": "hǎo",
+      "de": "gut"
+    },
+    {
+      "id": "hen",
+      "zh": "很",
+      "py": "hěn",
+      "de": "sehr"
+    },
+    {
+      "id": "xiexie",
+      "zh": "谢谢",
+      "py": "xièxie",
+      "de": "danke"
+    },
+    {
+      "id": "bu-keqi",
+      "zh": "不客气",
+      "py": "bú kèqi",
+      "de": "gern geschehen",
+      "alt": [
+        "bitte",
+        "keine Ursache"
+      ]
+    },
+    {
+      "id": "zaijian",
+      "zh": "再见",
+      "py": "zàijiàn",
+      "de": "auf Wiedersehen",
+      "alt": [
+        "tschüss"
+      ]
+    },
+    {
+      "id": "duibuqi",
+      "zh": "对不起",
+      "py": "duìbuqǐ",
+      "de": "Entschuldigung",
+      "alt": [
+        "es tut mir leid"
+      ]
+    },
+    {
+      "id": "mei-guanxi",
+      "zh": "没关系",
+      "py": "méi guānxi",
+      "de": "macht nichts",
+      "alt": [
+        "kein Problem"
+      ]
+    },
+    {
+      "id": "ma-frage",
+      "zh": "吗",
+      "py": "ma",
+      "de": "Fragepartikel",
+      "hinweis": "Steht am Satzende und macht eine Ja/Nein-Frage."
+    },
+    {
+      "id": "ma-pferd",
+      "zh": "马",
+      "py": "mǎ",
+      "de": "Pferd",
+      "hinweis": "Gleiche Silbe, anderer Ton: mā (Mama) – mǎ (Pferd)."
+    },
+    {
+      "id": "ma-mama",
+      "zh": "妈",
+      "py": "mā",
+      "de": "Mama",
+      "hinweis": "Meist verdoppelt: 妈妈 māma."
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "你 好",
+      "py": "nǐ hǎo",
+      "de": "Hallo!",
+      "alt": [
+        "Guten Tag!"
+      ]
+    },
+    {
+      "id": "s2",
+      "zh": "你 好 吗",
+      "py": "nǐ hǎo ma",
+      "de": "Wie geht es dir?",
+      "alt": [
+        "Geht es dir gut?"
+      ],
+      "luecke": 2,
+      "falsch": [
+        "很",
+        "我"
+      ],
+      "erklaerung": "吗 am Satzende macht aus einer Aussage eine Ja/Nein-Frage."
+    },
+    {
+      "id": "s3",
+      "zh": "我 很 好",
+      "py": "wǒ hěn hǎo",
+      "de": "Mir geht es gut.",
+      "alt": [
+        "Ich bin gut.",
+        "Es geht mir gut."
+      ],
+      "luecke": 1,
+      "falsch": [
+        "吗",
+        "你"
+      ],
+      "erklaerung": "Vor Adjektiven steht meist 很. Es heißt eigentlich „sehr“, ist hier aber oft nur ein Bindewort."
+    },
+    {
+      "id": "s4",
+      "zh": "谢谢 你",
+      "py": "xièxie nǐ",
+      "de": "Danke dir!",
+      "alt": [
+        "Danke!"
+      ]
+    },
+    {
+      "id": "s5",
+      "zh": "我 很 好 谢谢",
+      "py": "wǒ hěn hǎo xièxie",
+      "de": "Mir geht es gut, danke.",
+      "alt": [
+        "Es geht mir gut, danke."
+      ]
+    },
+    {
+      "id": "s6",
+      "zh": "你 好 我 很 好",
+      "py": "nǐ hǎo wǒ hěn hǎo",
+      "de": "Hallo, mir geht es gut."
+    },
+    {
+      "id": "s7",
+      "zh": "对不起",
+      "py": "duìbuqǐ",
+      "de": "Entschuldigung!"
+    },
+    {
+      "id": "s8",
+      "zh": "没关系",
+      "py": "méiguānxi",
+      "de": "Macht nichts!"
+    },
+    {
+      "id": "s9",
+      "zh": "再见",
+      "py": "zàijiàn",
+      "de": "Auf Wiedersehen!",
+      "alt": [
+        "Tschüss!"
+      ]
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-hao",
+      "zh": "好",
+      "py": "hǎo",
+      "de": "gut",
+      "teile": [
+        {
+          "zh": "女",
+          "de": "Frau"
+        },
+        {
+          "zh": "子",
+          "de": "Kind"
+        }
+      ],
+      "merk": "Eine Frau mit Kind – das ist gut."
+    },
+    {
+      "id": "z-ni",
+      "zh": "你",
+      "py": "nǐ",
+      "de": "du",
+      "teile": [
+        {
+          "zh": "亻",
+          "de": "Mensch"
+        },
+        {
+          "zh": "尔",
+          "de": "du (alt)"
+        }
+      ],
+      "merk": "亻 ist die schmale Form von 人 (Mensch) und steht links."
+    },
+    {
+      "id": "z-ma",
+      "zh": "妈",
+      "py": "mā",
+      "de": "Mama",
+      "teile": [
+        {
+          "zh": "女",
+          "de": "Frau"
+        },
+        {
+          "zh": "马",
+          "de": "Pferd – gibt den Laut mǎ"
+        }
+      ],
+      "merk": "Bedeutungsteil + Lautteil: weiblich und klingt wie „ma“."
+    },
+    {
+      "id": "z-ma2",
+      "zh": "吗",
+      "py": "ma",
+      "de": "Fragepartikel",
+      "teile": [
+        {
+          "zh": "口",
+          "de": "Mund"
+        },
+        {
+          "zh": "马",
+          "de": "Pferd – gibt den Laut"
+        }
+      ],
+      "merk": "口 (Mund) steht oft bei Partikeln und Lautwörtern."
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-ma",
+      "a": {
+        "zh": "妈",
+        "py": "mā",
+        "de": "Mama"
+      },
+      "b": {
+        "zh": "吗",
+        "py": "ma",
+        "de": "Fragepartikel"
+      },
+      "merk": "Links 女 (Frau) für Mama, links 口 (Mund) für die Fragepartikel."
+    },
+    {
+      "id": "v-nin",
+      "a": {
+        "zh": "你",
+        "py": "nǐ",
+        "de": "du"
+      },
+      "b": {
+        "zh": "您",
+        "py": "nín",
+        "de": "Sie (höflich)"
+      },
+      "merk": "您 hat unten ein 心 (Herz) – Respekt kommt von Herzen."
+    }
+  ]
+}

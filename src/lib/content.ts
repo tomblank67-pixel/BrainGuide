@@ -22,6 +22,8 @@ export type Kurs = KursInfo & {
   /** BCP-47-Sprachcode für die Sprachausgabe, z. B. "zh-CN", "es-ES". */
   sprache?: string
   lektionen: LektionInfo[]
+  /** Lernpfad-Kurs (z. B. Chinesisch): Liste der Einheiten-IDs unter einheiten/<id>.json. Format: CONTENT.md */
+  pfad?: { einheiten: string[] }
 }
 
 export type Karte = {

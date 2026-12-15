@@ -4,6 +4,12 @@
   "beschreibung": "Vokabeln, Grammatik und Hörverständnis – Schritt für Schritt.",
   "emoji": "🌍",
   "farbe": "#E63946",
-  "hinweis": "Die ersten Sprachkurse werden gerade vorbereitet.",
-  "kurse": []
+  "kurse": [
+    {
+      "id": "chinesisch",
+      "titel": "Chinesisch",
+      "beschreibung": "Endloser Lernpfad: Töne, Zeichen, Sätze, Hören und Sprechen – von den ersten Wörtern bis zu Redewendungen.",
+      "emoji": "🇨🇳"
+    }
+  ]
 }

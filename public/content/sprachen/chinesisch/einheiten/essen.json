@@ -1,0 +1,336 @@
+{
+  "id": "essen",
+  "titel": "Essen & Trinken",
+  "beschreibung": "Bestellen, was schmeckt – Tee, Reis, Nudeln.",
+  "emoji": "🍜",
+  "stufe": 2,
+  "tipps": "### 想 und 要\n- 想 + Verb = möchte etwas tun: 我**想**喝茶.\n- 要 = wollen / nehmen (direkter, beim Bestellen üblich): 我**要**一杯咖啡.\n\n### Zählwort 杯\nGetränke zählt man in Tassen/Gläsern: 一**杯**茶 = eine Tasse Tee.\n\n### oder: 还是\nIn Fragen heißt „oder“ **还是**: 你喝茶**还是**咖啡？ (In Aussagen dagegen 或者.)",
+  "woerter": [
+    {
+      "id": "chi",
+      "zh": "吃",
+      "py": "chī",
+      "de": "essen"
+    },
+    {
+      "id": "he-trinken",
+      "zh": "喝",
+      "py": "hē",
+      "de": "trinken"
+    },
+    {
+      "id": "shui",
+      "zh": "水",
+      "py": "shuǐ",
+      "de": "Wasser"
+    },
+    {
+      "id": "cha",
+      "zh": "茶",
+      "py": "chá",
+      "de": "Tee"
+    },
+    {
+      "id": "kafei",
+      "zh": "咖啡",
+      "py": "kāfēi",
+      "de": "Kaffee"
+    },
+    {
+      "id": "mifan",
+      "zh": "米饭",
+      "py": "mǐfàn",
+      "de": "Reis",
+      "alt": [
+        "gekochter Reis"
+      ]
+    },
+    {
+      "id": "miantiao",
+      "zh": "面条",
+      "py": "miàntiáo",
+      "de": "Nudeln"
+    },
+    {
+      "id": "xiang",
+      "zh": "想",
+      "py": "xiǎng",
+      "de": "möchten",
+      "alt": [
+        "denken",
+        "vermissen"
+      ]
+    },
+    {
+      "id": "yao",
+      "zh": "要",
+      "py": "yào",
+      "de": "wollen",
+      "alt": [
+        "nehmen",
+        "brauchen"
+      ]
+    },
+    {
+      "id": "cai",
+      "zh": "菜",
+      "py": "cài",
+      "de": "Gericht",
+      "alt": [
+        "Gemüse",
+        "Essen"
+      ]
+    },
+    {
+      "id": "haochi",
+      "zh": "好吃",
+      "py": "hǎochī",
+      "de": "lecker",
+      "alt": [
+        "schmeckt gut"
+      ]
+    },
+    {
+      "id": "fandian",
+      "zh": "饭店",
+      "py": "fàndiàn",
+      "de": "Restaurant"
+    },
+    {
+      "id": "pijiu",
+      "zh": "啤酒",
+      "py": "píjiǔ",
+      "de": "Bier"
+    },
+    {
+      "id": "bei",
+      "zh": "杯",
+      "py": "bēi",
+      "de": "Tasse/Glas (Zählwort)",
+      "alt": [
+        "Tasse",
+        "Glas"
+      ]
+    },
+    {
+      "id": "haishi",
+      "zh": "还是",
+      "py": "háishi",
+      "de": "oder (in Fragen)",
+      "alt": [
+        "oder"
+      ]
+    },
+    {
+      "id": "e",
+      "zh": "饿",
+      "py": "è",
+      "de": "hungrig",
+      "alt": [
+        "Hunger haben"
+      ]
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "我 想 喝 茶",
+      "py": "wǒ xiǎng hē chá",
+      "de": "Ich möchte Tee trinken.",
+      "luecke": 1,
+      "falsch": [
+        "是",
+        "有"
+      ],
+      "erklaerung": "想 + Verb = etwas tun möchten."
+    },
+    {
+      "id": "s2",
+      "zh": "你 要 什么",
+      "py": "nǐ yào shénme",
+      "de": "Was möchtest du?",
+      "alt": [
+        "Was willst du?",
+        "Was nimmst du?"
+      ]
+    },
+    {
+      "id": "s3",
+      "zh": "我 要 一 杯 咖啡",
+      "py": "wǒ yào yì bēi kāfēi",
+      "de": "Ich nehme einen Kaffee.",
+      "alt": [
+        "Ich möchte eine Tasse Kaffee.",
+        "Ich will einen Kaffee.",
+        "Ich nehme eine Tasse Kaffee."
+      ],
+      "luecke": 3,
+      "falsch": [
+        "个",
+        "岁"
+      ],
+      "erklaerung": "Getränke zählt man in 杯 (Tasse/Glas)."
+    },
+    {
+      "id": "s4",
+      "zh": "中国 菜 很 好吃",
+      "py": "Zhōngguó cài hěn hǎochī",
+      "de": "Chinesisches Essen ist sehr lecker.",
+      "alt": [
+        "Chinesisches Essen ist lecker."
+      ]
+    },
+    {
+      "id": "s5",
+      "zh": "你 吃 米饭 还是 面条",
+      "py": "nǐ chī mǐfàn háishi miàntiáo",
+      "de": "Isst du Reis oder Nudeln?",
+      "luecke": 3,
+      "falsch": [
+        "和",
+        "吗"
+      ],
+      "erklaerung": "In Fragen heißt „oder“ 还是. 和 bedeutet „und“."
+    },
+    {
+      "id": "s6",
+      "zh": "我 很 饿",
+      "py": "wǒ hěn è",
+      "de": "Ich habe großen Hunger.",
+      "alt": [
+        "Ich bin sehr hungrig.",
+        "Ich habe Hunger."
+      ]
+    },
+    {
+      "id": "s7",
+      "zh": "我 不 喝 啤酒",
+      "py": "wǒ bù hē píjiǔ",
+      "de": "Ich trinke kein Bier.",
+      "luecke": 1,
+      "falsch": [
+        "没有",
+        "是"
+      ],
+      "erklaerung": "Gewohnheit (ich trinke generell nicht) → 不."
+    },
+    {
+      "id": "s8",
+      "zh": "我 想 吃 面条",
+      "py": "wǒ xiǎng chī miàntiáo",
+      "de": "Ich möchte Nudeln essen."
+    },
+    {
+      "id": "s9",
+      "zh": "我们 去 饭店 吃 饭",
+      "py": "wǒmen qù fàndiàn chī fàn",
+      "de": "Wir gehen ins Restaurant essen.",
+      "alt": [
+        "Wir gehen im Restaurant essen."
+      ],
+      "erklaerung": "Zwei Verben hintereinander: erst hingehen (去饭店), dann der Zweck (吃饭)."
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-chi",
+      "zh": "吃",
+      "py": "chī",
+      "de": "essen",
+      "teile": [
+        {
+          "zh": "口",
+          "de": "Mund"
+        },
+        {
+          "zh": "乞",
+          "de": "gibt den Laut"
+        }
+      ]
+    },
+    {
+      "id": "z-he",
+      "zh": "喝",
+      "py": "hē",
+      "de": "trinken",
+      "teile": [
+        {
+          "zh": "口",
+          "de": "Mund"
+        },
+        {
+          "zh": "曷",
+          "de": "gibt den Laut"
+        }
+      ]
+    },
+    {
+      "id": "z-cha",
+      "zh": "茶",
+      "py": "chá",
+      "de": "Tee",
+      "teile": [
+        {
+          "zh": "艹",
+          "de": "Gras"
+        },
+        {
+          "zh": "人",
+          "de": "Mensch"
+        },
+        {
+          "zh": "木",
+          "de": "Baum"
+        }
+      ],
+      "merk": "Ein Mensch zwischen Gras und Baum – Teeblätter."
+    },
+    {
+      "id": "z-fan",
+      "zh": "饭",
+      "py": "fàn",
+      "de": "Mahlzeit, Reis",
+      "teile": [
+        {
+          "zh": "饣",
+          "de": "Essen"
+        },
+        {
+          "zh": "反",
+          "de": "gibt den Laut fǎn"
+        }
+      ],
+      "merk": "饣 steht in vielen Wörtern rund ums Essen: 饭, 饿, 饺."
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-he",
+      "a": {
+        "zh": "喝",
+        "py": "hē",
+        "de": "trinken"
+      },
+      "b": {
+        "zh": "渴",
+        "py": "kě",
+        "de": "durstig"
+      },
+      "merk": "喝 hat 口 (Mund) – trinken; 渴 hat 氵 (Wasser) – durstig."
+    },
+    {
+      "id": "v-cai",
+      "a": {
+        "zh": "菜",
+        "py": "cài",
+        "de": "Gericht/Gemüse"
+      },
+      "b": {
+        "zh": "茶",
+        "py": "chá",
+        "de": "Tee"
+      },
+      "merk": "Beide mit 艹 (Pflanze). 茶 hat 人 und 木 darunter."
+    }
+  ]
+}

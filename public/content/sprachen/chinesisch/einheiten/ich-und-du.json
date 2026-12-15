@@ -1,0 +1,316 @@
+{
+  "id": "ich-und-du",
+  "titel": "Ich & du",
+  "beschreibung": "Sich vorstellen: Name, Herkunft, Beruf.",
+  "emoji": "🙋",
+  "stufe": 1,
+  "tipps": "### 是 – sein\n是 verbindet zwei Nomen: 我是学生 = Ich bin Student. Vor Adjektiven steht **kein** 是, sondern 很: 我很好.\n\n### Verneinung mit 不\n不 steht direkt vor dem Verb: 我**不**是老师. Vor einem 4. Ton wird bù zu **bú**: 不是 bú shì.\n\n### Fragen\n- Ja/Nein-Frage: 吗 ans Ende.\n- Fragewort an die Stelle der Antwort: 你叫**什么**？ – 我叫**李明**。\n- 呢 fragt zurück: 我是学生，你呢？ = …, und du?\n\n### er / sie\n他 (er) und 她 (sie) klingen beide **tā** – nur die Schrift unterscheidet sie.",
+  "woerter": [
+    {
+      "id": "shi",
+      "zh": "是",
+      "py": "shì",
+      "de": "sein",
+      "alt": [
+        "ist",
+        "bin"
+      ]
+    },
+    {
+      "id": "bu",
+      "zh": "不",
+      "py": "bù",
+      "de": "nicht",
+      "alt": [
+        "nein"
+      ]
+    },
+    {
+      "id": "ta-er",
+      "zh": "他",
+      "py": "tā",
+      "de": "er"
+    },
+    {
+      "id": "ta-sie",
+      "zh": "她",
+      "py": "tā",
+      "de": "sie",
+      "hinweis": "Gleiche Aussprache wie 他 (er)."
+    },
+    {
+      "id": "women",
+      "zh": "我们",
+      "py": "wǒmen",
+      "de": "wir"
+    },
+    {
+      "id": "nimen",
+      "zh": "你们",
+      "py": "nǐmen",
+      "de": "ihr"
+    },
+    {
+      "id": "jiao",
+      "zh": "叫",
+      "py": "jiào",
+      "de": "heißen",
+      "alt": [
+        "rufen"
+      ]
+    },
+    {
+      "id": "shenme",
+      "zh": "什么",
+      "py": "shénme",
+      "de": "was"
+    },
+    {
+      "id": "mingzi",
+      "zh": "名字",
+      "py": "míngzi",
+      "de": "Name"
+    },
+    {
+      "id": "laoshi",
+      "zh": "老师",
+      "py": "lǎoshī",
+      "de": "Lehrer",
+      "alt": [
+        "Lehrerin"
+      ]
+    },
+    {
+      "id": "xuesheng",
+      "zh": "学生",
+      "py": "xuésheng",
+      "de": "Student",
+      "alt": [
+        "Schüler",
+        "Studentin",
+        "Schülerin"
+      ]
+    },
+    {
+      "id": "zhongguoren",
+      "zh": "中国人",
+      "py": "Zhōngguórén",
+      "de": "Chinese",
+      "alt": [
+        "Chinesin"
+      ]
+    },
+    {
+      "id": "deguoren",
+      "zh": "德国人",
+      "py": "Déguórén",
+      "de": "Deutscher",
+      "alt": [
+        "Deutsche"
+      ]
+    },
+    {
+      "id": "ne",
+      "zh": "呢",
+      "py": "ne",
+      "de": "und …? (Rückfrage)",
+      "alt": [
+        "und du"
+      ],
+      "hinweis": "我很好，你呢？ – Mir geht es gut, und dir?"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "你 叫 什么 名字",
+      "py": "nǐ jiào shénme míngzi",
+      "de": "Wie heißt du?",
+      "alt": [
+        "Wie ist dein Name?"
+      ],
+      "luecke": 2,
+      "falsch": [
+        "吗",
+        "呢"
+      ],
+      "erklaerung": "Fragewörter wie 什么 stehen dort, wo später die Antwort steht – die Wortstellung ändert sich nicht."
+    },
+    {
+      "id": "s2",
+      "zh": "我 叫 李 明",
+      "py": "wǒ jiào Lǐ Míng",
+      "de": "Ich heiße Li Ming.",
+      "alt": [
+        "Mein Name ist Li Ming."
+      ]
+    },
+    {
+      "id": "s3",
+      "zh": "我 是 德国人",
+      "py": "wǒ shì Déguórén",
+      "de": "Ich bin Deutscher.",
+      "alt": [
+        "Ich bin Deutsche."
+      ],
+      "luecke": 1,
+      "falsch": [
+        "很",
+        "吗"
+      ],
+      "erklaerung": "是 verbindet zwei Nomen (ich = Deutscher). Vor Adjektiven steht dagegen 很."
+    },
+    {
+      "id": "s4",
+      "zh": "他 是 老师",
+      "py": "tā shì lǎoshī",
+      "de": "Er ist Lehrer."
+    },
+    {
+      "id": "s5",
+      "zh": "她 不 是 学生",
+      "py": "tā bú shì xuésheng",
+      "de": "Sie ist keine Studentin.",
+      "alt": [
+        "Sie ist keine Schülerin.",
+        "Sie ist nicht Studentin."
+      ],
+      "luecke": 1,
+      "falsch": [
+        "没",
+        "很"
+      ],
+      "erklaerung": "不 steht direkt vor dem Verb. Vor einem 4. Ton (shì) wird bù zu bú."
+    },
+    {
+      "id": "s6",
+      "zh": "你 是 中国人 吗",
+      "py": "nǐ shì Zhōngguórén ma",
+      "de": "Bist du Chinese?",
+      "alt": [
+        "Bist du Chinesin?"
+      ],
+      "luecke": 3,
+      "falsch": [
+        "呢",
+        "很"
+      ],
+      "erklaerung": "Aus der Aussage „Du bist Chinese“ wird mit 吗 eine Ja/Nein-Frage."
+    },
+    {
+      "id": "s7",
+      "zh": "我 是 学生 你 呢",
+      "py": "wǒ shì xuésheng nǐ ne",
+      "de": "Ich bin Student, und du?",
+      "alt": [
+        "Ich bin Studentin, und du?"
+      ],
+      "luecke": 4,
+      "falsch": [
+        "吗",
+        "好"
+      ],
+      "erklaerung": "呢 nach einem Wort fragt zurück: „Und du?“"
+    },
+    {
+      "id": "s8",
+      "zh": "我们 是 学生",
+      "py": "wǒmen shì xuésheng",
+      "de": "Wir sind Studenten.",
+      "alt": [
+        "Wir sind Schüler."
+      ]
+    },
+    {
+      "id": "s9",
+      "zh": "你们 好",
+      "py": "nǐmen hǎo",
+      "de": "Hallo zusammen!",
+      "alt": [
+        "Hallo ihr!"
+      ]
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-ta",
+      "zh": "他",
+      "py": "tā",
+      "de": "er",
+      "teile": [
+        {
+          "zh": "亻",
+          "de": "Mensch"
+        },
+        {
+          "zh": "也",
+          "de": "auch"
+        }
+      ]
+    },
+    {
+      "id": "z-ta2",
+      "zh": "她",
+      "py": "tā",
+      "de": "sie",
+      "teile": [
+        {
+          "zh": "女",
+          "de": "Frau"
+        },
+        {
+          "zh": "也",
+          "de": "auch"
+        }
+      ],
+      "merk": "Gleicher rechter Teil wie 他 – links Frau statt Mensch."
+    },
+    {
+      "id": "z-men",
+      "zh": "们",
+      "py": "men",
+      "de": "Mehrzahl (bei Personen)",
+      "teile": [
+        {
+          "zh": "亻",
+          "de": "Mensch"
+        },
+        {
+          "zh": "门",
+          "de": "Tür – gibt den Laut mén"
+        }
+      ],
+      "merk": "我们, 你们, 他们: 们 macht Personen zur Mehrzahl."
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-ta",
+      "a": {
+        "zh": "他",
+        "py": "tā",
+        "de": "er"
+      },
+      "b": {
+        "zh": "她",
+        "py": "tā",
+        "de": "sie"
+      },
+      "merk": "Gleiche Aussprache! 亻 (Mensch) für er, 女 (Frau) für sie."
+    },
+    {
+      "id": "v-ren",
+      "a": {
+        "zh": "人",
+        "py": "rén",
+        "de": "Mensch"
+      },
+      "b": {
+        "zh": "入",
+        "py": "rù",
+        "de": "hineingehen"
+      },
+      "merk": "人 – der längere Strich ist rechts; bei 入 ist er links."
+    }
+  ]
+}

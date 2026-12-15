@@ -1,0 +1,373 @@
+{
+  "id": "freizeit",
+  "titel": "Freizeit & Gefühle",
+  "beschreibung": "Hobbys, Vorlieben und Begründungen.",
+  "emoji": "🎵",
+  "stufe": 5,
+  "tipps": "### Vorlieben\n喜欢 + Verb = etwas gern tun: 我**喜欢**听音乐.\n\n### Vorschlag mit 吧\n吧 am Ende macht einen Vorschlag: 我们一起去**吧**！ = Lass uns zusammen gehen!\n\n### Begründen: 因为 … 所以 …\nIm Chinesischen stehen oft **beide**: 因为下雨，所以我不去. (Weil es regnet, deshalb gehe ich nicht.)\n\n### Wie gut? Verb + 得\n她唱**得**很好 = Sie singt sehr gut. Mit Objekt wird das Verb wiederholt: 她唱歌唱得很好.\n\n### 的, 得, 地 – alle „de“\n的 vor Nomen (我的书), 得 nach Verben (唱得好), 地 vor Verben (慢慢地走).",
+  "woerter": [
+    {
+      "id": "xihuan",
+      "zh": "喜欢",
+      "py": "xǐhuan",
+      "de": "mögen",
+      "alt": [
+        "gern haben",
+        "gern tun"
+      ]
+    },
+    {
+      "id": "ai",
+      "zh": "爱",
+      "py": "ài",
+      "de": "lieben",
+      "alt": [
+        "Liebe"
+      ]
+    },
+    {
+      "id": "kanshu",
+      "zh": "看书",
+      "py": "kànshū",
+      "de": "lesen",
+      "alt": [
+        "Bücher lesen"
+      ]
+    },
+    {
+      "id": "dianying",
+      "zh": "电影",
+      "py": "diànyǐng",
+      "de": "Film",
+      "alt": [
+        "Kino"
+      ]
+    },
+    {
+      "id": "yinyue",
+      "zh": "音乐",
+      "py": "yīnyuè",
+      "de": "Musik"
+    },
+    {
+      "id": "yundong",
+      "zh": "运动",
+      "py": "yùndòng",
+      "de": "Sport",
+      "alt": [
+        "Sport treiben"
+      ]
+    },
+    {
+      "id": "paobu",
+      "zh": "跑步",
+      "py": "pǎobù",
+      "de": "joggen",
+      "alt": [
+        "laufen"
+      ]
+    },
+    {
+      "id": "gaoxing",
+      "zh": "高兴",
+      "py": "gāoxìng",
+      "de": "froh",
+      "alt": [
+        "glücklich",
+        "fröhlich"
+      ]
+    },
+    {
+      "id": "juede",
+      "zh": "觉得",
+      "py": "juéde",
+      "de": "finden",
+      "alt": [
+        "meinen",
+        "denken"
+      ]
+    },
+    {
+      "id": "yinwei",
+      "zh": "因为",
+      "py": "yīnwèi",
+      "de": "weil"
+    },
+    {
+      "id": "suoyi",
+      "zh": "所以",
+      "py": "suǒyǐ",
+      "de": "deshalb",
+      "alt": [
+        "darum",
+        "also"
+      ]
+    },
+    {
+      "id": "ting",
+      "zh": "听",
+      "py": "tīng",
+      "de": "hören",
+      "alt": [
+        "zuhören"
+      ]
+    },
+    {
+      "id": "changge",
+      "zh": "唱歌",
+      "py": "chànggē",
+      "de": "singen"
+    },
+    {
+      "id": "yiqi",
+      "zh": "一起",
+      "py": "yìqǐ",
+      "de": "zusammen",
+      "alt": [
+        "gemeinsam"
+      ]
+    },
+    {
+      "id": "zhoumo",
+      "zh": "周末",
+      "py": "zhōumò",
+      "de": "Wochenende"
+    },
+    {
+      "id": "zuo-machen",
+      "zh": "做",
+      "py": "zuò",
+      "de": "machen",
+      "alt": [
+        "tun"
+      ]
+    },
+    {
+      "id": "ba",
+      "zh": "吧",
+      "py": "ba",
+      "de": "Partikel für Vorschläge"
+    },
+    {
+      "id": "renshi",
+      "zh": "认识",
+      "py": "rènshi",
+      "de": "kennenlernen",
+      "alt": [
+        "kennen"
+      ]
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "我 喜欢 听 音乐",
+      "py": "wǒ xǐhuan tīng yīnyuè",
+      "de": "Ich höre gern Musik.",
+      "alt": [
+        "Ich mag Musik hören."
+      ],
+      "luecke": 1,
+      "falsch": [
+        "想",
+        "是"
+      ],
+      "erklaerung": "喜欢 + Verb = etwas gern tun."
+    },
+    {
+      "id": "s2",
+      "zh": "你 周末 喜欢 做 什么",
+      "py": "nǐ zhōumò xǐhuan zuò shénme",
+      "de": "Was machst du am Wochenende gern?",
+      "alt": [
+        "Was machst du gern am Wochenende?"
+      ]
+    },
+    {
+      "id": "s3",
+      "zh": "我们 一起 去 看 电影 吧",
+      "py": "wǒmen yìqǐ qù kàn diànyǐng ba",
+      "de": "Lass uns zusammen einen Film ansehen gehen!",
+      "alt": [
+        "Lass uns zusammen ins Kino gehen!",
+        "Gehen wir zusammen ins Kino!"
+      ],
+      "luecke": 5,
+      "falsch": [
+        "吗",
+        "呢"
+      ],
+      "erklaerung": "吧 am Ende macht einen Vorschlag: „Lass uns …!“"
+    },
+    {
+      "id": "s4",
+      "zh": "我 觉得 这 个 电影 很 好看",
+      "py": "wǒ juéde zhè ge diànyǐng hěn hǎokàn",
+      "de": "Ich finde diesen Film sehr gut.",
+      "alt": [
+        "Ich finde den Film sehr gut.",
+        "Ich finde diesen Film schön."
+      ]
+    },
+    {
+      "id": "s5",
+      "zh": "因为 下雨 所以 我 不 去 跑步",
+      "py": "yīnwèi xiàyǔ suǒyǐ wǒ bú qù pǎobù",
+      "de": "Weil es regnet, gehe ich nicht joggen.",
+      "luecke": 2,
+      "falsch": [
+        "但是",
+        "和"
+      ],
+      "erklaerung": "因为 … 所以 … – im Chinesischen stehen oft beide Teile."
+    },
+    {
+      "id": "s6",
+      "zh": "他 每天 跑步",
+      "py": "tā měitiān pǎobù",
+      "de": "Er joggt jeden Tag.",
+      "alt": [
+        "Er läuft jeden Tag."
+      ]
+    },
+    {
+      "id": "s7",
+      "zh": "我 很 高兴 认识 你",
+      "py": "wǒ hěn gāoxìng rènshi nǐ",
+      "de": "Ich freue mich sehr, dich kennenzulernen.",
+      "alt": [
+        "Freut mich sehr, dich kennenzulernen.",
+        "Schön, dich kennenzulernen."
+      ]
+    },
+    {
+      "id": "s8",
+      "zh": "她 唱歌 唱 得 很 好",
+      "py": "tā chànggē chàng de hěn hǎo",
+      "de": "Sie singt sehr gut.",
+      "luecke": 3,
+      "falsch": [
+        "的",
+        "地"
+      ],
+      "erklaerung": "Wie gut man etwas tut: Verb + 得 + Bewertung. Mit Objekt wird das Verb wiederholt."
+    },
+    {
+      "id": "s9",
+      "zh": "我 爱 我 的 家",
+      "py": "wǒ ài wǒ de jiā",
+      "de": "Ich liebe meine Familie.",
+      "alt": [
+        "Ich liebe mein Zuhause."
+      ]
+    },
+    {
+      "id": "s10",
+      "zh": "你 喜欢 什么 运动",
+      "py": "nǐ xǐhuan shénme yùndòng",
+      "de": "Welchen Sport magst du?",
+      "alt": [
+        "Was für Sport magst du?"
+      ]
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-kan",
+      "zh": "看",
+      "py": "kàn",
+      "de": "sehen, schauen",
+      "teile": [
+        {
+          "zh": "手",
+          "de": "Hand"
+        },
+        {
+          "zh": "目",
+          "de": "Auge"
+        }
+      ],
+      "merk": "Die Hand über den Augen – in die Ferne schauen."
+    },
+    {
+      "id": "z-xiang",
+      "zh": "想",
+      "py": "xiǎng",
+      "de": "denken, möchten",
+      "teile": [
+        {
+          "zh": "相",
+          "de": "gegenseitig – gibt den Laut"
+        },
+        {
+          "zh": "心",
+          "de": "Herz"
+        }
+      ],
+      "merk": "Mit dem Herzen denken."
+    },
+    {
+      "id": "z-xiu",
+      "zh": "休",
+      "py": "xiū",
+      "de": "ausruhen",
+      "teile": [
+        {
+          "zh": "亻",
+          "de": "Mensch"
+        },
+        {
+          "zh": "木",
+          "de": "Baum"
+        }
+      ],
+      "merk": "Ein Mensch lehnt sich an einen Baum."
+    },
+    {
+      "id": "z-ting",
+      "zh": "听",
+      "py": "tīng",
+      "de": "hören",
+      "teile": [
+        {
+          "zh": "口",
+          "de": "Mund"
+        },
+        {
+          "zh": "斤",
+          "de": "gibt den Laut jīn"
+        }
+      ]
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-de",
+      "a": {
+        "zh": "的",
+        "py": "de",
+        "de": "Besitz, vor Nomen"
+      },
+      "b": {
+        "zh": "得",
+        "py": "de",
+        "de": "nach Verben (wie gut)"
+      },
+      "merk": "我的书 – mein Buch. 唱得好 – singt gut."
+    },
+    {
+      "id": "v-dian",
+      "a": {
+        "zh": "电影",
+        "py": "diànyǐng",
+        "de": "Film"
+      },
+      "b": {
+        "zh": "电脑",
+        "py": "diànnǎo",
+        "de": "Computer"
+      },
+      "merk": "Beide mit 电 (Strom): „elektrischer Schatten“ und „elektrisches Gehirn“."
+    }
+  ]
+}

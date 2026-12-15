@@ -8,6 +8,7 @@ Live: https://tomblank67-pixel.github.io/BrainGuide/
 | Aufgabe | Anleitung | Code anfassen? |
 |---|---|---|
 | Neuen **Kurs** in einem bestehenden Lernfeld (z. B. Chinesisch unter Sprachen) | [`docs/neuer-kurs.md`](docs/neuer-kurs.md) | ❌ nein, nur JSON |
+| Neue **Einheit im Chinesisch-Lernpfad** | [`CONTENT.md`](CONTENT.md) → Abschnitt „Lernpfad-Kurse“ | ❌ nein, nur JSON |
 | Neue **Lektionen** zu einem bestehenden Kurs | [`docs/neuer-kurs.md`](docs/neuer-kurs.md) → Abschnitt „Lektion ergänzen“ | ❌ nein |
 | Komplett neues **Lernfeld** (z. B. „Geschichte“) | [`docs/neues-lernfeld.md`](docs/neues-lernfeld.md) | ❌ nein |
 | Neue **Funktion** in der App (Kalender, Push, neuer Quiztyp …) | [`docs/neue-funktion.md`](docs/neue-funktion.md) | ✅ ja |
@@ -23,11 +24,14 @@ public/content/          ← ALLE Lerninhalte (JSON). Format: CONTENT.md
   <lernfeld>/lernfeld.json
   <lernfeld>/<kurs>/kurs.json
   <lernfeld>/<kurs>/<lektion>.json
+  sprachen/chinesisch/einheiten/<id>.json  ← Lernpfad-Einheiten (Wörter, Sätze, Zeichen)
 scripts/validate-content.mjs  ← prüft Inhalte, läuft vor jedem Build
 src/
-  pages/                 ← Seiten (Home, Entdecken, LernfeldSeite, KursSeite, LektionSeite, Wiederholen, Einstellungen, Login, Register)
+  pages/                 ← Seiten (Home, Entdecken, LernfeldSeite, KursSeite, LektionSeite, Wiederholen, PfadSitzung, Einstellungen, Login, Register)
   components/            ← Karteikarten (Spaced Repetition), Quiz, Markdown, Layout, Logo
-  lib/                   ← content.ts (Typen + Laden), srs.ts (Wiederholungsplan), auth.tsx, supabase.ts, config.ts, theme.ts, speech.ts
+  components/pfad/       ← Lernpfad: PfadUebersicht (geschwungener Pfad), Uebungen (alle Übungstypen), Hanzi (Pinyin über Zeichen)
+  lib/                   ← content.ts (Typen + Laden), srs.ts (Wiederholungsplan), auth.tsx, supabase.ts, config.ts, theme.ts, speech.ts (Vorlesen + Spracherkennung)
+  lib/pfad/              ← typen.ts, generator.ts (Pfad + Übungen erzeugen), fortschritt.ts (XP, Serie, Sync), pinyin.ts, daten.ts
   styles.css             ← komplettes Design, CSS-Variablen für Tag/Nacht
 supabase/migrations/     ← Datenbankschema (nur neue Dateien anlegen, nie alte ändern)
 supabase/functions/      ← Edge Functions (register = Registrierung mit Einladungscode)
@@ -60,5 +64,8 @@ supabase/functions/      ← Edge Functions (register = Registrierung mit Einlad
 - ✅ Phase 1: Login, Einladungscodes, Startbildschirm, Entdecken, Tag/Nacht, PWA
 - ✅ Phase 2 (Engine): Lernfeld → Kurs → Lektion mit Lerntext, Kurzfassung, Karteikarten (Spaced Repetition,
   Tabelle `karten_fortschritt`), Quiz (Auswahl/Eingabe), Vorlesen per Sprachausgabe
+- ✅ Chinesisch-Lernpfad: 12 Einheiten (Töne bis Redewendungen), endlose Meisterrunden, 8 Übungsarten, XP/Serie/
+  Tagesziel, „Springen“-Test, Truhen, Karteikarten; Tabelle `pfad_fortschritt`. Neue Übungstypen: `lib/pfad/generator.ts`
+  + `components/pfad/Uebungen.tsx`
 - ⏳ Phase 3: Kalender (Login-Tage, Lernzeit automatisch + manuell nachtragbar in den Einstellungen)
 - ⏳ Phase 4: Termine/Erinnerungen pro Lernfeld, Web-Push (iPhone nur als installierte PWA), iCal-Feed

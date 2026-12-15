@@ -1,0 +1,342 @@
+{
+  "id": "redewendungen",
+  "titel": "Redewendungen",
+  "beschreibung": "Was Muttersprachler wirklich sagen.",
+  "emoji": "🐉",
+  "stufe": 6,
+  "tipps": "### Alltagsausdrücke\n- **加油！** – Gib Gas! Viel Erfolg! (wörtlich „Öl nachfüllen“)\n- **马马虎虎** – so lala (wörtlich „Pferd Pferd Tiger Tiger“)\n- **慢慢来** – immer mit der Ruhe\n- **随便** – egal, wie du willst\n- **辛苦了** – danke für deine Mühe (nach getaner Arbeit)\n\n### Höflich entschuldigen\n不好意思 ist leichter und oft verlegen („sorry“), 对不起 ist eine echte Entschuldigung.\n\n### Chengyu (成语)\nVier-Zeichen-Redewendungen mit Geschichte, z. B. **入乡随俗** – „ins Dorf kommen, den Sitten folgen“ (andere Länder, andere Sitten).",
+  "woerter": [
+    {
+      "id": "jiayou",
+      "zh": "加油",
+      "py": "jiāyóu",
+      "de": "Viel Erfolg!",
+      "alt": [
+        "Gib Gas!",
+        "Los!"
+      ],
+      "hinweis": "Wörtlich „Öl nachfüllen“."
+    },
+    {
+      "id": "mamahuhu",
+      "zh": "马马虎虎",
+      "py": "mǎmahūhū",
+      "de": "so lala",
+      "alt": [
+        "geht so"
+      ],
+      "hinweis": "Wörtlich „Pferd Pferd Tiger Tiger“."
+    },
+    {
+      "id": "mei-wenti",
+      "zh": "没问题",
+      "py": "méi wèntí",
+      "de": "kein Problem"
+    },
+    {
+      "id": "manman-lai",
+      "zh": "慢慢来",
+      "py": "mànmàn lái",
+      "de": "immer mit der Ruhe",
+      "alt": [
+        "langsam"
+      ]
+    },
+    {
+      "id": "suibian",
+      "zh": "随便",
+      "py": "suíbiàn",
+      "de": "egal",
+      "alt": [
+        "wie du willst"
+      ]
+    },
+    {
+      "id": "haojiu-bujian",
+      "zh": "好久不见",
+      "py": "hǎojiǔ bú jiàn",
+      "de": "lange nicht gesehen"
+    },
+    {
+      "id": "yilu-pingan",
+      "zh": "一路平安",
+      "py": "yílù píng'ān",
+      "de": "gute Reise"
+    },
+    {
+      "id": "ruxiang-suisu",
+      "zh": "入乡随俗",
+      "py": "rù xiāng suí sú",
+      "de": "andere Länder, andere Sitten"
+    },
+    {
+      "id": "bu-haoyisi",
+      "zh": "不好意思",
+      "py": "bù hǎoyìsi",
+      "de": "Entschuldigung (verlegen)",
+      "alt": [
+        "sorry",
+        "Entschuldigung"
+      ]
+    },
+    {
+      "id": "xinku-le",
+      "zh": "辛苦了",
+      "py": "xīnkǔ le",
+      "de": "danke für deine Mühe"
+    },
+    {
+      "id": "dangran",
+      "zh": "当然",
+      "py": "dāngrán",
+      "de": "natürlich",
+      "alt": [
+        "selbstverständlich"
+      ]
+    },
+    {
+      "id": "chabuduo",
+      "zh": "差不多",
+      "py": "chàbuduō",
+      "de": "ungefähr",
+      "alt": [
+        "fast",
+        "etwa"
+      ]
+    },
+    {
+      "id": "xiaoxin",
+      "zh": "小心",
+      "py": "xiǎoxīn",
+      "de": "Vorsicht",
+      "alt": [
+        "pass auf"
+      ]
+    },
+    {
+      "id": "zenmeyang",
+      "zh": "怎么样",
+      "py": "zěnmeyàng",
+      "de": "wie (ist es)?",
+      "alt": [
+        "wie geht es"
+      ]
+    },
+    {
+      "id": "zuijin",
+      "zh": "最近",
+      "py": "zuìjìn",
+      "de": "in letzter Zeit",
+      "alt": [
+        "neulich"
+      ]
+    },
+    {
+      "id": "bang",
+      "zh": "帮",
+      "py": "bāng",
+      "de": "helfen"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "好久不见 你 最近 怎么样",
+      "py": "hǎojiǔbújiàn nǐ zuìjìn zěnmeyàng",
+      "de": "Lange nicht gesehen! Wie geht es dir in letzter Zeit?",
+      "alt": [
+        "Lange nicht gesehen, wie geht es dir in letzter Zeit?"
+      ]
+    },
+    {
+      "id": "s2",
+      "zh": "马马虎虎 还 可以",
+      "py": "mǎmahūhū hái kěyǐ",
+      "de": "So lala, es geht.",
+      "alt": [
+        "Geht so, ganz okay."
+      ]
+    },
+    {
+      "id": "s3",
+      "zh": "明天 考试 加油",
+      "py": "míngtiān kǎoshì jiāyóu",
+      "de": "Morgen ist die Prüfung – viel Erfolg!",
+      "alt": [
+        "Morgen ist Prüfung, viel Erfolg!"
+      ]
+    },
+    {
+      "id": "s4",
+      "zh": "没问题 我 帮 你",
+      "py": "méiwèntí wǒ bāng nǐ",
+      "de": "Kein Problem, ich helfe dir.",
+      "luecke": 2,
+      "falsch": [
+        "在",
+        "叫"
+      ],
+      "erklaerung": "帮 + Person = jemandem helfen."
+    },
+    {
+      "id": "s5",
+      "zh": "不好意思 我 来 晚 了",
+      "py": "bùhǎoyìsi wǒ lái wǎn le",
+      "de": "Entschuldigung, ich bin spät dran.",
+      "alt": [
+        "Tut mir leid, ich bin zu spät.",
+        "Entschuldige, ich komme zu spät."
+      ],
+      "luecke": 0,
+      "falsch": [
+        "没关系",
+        "再见"
+      ],
+      "erklaerung": "不好意思 ist eine leichtere, oft verlegene Entschuldigung als 对不起."
+    },
+    {
+      "id": "s6",
+      "zh": "你 想 吃 什么 随便",
+      "py": "nǐ xiǎng chī shénme suíbiàn",
+      "de": "Was möchtest du essen? Egal!",
+      "luecke": 4,
+      "falsch": [
+        "当然",
+        "小心"
+      ],
+      "erklaerung": "随便 = egal, wie du willst. Freundlich, aber nicht zu oft benutzen!"
+    },
+    {
+      "id": "s7",
+      "zh": "小心 车",
+      "py": "xiǎoxīn chē",
+      "de": "Vorsicht, Auto!",
+      "alt": [
+        "Pass auf, ein Auto!"
+      ]
+    },
+    {
+      "id": "s8",
+      "zh": "一路平安",
+      "py": "yílùpíng'ān",
+      "de": "Gute Reise!"
+    },
+    {
+      "id": "s9",
+      "zh": "我们 差不多 到 了",
+      "py": "wǒmen chàbuduō dào le",
+      "de": "Wir sind fast da.",
+      "alt": [
+        "Wir sind ungefähr da."
+      ]
+    },
+    {
+      "id": "s10",
+      "zh": "你 辛苦 了",
+      "py": "nǐ xīnkǔ le",
+      "de": "Danke für deine Mühe!",
+      "alt": [
+        "Du hast hart gearbeitet!"
+      ]
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-yi",
+      "zh": "意",
+      "py": "yì",
+      "de": "Bedeutung, Absicht",
+      "teile": [
+        {
+          "zh": "音",
+          "de": "Ton, Klang"
+        },
+        {
+          "zh": "心",
+          "de": "Herz"
+        }
+      ],
+      "merk": "Der Klang des Herzens – die Absicht."
+    },
+    {
+      "id": "z-an",
+      "zh": "安",
+      "py": "ān",
+      "de": "Frieden, sicher",
+      "teile": [
+        {
+          "zh": "宀",
+          "de": "Dach"
+        },
+        {
+          "zh": "女",
+          "de": "Frau"
+        }
+      ],
+      "merk": "Eine Frau unter dem Dach – Frieden."
+    },
+    {
+      "id": "z-wen",
+      "zh": "问",
+      "py": "wèn",
+      "de": "fragen",
+      "teile": [
+        {
+          "zh": "门",
+          "de": "Tür"
+        },
+        {
+          "zh": "口",
+          "de": "Mund"
+        }
+      ],
+      "merk": "Ein Mund an der Tür – fragen."
+    },
+    {
+      "id": "z-hu",
+      "zh": "虎",
+      "py": "hǔ",
+      "de": "Tiger",
+      "teile": [
+        {
+          "zh": "虍",
+          "de": "Tigerkopf"
+        },
+        {
+          "zh": "几",
+          "de": "Beine"
+        }
+      ]
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-wen",
+      "a": {
+        "zh": "问",
+        "py": "wèn",
+        "de": "fragen"
+      },
+      "b": {
+        "zh": "间",
+        "py": "jiān",
+        "de": "Raum (in 房间)"
+      },
+      "merk": "问 hat 口 (Mund) in der Tür, 间 hat 日 (Sonne)."
+    },
+    {
+      "id": "v-wan",
+      "a": {
+        "zh": "晚",
+        "py": "wǎn",
+        "de": "spät, Abend"
+      },
+      "b": {
+        "zh": "免",
+        "py": "miǎn",
+        "de": "befreien"
+      },
+      "merk": "晚 hat links 日 (Sonne) – Zeit des Tages."
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "id": "einkaufen",
+  "titel": "Einkaufen",
+  "beschreibung": "Preise, handeln, kaufen und verkaufen.",
+  "emoji": "🛍️",
+  "stufe": 3,
+  "tipps": "### Wie viel kostet das?\n这个**多少钱**？ – 二十**块**. 块 ist das Alltagswort für Yuan (offiziell 元).\n\n### 太 … 了\n太贵**了**！ = (Das ist) zu teuer! 太 + Adjektiv + 了 drückt „zu …“ oder Begeisterung aus: 太好了！ = Super!\n\n### 买 oder 卖?\n买 mǎi (3. Ton) = kaufen, 卖 mài (4. Ton) = verkaufen. Merkhilfe: 卖 hat oben ein 十 mehr – wer verkauft, hat mehr Ware.\n\n### Zählwörter\n个 (allgemein), 件 (Kleidung, Angelegenheiten): 这**件**衣服 = dieses Kleidungsstück.",
+  "woerter": [
+    {
+      "id": "mai-kaufen",
+      "zh": "买",
+      "py": "mǎi",
+      "de": "kaufen"
+    },
+    {
+      "id": "mai-verkaufen",
+      "zh": "卖",
+      "py": "mài",
+      "de": "verkaufen"
+    },
+    {
+      "id": "qian",
+      "zh": "钱",
+      "py": "qián",
+      "de": "Geld"
+    },
+    {
+      "id": "kuai",
+      "zh": "块",
+      "py": "kuài",
+      "de": "Yuan (umgangssprachlich)",
+      "alt": [
+        "Yuan",
+        "Stück"
+      ]
+    },
+    {
+      "id": "duoshao",
+      "zh": "多少",
+      "py": "duōshao",
+      "de": "wie viel",
+      "alt": [
+        "wie viele"
+      ]
+    },
+    {
+      "id": "gui",
+      "zh": "贵",
+      "py": "guì",
+      "de": "teuer"
+    },
+    {
+      "id": "pianyi",
+      "zh": "便宜",
+      "py": "piányi",
+      "de": "billig",
+      "alt": [
+        "günstig"
+      ]
+    },
+    {
+      "id": "zhe",
+      "zh": "这",
+      "py": "zhè",
+      "de": "dies",
+      "alt": [
+        "das hier",
+        "diese"
+      ]
+    },
+    {
+      "id": "na",
+      "zh": "那",
+      "py": "nà",
+      "de": "das (dort)",
+      "alt": [
+        "jenes",
+        "das"
+      ]
+    },
+    {
+      "id": "dongxi",
+      "zh": "东西",
+      "py": "dōngxi",
+      "de": "Sache",
+      "alt": [
+        "Ding",
+        "Dinge",
+        "Sachen"
+      ],
+      "hinweis": "Wörtlich „Ost-West“."
+    },
+    {
+      "id": "yifu",
+      "zh": "衣服",
+      "py": "yīfu",
+      "de": "Kleidung"
+    },
+    {
+      "id": "tai",
+      "zh": "太",
+      "py": "tài",
+      "de": "zu (sehr)",
+      "alt": [
+        "zu",
+        "allzu"
+      ]
+    },
+    {
+      "id": "keyi",
+      "zh": "可以",
+      "py": "kěyǐ",
+      "de": "können",
+      "alt": [
+        "dürfen"
+      ]
+    },
+    {
+      "id": "yidianr",
+      "zh": "一点儿",
+      "py": "yìdiǎnr",
+      "de": "ein bisschen",
+      "alt": [
+        "etwas"
+      ]
+    },
+    {
+      "id": "jian",
+      "zh": "件",
+      "py": "jiàn",
+      "de": "Zählwort für Kleidung"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "这 个 多少 钱",
+      "py": "zhè ge duōshao qián",
+      "de": "Wie viel kostet das?",
+      "alt": [
+        "Was kostet das?",
+        "Wie viel kostet dies?"
+      ],
+      "luecke": 2,
+      "falsch": [
+        "什么",
+        "几"
+      ],
+      "erklaerung": "多少 fragt nach Mengen und Preisen – auch über zehn."
+    },
+    {
+      "id": "s2",
+      "zh": "二十 块",
+      "py": "èrshí kuài",
+      "de": "Zwanzig Yuan.",
+      "alt": [
+        "20 Yuan."
+      ]
+    },
+    {
+      "id": "s3",
+      "zh": "太 贵 了",
+      "py": "tài guì le",
+      "de": "Das ist zu teuer!",
+      "alt": [
+        "Zu teuer!"
+      ],
+      "luecke": 2,
+      "falsch": [
+        "吗",
+        "的"
+      ],
+      "erklaerung": "太 … 了 heißt „zu …“: 太贵了 = zu teuer."
+    },
+    {
+      "id": "s4",
+      "zh": "可以 便宜 一点儿 吗",
+      "py": "kěyǐ piányi yìdiǎnr ma",
+      "de": "Geht es etwas billiger?",
+      "alt": [
+        "Kann es etwas billiger sein?",
+        "Geht es ein bisschen billiger?"
+      ]
+    },
+    {
+      "id": "s5",
+      "zh": "我 想 买 这 件 衣服",
+      "py": "wǒ xiǎng mǎi zhè jiàn yīfu",
+      "de": "Ich möchte dieses Kleidungsstück kaufen.",
+      "alt": [
+        "Ich möchte diese Kleidung kaufen."
+      ],
+      "luecke": 2,
+      "falsch": [
+        "卖",
+        "有"
+      ],
+      "erklaerung": "买 (mǎi, 3. Ton) = kaufen, 卖 (mài, 4. Ton) = verkaufen."
+    },
+    {
+      "id": "s6",
+      "zh": "那 个 很 便宜",
+      "py": "nà ge hěn piányi",
+      "de": "Das da ist sehr billig.",
+      "alt": [
+        "Jenes ist sehr billig.",
+        "Das ist sehr billig."
+      ]
+    },
+    {
+      "id": "s7",
+      "zh": "他 卖 东西",
+      "py": "tā mài dōngxi",
+      "de": "Er verkauft Sachen.",
+      "alt": [
+        "Er verkauft Dinge."
+      ],
+      "luecke": 1,
+      "falsch": [
+        "买",
+        "是"
+      ],
+      "erklaerung": "Er verkauft → 卖 (4. Ton, fallend)."
+    },
+    {
+      "id": "s8",
+      "zh": "你 有 钱 吗",
+      "py": "nǐ yǒu qián ma",
+      "de": "Hast du Geld?"
+    },
+    {
+      "id": "s9",
+      "zh": "这 件 衣服 太 贵 了",
+      "py": "zhè jiàn yīfu tài guì le",
+      "de": "Dieses Kleidungsstück ist zu teuer.",
+      "alt": [
+        "Diese Kleidung ist zu teuer."
+      ],
+      "luecke": 1,
+      "falsch": [
+        "个",
+        "杯"
+      ],
+      "erklaerung": "Kleidung zählt man mit 件."
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-qian",
+      "zh": "钱",
+      "py": "qián",
+      "de": "Geld",
+      "teile": [
+        {
+          "zh": "钅",
+          "de": "Metall"
+        },
+        {
+          "zh": "戋",
+          "de": "gibt den Laut"
+        }
+      ],
+      "merk": "Früher waren Münzen aus Metall."
+    },
+    {
+      "id": "z-gui",
+      "zh": "贵",
+      "py": "guì",
+      "de": "teuer",
+      "teile": [
+        {
+          "zh": "中",
+          "de": "Mitte"
+        },
+        {
+          "zh": "一",
+          "de": "eins"
+        },
+        {
+          "zh": "贝",
+          "de": "Muschel – altes Geld"
+        }
+      ],
+      "merk": "贝 (Muschel) war altes Zahlungsmittel – es steckt in vielen Geld-Wörtern."
+    },
+    {
+      "id": "z-mai",
+      "zh": "卖",
+      "py": "mài",
+      "de": "verkaufen",
+      "teile": [
+        {
+          "zh": "十",
+          "de": "zehn"
+        },
+        {
+          "zh": "买",
+          "de": "kaufen"
+        }
+      ],
+      "merk": "Verkaufen = Kaufen mit einem 十 obendrauf."
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-mai",
+      "a": {
+        "zh": "买",
+        "py": "mǎi",
+        "de": "kaufen"
+      },
+      "b": {
+        "zh": "卖",
+        "py": "mài",
+        "de": "verkaufen"
+      },
+      "merk": "卖 hat oben ein 十 zusätzlich. mǎi (3. Ton) kaufen – mài (4. Ton) verkaufen."
+    },
+    {
+      "id": "v-kuai",
+      "a": {
+        "zh": "块",
+        "py": "kuài",
+        "de": "Yuan/Stück"
+      },
+      "b": {
+        "zh": "快",
+        "py": "kuài",
+        "de": "schnell"
+      },
+      "merk": "Gleicher Laut: 块 hat 土 (Erde), 快 hat 忄 (Herz)."
+    }
+  ]
+}

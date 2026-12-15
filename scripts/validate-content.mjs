@@ -10,7 +10,7 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const fehler = []
 const warnungen = []
 const benutzt = new Set()
-let stats = { lernfelder: 0, kurse: 0, lektionen: 0, karten: 0, fragen: 0 }
+let stats = { lernfelder: 0, kurse: 0, lektionen: 0, karten: 0, fragen: 0, einheiten: 0, woerter: 0, saetze: 0 }
 
 const rel = (p) => relative(ROOT, p) || '.'
 const err = (datei, msg) => fehler.push(`${rel(datei)}: ${msg}`)
@@ -83,6 +83,50 @@ function pruefeLektion(datei, info) {
   })
 }
 
+// Lernpfad-Einheit (z. B. Chinesisch), Format: CONTENT.md → „Lernpfad“
+function pruefeEinheit(datei, id) {
+  const e = lese(datei)
+  if (!e) return
+  stats.einheiten++
+  if (e.id !== id) err(datei, `"id" (${e.id}) passt nicht zum Eintrag in kurs.json (${id})`)
+  for (const f of ['titel', 'beschreibung', 'emoji']) text(datei, e, f)
+  text(datei, e, 'tipps', false)
+  if (!Number.isInteger(e.stufe) || e.stufe < 1 || e.stufe > 9) err(datei, `"stufe" muss eine ganze Zahl von 1 bis 9 sein`)
+  const woerter = liste(datei, e, 'woerter')
+  const saetze = liste(datei, e, 'saetze')
+  if (woerter.length < 4) err(datei, 'eine Einheit braucht mindestens 4 Wörter')
+  ids(datei, woerter, 'Wort')
+  woerter.forEach((w, i) => {
+    stats.woerter++
+    const wo = `Wort ${w?.id ?? '#' + (i + 1)}`
+    for (const f of ['zh', 'py', 'de']) if (typeof w?.[f] !== 'string' || !w[f].trim()) err(datei, `${wo}: "${f}" fehlt`)
+    if (w?.alt !== undefined && (!Array.isArray(w.alt) || w.alt.some((x) => typeof x !== 'string'))) err(datei, `${wo}: "alt" muss eine Liste von Texten sein`)
+    if (/[0-9]/.test(w?.py ?? '')) err(datei, `${wo}: Pinyin bitte mit Tonzeichen (nǐ), nicht mit Ziffern`)
+  })
+  ids(datei, saetze, 'Satz')
+  saetze.forEach((s, i) => {
+    stats.saetze++
+    const wo = `Satz ${s?.id ?? '#' + (i + 1)}`
+    for (const f of ['zh', 'py', 'de']) if (typeof s?.[f] !== 'string' || !s[f].trim()) return err(datei, `${wo}: "${f}" fehlt`)
+    const zh = s.zh.trim().split(/\s+/), py = s.py.trim().split(/\s+/)
+    if (zh.length !== py.length) err(datei, `${wo}: zh hat ${zh.length} Teile, py hat ${py.length} – sie müssen Wort für Wort zusammenpassen`)
+    if (/[。，！？.,!?]/.test(s.zh)) err(datei, `${wo}: keine Satzzeichen in "zh" (werden aus "de" abgeleitet)`)
+    if (s.luecke !== undefined) {
+      if (!Number.isInteger(s.luecke) || s.luecke < 0 || s.luecke >= zh.length) err(datei, `${wo}: "luecke" muss ein Index (ab 0) in zh sein`)
+      if (!Array.isArray(s.falsch) || !s.falsch.length) err(datei, `${wo}: zu "luecke" gehört "falsch" (Liste falscher Optionen)`)
+      else if (s.falsch.includes(zh[s.luecke])) err(datei, `${wo}: die richtige Lösung steht auch in "falsch"`)
+    }
+  })
+  ;(e.zeichen ?? []).forEach((z, i) => {
+    const wo = `Zeichen ${z?.id ?? '#' + (i + 1)}`
+    for (const f of ['id', 'zh', 'py', 'de']) if (typeof z?.[f] !== 'string') err(datei, `${wo}: "${f}" fehlt`)
+    if (!Array.isArray(z?.teile) || z.teile.length < 2 || z.teile.some((t) => !t?.zh || !t?.de)) err(datei, `${wo}: "teile" braucht mindestens 2 Einträge mit zh und de`)
+  })
+  ;(e.verwechslungen ?? []).forEach((v, i) => {
+    for (const s of ['a', 'b']) if (!v?.[s]?.zh || !v?.[s]?.py || !v?.[s]?.de) err(datei, `Verwechslung #${i + 1}: "${s}" braucht zh, py und de`)
+  })
+}
+
 function pruefeKurs(ordner, info) {
   const datei = join(ordner, 'kurs.json')
   const k = lese(datei)
@@ -92,6 +136,15 @@ function pruefeKurs(ordner, info) {
   text(datei, k, 'titel')
   if (k.sprache !== undefined && !/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(k.sprache))
     err(datei, `"sprache" muss ein Sprachcode wie "zh-CN" oder "es-ES" sein`)
+  if (k.pfad !== undefined) {
+    const einheiten = liste(datei, k.pfad, 'einheiten')
+    const gesehen = new Set()
+    for (const id of einheiten) {
+      if (typeof id !== 'string' || !ID.test(id)) err(datei, `pfad.einheiten: ungültige ID ${JSON.stringify(id)}`)
+      else if (gesehen.has(id)) err(datei, `pfad.einheiten: "${id}" ist doppelt`)
+      else gesehen.add(id), pruefeEinheit(join(ordner, 'einheiten', `${id}.json`), id)
+    }
+  }
   const lektionen = liste(datei, k, 'lektionen')
   ids(datei, lektionen, 'Lektion')
   lektionen.forEach((l) => {
@@ -145,5 +198,6 @@ if (fehler.length) {
   process.exit(1)
 }
 console.log(
-  `✅ Inhalte ok: ${stats.lernfelder} Lernfelder, ${stats.kurse} Kurse, ${stats.lektionen} Lektionen, ${stats.karten} Karten, ${stats.fragen} Quizfragen`,
+  `✅ Inhalte ok: ${stats.lernfelder} Lernfelder, ${stats.kurse} Kurse, ${stats.lektionen} Lektionen, ${stats.karten} Karten, ${stats.fragen} Quizfragen` +
+    (stats.einheiten ? `, ${stats.einheiten} Pfad-Einheiten (${stats.woerter} Wörter, ${stats.saetze} Sätze)` : ''),
 )

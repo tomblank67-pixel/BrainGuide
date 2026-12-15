@@ -1,0 +1,11 @@
+{
+  "id": "chinesisch",
+  "titel": "Chinesisch",
+  "beschreibung": "Endloser Lernpfad mit Hanzi, Pinyin, Tönen, Sätzen, Hören und Sprechen.",
+  "emoji": "🇨🇳",
+  "sprache": "zh-CN",
+  "lektionen": [],
+  "pfad": {
+    "einheiten": ["grundlagen", "ich-und-du", "zahlen", "familie", "essen", "zeit", "einkaufen", "orte", "reisen", "arbeit", "freizeit", "redewendungen"]
+  }
+}

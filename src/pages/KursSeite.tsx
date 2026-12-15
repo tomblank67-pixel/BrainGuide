@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { kartenSchluessel, loadKurs, loadLektion, type Kurs, type Lektion } from '../lib/content'
 import { istFaellig, ladeStaende } from '../lib/srs'
+import { ladePfad } from '../lib/pfad/daten'
+import type { Einheit } from '../lib/pfad/typen'
+import { PfadUebersicht } from '../components/pfad/PfadUebersicht'
 
 export function KursSeite() {
   const { feld = '', kurs: kursId = '' } = useParams()
@@ -9,10 +12,18 @@ export function KursSeite() {
   const [lektionen, setLektionen] = useState<Lektion[]>([])
   const [faellig, setFaellig] = useState<Record<string, number> | null>(null)
   const [fehler, setFehler] = useState(false)
+  const [einheiten, setEinheiten] = useState<Einheit[] | null>(null)
 
   useEffect(() => {
     loadKurs(feld, kursId)
       .then(async (k) => {
+        if (k.pfad) {
+          // Lernpfad-Kurs (z. B. Chinesisch): eigene Ansicht
+          const d = await ladePfad(feld, kursId)
+          setEinheiten(d.einheiten)
+          setKurs(d.kurs)
+          return
+        }
         setKurs(k)
         const [ls, staende] = await Promise.all([
           Promise.all(k.lektionen.map((l) => loadLektion(feld, kursId, l.id))),
@@ -30,6 +41,7 @@ export function KursSeite() {
 
   if (fehler) return <p className="error">Diesen Kurs gibt es (noch) nicht.</p>
   if (!kurs) return <p className="muted">Lädt…</p>
+  if (kurs.pfad) return einheiten ? <PfadUebersicht feld={feld} kurs={kurs} einheiten={einheiten} /> : <p className="muted">Lädt…</p>
 
   const summeFaellig = faellig ? Object.values(faellig).reduce((a, b) => a + b, 0) : 0
 

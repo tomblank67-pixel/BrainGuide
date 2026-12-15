@@ -12,6 +12,7 @@ import { Einstellungen } from './pages/Einstellungen'
 import { KursSeite } from './pages/KursSeite'
 import { LektionSeite } from './pages/LektionSeite'
 import { Wiederholen } from './pages/Wiederholen'
+import { PfadSitzung } from './pages/PfadSitzung'
 
 function Splash({ text }: { text?: string }) {
   return (
@@ -38,6 +39,8 @@ function AppRoutes() {
 
   return (
     <Routes>
+      {/* Übungsrunden im Lernpfad laufen im Vollbild ohne Navigation */}
+      <Route path="lernfeld/:feld/:kurs/pfad/:knoten" element={<PfadSitzung />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="entdecken" element={<Entdecken />} />

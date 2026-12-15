@@ -1,0 +1,322 @@
+{
+  "id": "familie",
+  "titel": "Familie",
+  "beschreibung": "Eltern, Geschwister, Kinder – und wer hat was?",
+  "emoji": "👨‍👩‍👧",
+  "stufe": 2,
+  "tipps": "### 有 – haben\n我**有**一个哥哥 = Ich habe einen älteren Bruder. Verneint wird **immer** mit 没: 我**没有**姐姐. (Nie 不有!)\n\n### Zählwörter\nZwischen Zahl und Nomen steht ein Zählwort. Das häufigste ist **个** (ge): 三**个**人 = drei Personen.\n\n### Besitz mit 的\n我**的**朋友 = mein Freund. Bei engen Personen fällt 的 oft weg: 我妈妈 = meine Mama.\n\n### Geschwister\nChinesisch unterscheidet ältere und jüngere Geschwister: 哥哥 (älterer Bruder), 弟弟 (jüngerer Bruder), 姐姐 (ältere Schwester), 妹妹 (jüngere Schwester).",
+  "woerter": [
+    {
+      "id": "baba",
+      "zh": "爸爸",
+      "py": "bàba",
+      "de": "Papa",
+      "alt": [
+        "Vater"
+      ]
+    },
+    {
+      "id": "mama",
+      "zh": "妈妈",
+      "py": "māma",
+      "de": "Mama",
+      "alt": [
+        "Mutter"
+      ]
+    },
+    {
+      "id": "gege",
+      "zh": "哥哥",
+      "py": "gēge",
+      "de": "älterer Bruder"
+    },
+    {
+      "id": "jiejie",
+      "zh": "姐姐",
+      "py": "jiějie",
+      "de": "ältere Schwester"
+    },
+    {
+      "id": "didi",
+      "zh": "弟弟",
+      "py": "dìdi",
+      "de": "jüngerer Bruder"
+    },
+    {
+      "id": "meimei",
+      "zh": "妹妹",
+      "py": "mèimei",
+      "de": "jüngere Schwester"
+    },
+    {
+      "id": "you",
+      "zh": "有",
+      "py": "yǒu",
+      "de": "haben",
+      "alt": [
+        "es gibt"
+      ]
+    },
+    {
+      "id": "meiyou",
+      "zh": "没有",
+      "py": "méiyǒu",
+      "de": "nicht haben",
+      "alt": [
+        "es gibt nicht"
+      ]
+    },
+    {
+      "id": "jia",
+      "zh": "家",
+      "py": "jiā",
+      "de": "Familie",
+      "alt": [
+        "Zuhause",
+        "Haus"
+      ]
+    },
+    {
+      "id": "de",
+      "zh": "的",
+      "py": "de",
+      "de": "Besitzpartikel (mein, dein …)",
+      "hinweis": "我的 = mein, 你的 = dein."
+    },
+    {
+      "id": "ge",
+      "zh": "个",
+      "py": "gè",
+      "de": "Zählwort (allgemein)",
+      "alt": [
+        "Stück"
+      ]
+    },
+    {
+      "id": "he",
+      "zh": "和",
+      "py": "hé",
+      "de": "und",
+      "hinweis": "Verbindet nur Nomen, keine Sätze."
+    },
+    {
+      "id": "haizi",
+      "zh": "孩子",
+      "py": "háizi",
+      "de": "Kind"
+    },
+    {
+      "id": "pengyou",
+      "zh": "朋友",
+      "py": "péngyou",
+      "de": "Freund",
+      "alt": [
+        "Freundin"
+      ]
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "我 有 一 个 哥哥",
+      "py": "wǒ yǒu yí ge gēge",
+      "de": "Ich habe einen älteren Bruder.",
+      "luecke": 3,
+      "falsch": [
+        "的",
+        "是"
+      ],
+      "erklaerung": "Zwischen Zahl und Nomen steht ein Zählwort – 个 ist das häufigste."
+    },
+    {
+      "id": "s2",
+      "zh": "她 没有 姐姐",
+      "py": "tā méiyǒu jiějie",
+      "de": "Sie hat keine ältere Schwester.",
+      "luecke": 1,
+      "falsch": [
+        "不有",
+        "不是"
+      ],
+      "erklaerung": "有 wird immer mit 没 verneint, nie mit 不."
+    },
+    {
+      "id": "s3",
+      "zh": "他 是 我 的 朋友",
+      "py": "tā shì wǒ de péngyou",
+      "de": "Er ist mein Freund.",
+      "luecke": 3,
+      "falsch": [
+        "吗",
+        "个"
+      ],
+      "erklaerung": "的 zeigt Besitz: 我的 = mein, 你的 = dein."
+    },
+    {
+      "id": "s4",
+      "zh": "我 爸爸 和 我 妈妈",
+      "py": "wǒ bàba hé wǒ māma",
+      "de": "Mein Papa und meine Mama.",
+      "alt": [
+        "Mein Vater und meine Mutter."
+      ],
+      "erklaerung": "Bei Familie fällt 的 meist weg: 我爸爸 statt 我的爸爸."
+    },
+    {
+      "id": "s5",
+      "zh": "你 家 有 几 个 人",
+      "py": "nǐ jiā yǒu jǐ ge rén",
+      "de": "Wie viele Personen hat deine Familie?",
+      "alt": [
+        "Wie viele Leute sind in deiner Familie?"
+      ]
+    },
+    {
+      "id": "s6",
+      "zh": "我 家 有 四 个 人",
+      "py": "wǒ jiā yǒu sì ge rén",
+      "de": "Meine Familie hat vier Personen.",
+      "alt": [
+        "In meiner Familie sind vier Personen."
+      ]
+    },
+    {
+      "id": "s7",
+      "zh": "我 有 两 个 孩子",
+      "py": "wǒ yǒu liǎng ge háizi",
+      "de": "Ich habe zwei Kinder.",
+      "luecke": 2,
+      "falsch": [
+        "二",
+        "十"
+      ],
+      "erklaerung": "Vor Zählwörtern heißt zwei 两, nicht 二."
+    },
+    {
+      "id": "s8",
+      "zh": "我 妹妹 是 学生",
+      "py": "wǒ mèimei shì xuésheng",
+      "de": "Meine jüngere Schwester ist Studentin.",
+      "alt": [
+        "Meine jüngere Schwester ist Schülerin."
+      ]
+    },
+    {
+      "id": "s9",
+      "zh": "你 有 弟弟 吗",
+      "py": "nǐ yǒu dìdi ma",
+      "de": "Hast du einen jüngeren Bruder?"
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-jia",
+      "zh": "家",
+      "py": "jiā",
+      "de": "Familie, Zuhause",
+      "teile": [
+        {
+          "zh": "宀",
+          "de": "Dach"
+        },
+        {
+          "zh": "豕",
+          "de": "Schwein"
+        }
+      ],
+      "merk": "Ein Schwein unter dem Dach – früher ein Zeichen für ein Zuhause mit Wohlstand."
+    },
+    {
+      "id": "z-jie",
+      "zh": "姐",
+      "py": "jiě",
+      "de": "ältere Schwester",
+      "teile": [
+        {
+          "zh": "女",
+          "de": "Frau"
+        },
+        {
+          "zh": "且",
+          "de": "gibt den Laut"
+        }
+      ]
+    },
+    {
+      "id": "z-mei",
+      "zh": "妹",
+      "py": "mèi",
+      "de": "jüngere Schwester",
+      "teile": [
+        {
+          "zh": "女",
+          "de": "Frau"
+        },
+        {
+          "zh": "未",
+          "de": "gibt den Laut wèi"
+        }
+      ]
+    },
+    {
+      "id": "z-hai",
+      "zh": "孩",
+      "py": "hái",
+      "de": "Kind",
+      "teile": [
+        {
+          "zh": "子",
+          "de": "Kind"
+        },
+        {
+          "zh": "亥",
+          "de": "gibt den Laut"
+        }
+      ]
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-you",
+      "a": {
+        "zh": "有",
+        "py": "yǒu",
+        "de": "haben"
+      },
+      "b": {
+        "zh": "友",
+        "py": "yǒu",
+        "de": "Freund (in 朋友)"
+      },
+      "merk": "Beide yǒu! 有 hat unten 月, 友 hat unten 又."
+    },
+    {
+      "id": "v-gege",
+      "a": {
+        "zh": "哥哥",
+        "py": "gēge",
+        "de": "älterer Bruder"
+      },
+      "b": {
+        "zh": "弟弟",
+        "py": "dìdi",
+        "de": "jüngerer Bruder"
+      },
+      "merk": "哥 = zwei 可 übereinander – der Große. 弟 – der Kleine."
+    },
+    {
+      "id": "v-jiejie",
+      "a": {
+        "zh": "姐姐",
+        "py": "jiějie",
+        "de": "ältere Schwester"
+      },
+      "b": {
+        "zh": "妹妹",
+        "py": "mèimei",
+        "de": "jüngere Schwester"
+      },
+      "merk": "Beide mit 女. 姐 = älter, 妹 = jünger."
+    }
+  ]
+}

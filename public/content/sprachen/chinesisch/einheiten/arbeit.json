@@ -1,0 +1,337 @@
+{
+  "id": "arbeit",
+  "titel": "Arbeit & Alltag",
+  "beschreibung": "Büro, Kollegen, Termine – und Feierabend.",
+  "emoji": "💼",
+  "stufe": 4,
+  "tipps": "### Ort vor dem Verb\n在 + Ort steht **vor** dem Verb: 我**在公司**工作 = Ich arbeite in der Firma.\n\n### 了 – etwas ist passiert\n了 am Satzende zeigt: etwas ist geschehen oder hat sich verändert. 他下班**了** = Er hat Feierabend gemacht.\n\n### Noch nicht: 还没\nWas (noch) nicht passiert ist: **没** + Verb, **ohne** 了: 我**还没**吃饭.\n\n### 不 oder 没?\n不 = Gegenwart, Zukunft, Gewohnheit. 没 = Vergangenheit und bei 有.",
+  "woerter": [
+    {
+      "id": "gongzuo",
+      "zh": "工作",
+      "py": "gōngzuò",
+      "de": "arbeiten",
+      "alt": [
+        "Arbeit"
+      ]
+    },
+    {
+      "id": "gongsi",
+      "zh": "公司",
+      "py": "gōngsī",
+      "de": "Firma",
+      "alt": [
+        "Unternehmen"
+      ]
+    },
+    {
+      "id": "mang",
+      "zh": "忙",
+      "py": "máng",
+      "de": "beschäftigt",
+      "alt": [
+        "viel zu tun"
+      ]
+    },
+    {
+      "id": "lei",
+      "zh": "累",
+      "py": "lèi",
+      "de": "müde",
+      "alt": [
+        "erschöpft"
+      ]
+    },
+    {
+      "id": "kaihui",
+      "zh": "开会",
+      "py": "kāihuì",
+      "de": "eine Besprechung haben",
+      "alt": [
+        "Meeting",
+        "Sitzung"
+      ]
+    },
+    {
+      "id": "diannao",
+      "zh": "电脑",
+      "py": "diànnǎo",
+      "de": "Computer",
+      "hinweis": "Wörtlich „elektrisches Gehirn“."
+    },
+    {
+      "id": "tongshi",
+      "zh": "同事",
+      "py": "tóngshì",
+      "de": "Kollege",
+      "alt": [
+        "Kollegin"
+      ]
+    },
+    {
+      "id": "shangban",
+      "zh": "上班",
+      "py": "shàngbān",
+      "de": "zur Arbeit gehen"
+    },
+    {
+      "id": "xiaban",
+      "zh": "下班",
+      "py": "xiàbān",
+      "de": "Feierabend machen",
+      "alt": [
+        "Feierabend"
+      ]
+    },
+    {
+      "id": "meitian",
+      "zh": "每天",
+      "py": "měitiān",
+      "de": "jeden Tag",
+      "alt": [
+        "täglich"
+      ]
+    },
+    {
+      "id": "yijing",
+      "zh": "已经",
+      "py": "yǐjīng",
+      "de": "schon",
+      "alt": [
+        "bereits"
+      ]
+    },
+    {
+      "id": "le",
+      "zh": "了",
+      "py": "le",
+      "de": "Partikel für Abgeschlossenes"
+    },
+    {
+      "id": "hai",
+      "zh": "还",
+      "py": "hái",
+      "de": "noch"
+    },
+    {
+      "id": "mei",
+      "zh": "没",
+      "py": "méi",
+      "de": "nicht (Vergangenheit)",
+      "alt": [
+        "nicht"
+      ]
+    },
+    {
+      "id": "xiawu",
+      "zh": "下午",
+      "py": "xiàwǔ",
+      "de": "Nachmittag",
+      "alt": [
+        "nachmittags"
+      ]
+    },
+    {
+      "id": "man",
+      "zh": "慢",
+      "py": "màn",
+      "de": "langsam"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "你 在 哪儿 工作",
+      "py": "nǐ zài nǎr gōngzuò",
+      "de": "Wo arbeitest du?",
+      "luecke": 1,
+      "falsch": [
+        "是",
+        "去"
+      ],
+      "erklaerung": "Der Ort (在 + Ort) steht vor dem Verb."
+    },
+    {
+      "id": "s2",
+      "zh": "我 在 公司 工作",
+      "py": "wǒ zài gōngsī gōngzuò",
+      "de": "Ich arbeite in einer Firma.",
+      "alt": [
+        "Ich arbeite in der Firma."
+      ]
+    },
+    {
+      "id": "s3",
+      "zh": "我 每天 八 点 上班",
+      "py": "wǒ měitiān bā diǎn shàngbān",
+      "de": "Ich gehe jeden Tag um acht Uhr zur Arbeit.",
+      "alt": [
+        "Jeden Tag gehe ich um acht Uhr zur Arbeit.",
+        "Ich fange jeden Tag um acht Uhr an zu arbeiten."
+      ]
+    },
+    {
+      "id": "s4",
+      "zh": "今天 我 很 忙",
+      "py": "jīntiān wǒ hěn máng",
+      "de": "Heute bin ich sehr beschäftigt.",
+      "alt": [
+        "Ich bin heute sehr beschäftigt.",
+        "Heute habe ich viel zu tun."
+      ]
+    },
+    {
+      "id": "s5",
+      "zh": "他 已经 下班 了",
+      "py": "tā yǐjīng xiàbān le",
+      "de": "Er hat schon Feierabend.",
+      "alt": [
+        "Er hat schon Feierabend gemacht."
+      ],
+      "luecke": 3,
+      "falsch": [
+        "吗",
+        "的"
+      ],
+      "erklaerung": "了 am Satzende zeigt: etwas ist geschehen oder hat sich verändert."
+    },
+    {
+      "id": "s6",
+      "zh": "我 还 没 吃 饭",
+      "py": "wǒ hái méi chī fàn",
+      "de": "Ich habe noch nicht gegessen.",
+      "luecke": 2,
+      "falsch": [
+        "不",
+        "了"
+      ],
+      "erklaerung": "Was noch nicht passiert ist: 没 + Verb, ohne 了."
+    },
+    {
+      "id": "s7",
+      "zh": "我们 下午 开会",
+      "py": "wǒmen xiàwǔ kāihuì",
+      "de": "Wir haben am Nachmittag eine Besprechung.",
+      "alt": [
+        "Wir haben nachmittags eine Besprechung.",
+        "Wir haben heute Nachmittag ein Meeting."
+      ]
+    },
+    {
+      "id": "s8",
+      "zh": "我 的 电脑 太 慢 了",
+      "py": "wǒ de diànnǎo tài màn le",
+      "de": "Mein Computer ist zu langsam.",
+      "luecke": 4,
+      "falsch": [
+        "好",
+        "忙"
+      ],
+      "erklaerung": "太 … 了 = zu …"
+    },
+    {
+      "id": "s9",
+      "zh": "我 和 同事 一起 吃 饭",
+      "py": "wǒ hé tóngshì yìqǐ chī fàn",
+      "de": "Ich esse mit Kollegen zusammen.",
+      "alt": [
+        "Ich esse zusammen mit Kollegen.",
+        "Ich esse mit meinem Kollegen zusammen."
+      ],
+      "erklaerung": "A 和 B 一起 + Verb = A tut etwas zusammen mit B."
+    },
+    {
+      "id": "s10",
+      "zh": "我 太 累 了",
+      "py": "wǒ tài lèi le",
+      "de": "Ich bin zu müde.",
+      "alt": [
+        "Ich bin so müde.",
+        "Ich bin total müde."
+      ]
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-mang",
+      "zh": "忙",
+      "py": "máng",
+      "de": "beschäftigt",
+      "teile": [
+        {
+          "zh": "忄",
+          "de": "Herz"
+        },
+        {
+          "zh": "亡",
+          "de": "verloren"
+        }
+      ],
+      "merk": "Wer zu beschäftigt ist, verliert sein Herz."
+    },
+    {
+      "id": "z-lei",
+      "zh": "累",
+      "py": "lèi",
+      "de": "müde",
+      "teile": [
+        {
+          "zh": "田",
+          "de": "Feld"
+        },
+        {
+          "zh": "糸",
+          "de": "Faden"
+        }
+      ],
+      "merk": "Den ganzen Tag auf dem Feld – müde."
+    },
+    {
+      "id": "z-gong",
+      "zh": "公",
+      "py": "gōng",
+      "de": "öffentlich",
+      "teile": [
+        {
+          "zh": "八",
+          "de": "acht / teilen"
+        },
+        {
+          "zh": "厶",
+          "de": "privat"
+        }
+      ],
+      "merk": "Das Private aufteilen – öffentlich."
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-yi",
+      "a": {
+        "zh": "已",
+        "py": "yǐ",
+        "de": "schon (in 已经)"
+      },
+      "b": {
+        "zh": "己",
+        "py": "jǐ",
+        "de": "selbst"
+      },
+      "merk": "已 ist oben halb geschlossen, 己 ganz offen."
+    },
+    {
+      "id": "v-bu",
+      "a": {
+        "zh": "不",
+        "py": "bù",
+        "de": "nicht (Gegenwart/Gewohnheit)"
+      },
+      "b": {
+        "zh": "没",
+        "py": "méi",
+        "de": "nicht (Vergangenheit, bei 有)"
+      },
+      "merk": "我不去 = ich gehe nicht. 我没去 = ich bin nicht gegangen."
+    }
+  ]
+}

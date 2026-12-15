@@ -1,0 +1,344 @@
+{
+  "id": "reisen",
+  "titel": "Reisen",
+  "beschreibung": "Flughafen, Taxi, Hotel und Tickets.",
+  "emoji": "✈️",
+  "stufe": 4,
+  "tipps": "### 从 … 到 …\nvon … bis/nach …: **从**北京**到**上海 = von Peking nach Shanghai.\n\n### Entfernung mit 离\nA **离** B 远/近 = A ist weit/nah von B: 机场**离**酒店很远.\n\n### Zählwort 张\nFlache Dinge zählt man mit **张**: 一张票 (ein Ticket), 一张桌子 (ein Tisch).\n\n### 需要 und 要\n需要 = brauchen (Bedarf). 要 kann „brauchen/dauern“ heißen: 要三个小时 = dauert drei Stunden.",
+  "woerter": [
+    {
+      "id": "feiji",
+      "zh": "飞机",
+      "py": "fēijī",
+      "de": "Flugzeug",
+      "hinweis": "Wörtlich „Flug-Maschine“."
+    },
+    {
+      "id": "jichang",
+      "zh": "机场",
+      "py": "jīchǎng",
+      "de": "Flughafen"
+    },
+    {
+      "id": "chuzuche",
+      "zh": "出租车",
+      "py": "chūzūchē",
+      "de": "Taxi"
+    },
+    {
+      "id": "ditie",
+      "zh": "地铁",
+      "py": "dìtiě",
+      "de": "U-Bahn"
+    },
+    {
+      "id": "piao",
+      "zh": "票",
+      "py": "piào",
+      "de": "Ticket",
+      "alt": [
+        "Fahrkarte",
+        "Karte"
+      ]
+    },
+    {
+      "id": "jiudian",
+      "zh": "酒店",
+      "py": "jiǔdiàn",
+      "de": "Hotel"
+    },
+    {
+      "id": "fangjian",
+      "zh": "房间",
+      "py": "fángjiān",
+      "de": "Zimmer",
+      "alt": [
+        "Raum"
+      ]
+    },
+    {
+      "id": "lvyou",
+      "zh": "旅游",
+      "py": "lǚyóu",
+      "de": "reisen",
+      "alt": [
+        "Tourismus",
+        "verreisen"
+      ]
+    },
+    {
+      "id": "li",
+      "zh": "离",
+      "py": "lí",
+      "de": "entfernt von",
+      "alt": [
+        "von"
+      ]
+    },
+    {
+      "id": "cong",
+      "zh": "从",
+      "py": "cóng",
+      "de": "von",
+      "alt": [
+        "aus",
+        "ab"
+      ]
+    },
+    {
+      "id": "dao",
+      "zh": "到",
+      "py": "dào",
+      "de": "bis",
+      "alt": [
+        "nach",
+        "ankommen"
+      ]
+    },
+    {
+      "id": "huzhao",
+      "zh": "护照",
+      "py": "hùzhào",
+      "de": "Reisepass",
+      "alt": [
+        "Pass"
+      ]
+    },
+    {
+      "id": "xuyao",
+      "zh": "需要",
+      "py": "xūyào",
+      "de": "brauchen",
+      "alt": [
+        "benötigen"
+      ]
+    },
+    {
+      "id": "xiaoshi",
+      "zh": "小时",
+      "py": "xiǎoshí",
+      "de": "Stunde"
+    },
+    {
+      "id": "zhang",
+      "zh": "张",
+      "py": "zhāng",
+      "de": "Zählwort für flache Dinge"
+    },
+    {
+      "id": "da",
+      "zh": "大",
+      "py": "dà",
+      "de": "groß"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "zh": "我 想 去 中国 旅游",
+      "py": "wǒ xiǎng qù Zhōngguó lǚyóu",
+      "de": "Ich möchte nach China reisen.",
+      "alt": [
+        "Ich will nach China reisen.",
+        "Ich möchte in China reisen."
+      ]
+    },
+    {
+      "id": "s2",
+      "zh": "机场 离 酒店 远 吗",
+      "py": "jīchǎng lí jiǔdiàn yuǎn ma",
+      "de": "Ist der Flughafen weit vom Hotel entfernt?",
+      "alt": [
+        "Ist der Flughafen weit vom Hotel?"
+      ],
+      "luecke": 1,
+      "falsch": [
+        "在",
+        "从"
+      ],
+      "erklaerung": "A 离 B 远/近 = A ist weit/nah von B."
+    },
+    {
+      "id": "s3",
+      "zh": "从 北京 到 上海 要 几 个 小时",
+      "py": "cóng Běijīng dào Shànghǎi yào jǐ ge xiǎoshí",
+      "de": "Wie viele Stunden braucht man von Peking nach Shanghai?",
+      "alt": [
+        "Wie viele Stunden dauert es von Peking nach Shanghai?"
+      ],
+      "luecke": 2,
+      "falsch": [
+        "在",
+        "离"
+      ],
+      "erklaerung": "从 … 到 … = von … nach …. 要 heißt hier „dauern“."
+    },
+    {
+      "id": "s4",
+      "zh": "我 要 一 张 票",
+      "py": "wǒ yào yì zhāng piào",
+      "de": "Ich möchte ein Ticket.",
+      "alt": [
+        "Ich nehme ein Ticket.",
+        "Ich möchte eine Fahrkarte."
+      ],
+      "luecke": 3,
+      "falsch": [
+        "个",
+        "杯"
+      ],
+      "erklaerung": "Flache Dinge (Tickets, Papier, Tische) zählt man mit 张."
+    },
+    {
+      "id": "s5",
+      "zh": "我们 坐 地铁 去 机场",
+      "py": "wǒmen zuò dìtiě qù jīchǎng",
+      "de": "Wir fahren mit der U-Bahn zum Flughafen.",
+      "alt": [
+        "Wir nehmen die U-Bahn zum Flughafen."
+      ]
+    },
+    {
+      "id": "s6",
+      "zh": "你 需要 护照",
+      "py": "nǐ xūyào hùzhào",
+      "de": "Du brauchst einen Reisepass.",
+      "alt": [
+        "Du brauchst einen Pass."
+      ]
+    },
+    {
+      "id": "s7",
+      "zh": "这 个 房间 很 大",
+      "py": "zhè ge fángjiān hěn dà",
+      "de": "Dieses Zimmer ist sehr groß.",
+      "alt": [
+        "Das Zimmer ist sehr groß."
+      ]
+    },
+    {
+      "id": "s8",
+      "zh": "我 坐 出租车 去 酒店",
+      "py": "wǒ zuò chūzūchē qù jiǔdiàn",
+      "de": "Ich fahre mit dem Taxi ins Hotel.",
+      "alt": [
+        "Ich nehme ein Taxi zum Hotel.",
+        "Ich fahre mit dem Taxi zum Hotel."
+      ],
+      "luecke": 1,
+      "falsch": [
+        "在",
+        "是"
+      ],
+      "erklaerung": "坐 + Verkehrsmittel = mit … fahren."
+    },
+    {
+      "id": "s9",
+      "zh": "飞机 几 点 到",
+      "py": "fēijī jǐ diǎn dào",
+      "de": "Um wie viel Uhr kommt das Flugzeug an?",
+      "alt": [
+        "Wann kommt das Flugzeug an?"
+      ],
+      "erklaerung": "Die Zeitfrage (几点) steht vor dem Verb."
+    }
+  ],
+  "zeichen": [
+    {
+      "id": "z-ji",
+      "zh": "机",
+      "py": "jī",
+      "de": "Maschine",
+      "teile": [
+        {
+          "zh": "木",
+          "de": "Holz"
+        },
+        {
+          "zh": "几",
+          "de": "gibt den Laut jǐ"
+        }
+      ],
+      "merk": "Früher waren Maschinen aus Holz."
+    },
+    {
+      "id": "z-fang",
+      "zh": "房",
+      "py": "fáng",
+      "de": "Haus, Zimmer",
+      "teile": [
+        {
+          "zh": "户",
+          "de": "Tür"
+        },
+        {
+          "zh": "方",
+          "de": "gibt den Laut fāng"
+        }
+      ]
+    },
+    {
+      "id": "z-jiu",
+      "zh": "酒",
+      "py": "jiǔ",
+      "de": "Alkohol",
+      "teile": [
+        {
+          "zh": "氵",
+          "de": "Wasser"
+        },
+        {
+          "zh": "酉",
+          "de": "Krug"
+        }
+      ],
+      "merk": "Flüssigkeit aus dem Krug. 酒店 heißt trotzdem einfach Hotel."
+    },
+    {
+      "id": "z-piao",
+      "zh": "票",
+      "py": "piào",
+      "de": "Ticket",
+      "teile": [
+        {
+          "zh": "西",
+          "de": "Westen"
+        },
+        {
+          "zh": "示",
+          "de": "zeigen"
+        }
+      ]
+    }
+  ],
+  "verwechslungen": [
+    {
+      "id": "v-da",
+      "a": {
+        "zh": "大",
+        "py": "dà",
+        "de": "groß"
+      },
+      "b": {
+        "zh": "太",
+        "py": "tài",
+        "de": "zu (sehr)"
+      },
+      "merk": "太 ist 大 mit einem zusätzlichen Punkt – „noch größer“, also zu viel."
+    },
+    {
+      "id": "v-ji",
+      "a": {
+        "zh": "几",
+        "py": "jǐ",
+        "de": "wie viele"
+      },
+      "b": {
+        "zh": "机",
+        "py": "jī",
+        "de": "Maschine"
+      },
+      "merk": "机 = 木 (Holz) + 几."
+    }
+  ]
+}
