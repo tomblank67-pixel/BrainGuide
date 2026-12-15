@@ -1,4 +1,5 @@
 # Nur die Einstellungen, die BrainGuide braucht. Projekt-Referenz kommt aus der GitHub Action.
+project_id = "BrainGuide"
 [functions.register]
 # Registrierung ist vor dem Login – daher ohne Nutzer-JWT aufrufbar.
 verify_jwt = false
