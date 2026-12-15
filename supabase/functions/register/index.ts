@@ -34,12 +34,24 @@ Deno.serve(async (req) => {
     return antwort(400, { error: 'Benutzername: 3–20 Zeichen, nur Kleinbuchstaben, Zahlen und _.' })
   if (password.length < 8) return antwort(400, { error: 'Das Passwort muss mindestens 8 Zeichen lang sein.' })
 
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+  // Neue Projekte stellen den Secret Key als JSON in SUPABASE_SECRET_KEYS bereit, ältere als SUPABASE_SERVICE_ROLE_KEY.
+  let serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+  try {
+    const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}')
+    serviceKey = (keys.default ?? Object.values(keys)[0] ?? serviceKey) as string
+  } catch {
+    // ignorieren, Fallback auf SUPABASE_SERVICE_ROLE_KEY
+  }
+
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   })
 
   const { count, error: countError } = await admin.from('profiles').select('id', { count: 'exact', head: true })
-  if (countError) return antwort(500, { error: 'Datenbank nicht erreichbar.' })
+  if (countError) {
+    console.error('profiles count', countError)
+    return antwort(500, { error: `Datenbank nicht erreichbar (${countError.code ?? ''} ${countError.message})` })
+  }
   const ersterAccount = count === 0
 
   const { data: vorhanden } = await admin.from('profiles').select('id').eq('username', username).maybeSingle()
@@ -63,13 +75,15 @@ Deno.serve(async (req) => {
     const msg = error?.message ?? ''
     if (msg.includes('already')) return antwort(409, { error: 'Dieser Benutzername ist schon vergeben.' })
     if (msg.toLowerCase().includes('password')) return antwort(400, { error: 'Das Passwort ist zu schwach.' })
-    return antwort(500, { error: 'Account konnte nicht erstellt werden.' })
+    console.error('createUser', error)
+    return antwort(500, { error: `Account konnte nicht erstellt werden (${msg})` })
   }
 
   const { error: profilError } = await admin
     .from('profiles')
     .insert({ id: created.user.id, username, is_admin: ersterAccount })
   if (profilError) {
+    console.error('profile insert', profilError)
     await admin.auth.admin.deleteUser(created.user.id)
     if (!ersterAccount) await admin.rpc('release_invite', { p_code: inviteCode })
     return antwort(500, { error: 'Profil konnte nicht angelegt werden.' })
