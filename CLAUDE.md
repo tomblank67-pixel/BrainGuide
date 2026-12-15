@@ -65,6 +65,10 @@ supabase/functions/      ← Edge Functions (register = Registrierung mit Einlad
 9. **Supabase-Abfragen** starten erst mit `await`/`.then()` – ein `void supabase.from(...)…` ohne `.then()` sendet nichts.
 10. **Design:** schlicht, modern, Akzent `#E63946`, Tag-/Nachtmodus. Neue UI nutzt die vorhandenen Klassen
    (`card`, `btn`, `btn primary`, `grid`, `list`, `muted`, `segmented` …) aus `src/styles.css`.
+   **Hub-Seiten** (Start, Entdecken, Kalender, Einstellungen, Login) haben ein verspieltes Design: animierter
+   Hintergrund (`components/HubHintergrund.tsx`), Glas-Karten, Kacheln `feld-kachel`, Einblend-Animationen
+   (Abschnitt „Hub-Design“ in `styles.css`). Welche Routen dazugehören: `HUB` in `components/Layout.tsx`.
+   Lernfeld-/Kurs-/Übungsseiten bleiben bewusst ruhig. Animationen respektieren `prefers-reduced-motion`.
 
 ## Stand & Fahrplan
 
