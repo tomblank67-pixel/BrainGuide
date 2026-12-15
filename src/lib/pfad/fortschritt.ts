@@ -18,7 +18,19 @@ export type PfadStand = {
   /** wie viele Meisterrunden (Endlos-Einheiten) schon freigelegt sind */
   endlos: number
   pinyin: Pinyinmodus
+  /** Sprachkurse: gewählte Stimme (z. B. "en-GB"/"en-US") für Vorlesen und Spracherkennung */
+  stimme?: string
+  /** Kurse mit Niveaus: Ergebnis von Einstufungstest bzw. eigener Wahl */
+  einstufung?: Einstufung
   geaendert: string
+}
+
+export type Einstufung = {
+  /** gewähltes Startniveau, z. B. "B2" */
+  niveau: string
+  /** Vorschlag des Tests (fehlt bei eigener Wahl ohne Test) */
+  vorschlag?: string
+  datum: string
 }
 
 export const leererStand = (): PfadStand => ({
@@ -49,6 +61,17 @@ export function serie(tage: Record<string, number>) {
   return n
 }
 
+/**
+ * Markiert alle Knoten vor dem Knoten-Index `bis` als übersprungen (bereits erledigte bleiben, wie sie sind).
+ * Wird von Springen, Einstufungstest und „Niveau selbst wählen“ benutzt.
+ */
+export function ueberspringen(erledigt: PfadStand['erledigt'], knotenIds: string[], quote = 100): PfadStand['erledigt'] {
+  const jetzt = new Date().toISOString()
+  const neu = { ...erledigt }
+  for (const id of knotenIds) neu[id] ??= { mal: 1, best: quote, zuletzt: jetzt, uebersprungen: true }
+  return neu
+}
+
 /** Zwei Stände zusammenführen (z. B. Handy offline + Laptop): jeweils das Beste behalten. */
 export function zusammenfuehren(a: PfadStand, b: PfadStand): PfadStand {
   const neuer = a.geaendert >= b.geaendert ? a : b
@@ -72,6 +95,8 @@ export function zusammenfuehren(a: PfadStand, b: PfadStand): PfadStand {
     woerter,
     endlos: Math.max(a.endlos, b.endlos),
     pinyin: neuer.pinyin,
+    stimme: neuer.stimme ?? a.stimme ?? b.stimme,
+    einstufung: (a.einstufung?.datum ?? '') >= (b.einstufung?.datum ?? '') ? a.einstufung ?? b.einstufung : b.einstufung,
     geaendert: neuer.geaendert,
   }
 }

@@ -1,0 +1,51 @@
+{
+  "id": "b2-emails",
+  "titel": "E-Mails & Kommunikation",
+  "beschreibung": "Formell und informell schreiben: Anfragen, Beschwerden, Nachfassen – der richtige Ton.",
+  "emoji": "📧",
+  "niveau": "B2",
+  "stufe": 6,
+  "tipps": "### Formell ↔ informell\n| informell | formell |\n|---|---|\n| Thanks for … | Thank you for … / I am grateful for … |\n| Can you …? | Could you possibly …? / I would be grateful if you could … |\n| Sorry about … | I apologise for … / Please accept our apologies for … |\n| I need … | I would appreciate … |\n| Get back to me | I look forward to hearing from you. |\n\n### Achtung\n*I look forward to **hearing** from you* – nach *look forward to* steht **-ing** (to ist hier Präposition).\n\nIn formellen Mails keine Kurzformen (*I'm → I am*).",
+  "woerter": [
+    { "id": "to-enquire", "fremd": "to enquire", "de": "sich erkundigen", "alt": ["anfragen", "nachfragen"], "varianten": ["to inquire"] },
+    { "id": "attachment", "fremd": "attachment", "de": "Anhang", "alt": ["Dateianhang"] },
+    { "id": "to-apologise", "fremd": "to apologise", "de": "sich entschuldigen", "varianten": ["to apologize"] },
+    { "id": "inconvenience", "fremd": "inconvenience", "de": "Unannehmlichkeit", "alt": ["Unannehmlichkeiten"] },
+    { "id": "to-confirm", "fremd": "to confirm", "de": "bestätigen" },
+    { "id": "regarding", "fremd": "regarding", "de": "bezüglich", "alt": ["betreffend", "hinsichtlich"] },
+    { "id": "to-forward", "fremd": "to forward", "de": "weiterleiten" },
+    { "id": "complaint", "fremd": "complaint", "de": "Beschwerde", "alt": ["Reklamation"] },
+    { "id": "refund", "fremd": "refund", "de": "Rückerstattung", "alt": ["Erstattung"] },
+    { "id": "to-reply", "fremd": "to reply", "de": "antworten", "alt": ["erwidern"] },
+    { "id": "grateful", "fremd": "grateful", "de": "dankbar" },
+    { "id": "at-your-earliest-convenience", "fremd": "at your earliest convenience", "de": "so bald wie möglich", "alt": ["baldmöglichst"], "hinweis": "Sehr formell" }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "I am writing to enquire about your summer courses.", "de": "Ich schreibe Ihnen, um mich nach Ihren Sommerkursen zu erkundigen.", "varianten": ["I am writing to inquire about your summer courses."], "luecke": "enquire about", "falsch": ["ask after", "enquire for"], "erklaerung": "Formeller Einstieg: I am writing to enquire about …" },
+    { "id": "s2", "fremd": "Please find attached the updated report.", "de": "Anbei finden Sie den aktualisierten Bericht.", "luecke": "find attached", "falsch": ["see appended", "find enclosed in"], "erklaerung": "„Anbei“ in E-Mails: Please find attached … / I have attached …" },
+    { "id": "s3", "fremd": "I look forward to hearing from you.", "de": "Ich freue mich auf Ihre Antwort.", "alt": ["Ich freue mich, von Ihnen zu hören."], "luecke": "hearing", "falsch": ["hear", "to hear"], "erklaerung": "look forward to + -ing (to ist Präposition)." },
+    { "id": "s4", "fremd": "We apologise for any inconvenience caused.", "de": "Wir entschuldigen uns für etwaige Unannehmlichkeiten.", "varianten": ["We apologize for any inconvenience caused."], "luecke": "for", "falsch": ["about", "of"], "erklaerung": "apologise for sth." },
+    { "id": "s5", "fremd": "Could you confirm the date of the meeting?", "de": "Könnten Sie das Datum des Treffens bestätigen?", "luecke": "confirm", "falsch": ["affirm", "assure"], "erklaerung": "einen Termin bestätigen = confirm." },
+    { "id": "s6", "fremd": "I have forwarded your email to my colleague.", "de": "Ich habe Ihre E-Mail an meinen Kollegen weitergeleitet.", "luecke": "forwarded", "falsch": ["sent forward", "redirected to"], "erklaerung": "weiterleiten = forward." },
+    { "id": "s7", "fremd": "I would be grateful if you could reply by Monday.", "de": "Ich wäre Ihnen dankbar, wenn Sie bis Montag antworten könnten.", "luecke": "grateful", "falsch": ["thankful for", "pleased"], "erklaerung": "Höfliche Bitte: I would be grateful if you could …" },
+    { "id": "s8", "fremd": "Thanks for getting back to me so quickly.", "de": "Danke, dass du dich so schnell gemeldet hast.", "luecke": "getting back", "falsch": ["coming back", "giving back"], "erklaerung": "get back to sb = sich (zurück)melden – eher informell." }
+  ],
+  "aufgaben": [
+    { "id": "r1", "typ": "register", "frage": "Welcher Schluss passt in eine formelle E-Mail an einen unbekannten Kunden?", "optionen": ["I look forward to hearing from you.", "Talk soon!", "Cheers, Max", "Write back asap."], "richtig": 0, "erklaerung": "Formell: I look forward to hearing from you. „Cheers“ und „asap“ sind informell." },
+    { "id": "r2", "typ": "register", "frage": "Welche Formulierung ist am höflichsten (formell)?", "optionen": ["I would be grateful if you could send me the invoice.", "Send me the invoice.", "Can you send me the invoice?", "I want the invoice."], "richtig": 0, "erklaerung": "I would be grateful if you could … ist die höflichste, formellste Bitte." },
+    { "id": "r3", "typ": "register", "frage": "Informelle Version von „I regret to inform you that the event has been cancelled.“?", "optionen": ["Sorry, but the event's been called off.", "We wish to notify you of the cancellation.", "Please be advised that the event is cancelled.", "It is with regret that we cancel the event."], "richtig": 0, "erklaerung": "Informell: Sorry, but … + Kurzform + Phrasal Verb (called off). Die anderen sind formell." },
+    { "id": "r4", "typ": "register", "frage": "Formell für „Sorry about the delay.“?", "optionen": ["Please accept our apologies for the delay.", "My bad, it's late.", "Oops, sorry for the wait!", "Sorry it took ages."], "richtig": 0, "erklaerung": "Formell: Please accept our apologies for … / We apologise for …" },
+    { "id": "u1", "typ": "umformung", "satz": "Can you send me the documents, please?", "schluessel": "GRATEFUL", "anfang": "I would", "ende": "send me the documents.", "loesungen": ["be grateful if you could", "be grateful if you would"], "erklaerung": "Formelle Bitte: I would be grateful if you could …" },
+    { "id": "u2", "typ": "umformung", "satz": "I'm sorry that I didn't answer earlier.", "schluessel": "APOLOGISE", "anfang": "I", "ende": "not answering earlier.", "loesungen": ["apologise for", "must apologise for", "would like to apologise for"], "erklaerung": "apologise for + -ing." },
+    { "id": "f1", "typ": "fehler", "satz": "I am looking forward to meet you next week.", "fehler": "meet", "korrektur": ["meeting"], "erklaerung": "look forward to + -ing: looking forward to meeting you." },
+    { "id": "f2", "typ": "fehler", "satz": "Please find in the attachment the invoice.", "fehler": "find in the attachment", "korrektur": ["find attached"], "erklaerung": "Feste Wendung: Please find attached the invoice." },
+    { "id": "f3", "typ": "fehler", "satz": "I'm writing you because of your advertisement.", "fehler": "writing you because of", "korrektur": ["writing in response to", "writing with regard to", "writing regarding"], "erklaerung": "Formeller Einstieg: I am writing in response to / with regard to your advertisement. (BE: write to sb)" },
+    { "id": "w1", "typ": "wortbildung", "satz": "We received several ___ about the late delivery.", "stamm": "COMPLAIN", "loesungen": ["complaints"], "erklaerung": "complain → complaint; hier Plural (several): complaints." },
+    { "id": "w2", "typ": "wortbildung", "satz": "Thank you for your ___ in this matter.", "stamm": "PATIENT", "loesungen": ["patience"], "erklaerung": "Nomen: patience (Geduld)." },
+    { "id": "k1", "typ": "kollokation", "satz": "Please don't hesitate to ___ me if you have any questions.", "optionen": ["contact", "contact with", "contact to", "reach to"], "richtig": 0, "erklaerung": "contact sb – ohne Präposition (deutsch „Kontakt mit …“)." },
+    { "id": "l1", "typ": "lesen", "titel": "E-Mail", "text": "Dear Ms Patel,\nThank you for your order of 12 March. Unfortunately, one of the items you ordered is currently out of stock. We expect a new delivery within ten days. Alternatively, we would be happy to offer you a full refund for this item.\nKind regards,\nJames Lee, Customer Service", "fragen": [
+      { "frage": "Warum schreibt James Lee?", "optionen": ["Ein bestellter Artikel ist nicht vorrätig.", "Die Bestellung wurde storniert.", "Die Rechnung ist falsch."], "richtig": 0, "erklaerung": "„one of the items … is currently out of stock“." },
+      { "frage": "Was wird als Alternative angeboten?", "optionen": ["Eine volle Rückerstattung für den Artikel", "Ein Rabatt auf die nächste Bestellung", "Ein anderes Produkt"], "richtig": 0, "erklaerung": "„we would be happy to offer you a full refund“." }
+    ] }
+  ]
+}

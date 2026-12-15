@@ -1,0 +1,390 @@
+{
+  "id": "c1-idioms",
+  "titel": "Redewendungen & Nuancen",
+  "beschreibung": "Idioms aus Alltag und Beruf, feine Bedeutungsunterschiede (big/large/huge …) und häufige Verwechslungen.",
+  "emoji": "🎭",
+  "niveau": "C1",
+  "stufe": 8,
+  "tipps": "### Häufige Idioms\n- **a piece of cake** = kinderleicht\n- **to cut corners** = pfuschen, an der falschen Stelle sparen\n- **to be on the same page** = dasselbe Verständnis haben\n- **to beat around the bush** = um den heißen Brei reden\n- **the elephant in the room** = das offensichtliche Problem, das keiner anspricht\n- **to get cold feet** = kalte Füße bekommen\n\n### big / large / huge / great\n*big* = umgangssprachlich, auch Bedeutung (*a big decision*); *large* = neutraler, für Mengen/Größen (*a large amount, large sizes*); *huge/enormous* = riesig; *great* = großartig oder bei abstrakten Nomen (*great importance*).\n\n### Verwechslungen\n*lend* (verleihen) / *borrow* (ausleihen), *rise* (steigen, ohne Objekt) / *raise* (erhöhen, mit Objekt), *lose* (verlieren) / *loose* (locker).",
+  "woerter": [
+    {
+      "id": "piece-of-cake",
+      "fremd": "a piece of cake",
+      "de": "kinderleicht",
+      "alt": [
+        "ein Kinderspiel"
+      ]
+    },
+    {
+      "id": "cut-corners",
+      "fremd": "to cut corners",
+      "de": "pfuschen",
+      "alt": [
+        "an der falschen Stelle sparen"
+      ]
+    },
+    {
+      "id": "same-page",
+      "fremd": "to be on the same page",
+      "de": "sich einig sein",
+      "alt": [
+        "auf dem gleichen Stand sein"
+      ]
+    },
+    {
+      "id": "beat-around-the-bush",
+      "fremd": "to beat around the bush",
+      "de": "um den heißen Brei reden",
+      "varianten": [
+        "to beat about the bush"
+      ]
+    },
+    {
+      "id": "elephant-in-the-room",
+      "fremd": "the elephant in the room",
+      "de": "das offensichtliche Problem",
+      "alt": [
+        "das Tabuthema"
+      ]
+    },
+    {
+      "id": "cold-feet",
+      "fremd": "to get cold feet",
+      "de": "kalte Füße bekommen"
+    },
+    {
+      "id": "once-in-a-blue-moon",
+      "fremd": "once in a blue moon",
+      "de": "alle Jubeljahre",
+      "alt": [
+        "sehr selten"
+      ]
+    },
+    {
+      "id": "hit-the-nail",
+      "fremd": "to hit the nail on the head",
+      "de": "den Nagel auf den Kopf treffen"
+    },
+    {
+      "id": "to-lend",
+      "fremd": "to lend",
+      "de": "verleihen",
+      "alt": [
+        "leihen"
+      ],
+      "hinweis": "lend sb sth = jemandem etwas leihen; borrow sth from sb = sich etwas ausleihen"
+    },
+    {
+      "id": "to-borrow",
+      "fremd": "to borrow",
+      "de": "ausleihen",
+      "alt": [
+        "sich leihen",
+        "borgen"
+      ]
+    },
+    {
+      "id": "under-the-weather",
+      "fremd": "under the weather",
+      "de": "angeschlagen",
+      "alt": [
+        "nicht ganz fit",
+        "kränklich"
+      ]
+    },
+    {
+      "id": "the-last-straw",
+      "fremd": "the last straw",
+      "de": "der Tropfen, der das Fass zum Überlaufen bringt",
+      "alt": [
+        "das Fass zum Überlaufen bringen"
+      ]
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "fremd": "Stop beating around the bush and tell me what happened.",
+      "de": "Hör auf, um den heißen Brei herumzureden, und sag mir, was passiert ist.",
+      "varianten": [
+        "Stop beating about the bush and tell me what happened."
+      ],
+      "luecke": "beating around the bush",
+      "falsch": [
+        "hitting around the tree",
+        "going around the house"
+      ],
+      "erklaerung": "beat around (BE: about) the bush = um den heißen Brei reden."
+    },
+    {
+      "id": "s2",
+      "fremd": "The exam was a piece of cake.",
+      "de": "Die Prüfung war kinderleicht.",
+      "luecke": "a piece of cake",
+      "falsch": [
+        "a piece of bread",
+        "a slice of pie"
+      ],
+      "erklaerung": "a piece of cake = sehr leicht."
+    },
+    {
+      "id": "s3",
+      "fremd": "Let's make sure we're all on the same page.",
+      "de": "Lass uns sicherstellen, dass wir alle auf demselben Stand sind.",
+      "luecke": "on the same page",
+      "falsch": [
+        "on the same side",
+        "in the same book"
+      ],
+      "erklaerung": "be on the same page = dasselbe Verständnis haben."
+    },
+    {
+      "id": "s4",
+      "fremd": "He got cold feet the day before the wedding.",
+      "de": "Er bekam am Tag vor der Hochzeit kalte Füße.",
+      "luecke": "got cold feet",
+      "falsch": [
+        "got cold hands",
+        "became cold feet"
+      ],
+      "erklaerung": "Wie im Deutschen: get cold feet (aber get, nicht become!)."
+    },
+    {
+      "id": "s5",
+      "fremd": "Could you lend me twenty pounds?",
+      "de": "Könntest du mir zwanzig Pfund leihen?",
+      "luecke": "lend",
+      "falsch": [
+        "borrow",
+        "loan me with"
+      ],
+      "erklaerung": "jemandem etwas leihen = lend sb sth."
+    },
+    {
+      "id": "s6",
+      "fremd": "Can I borrow your umbrella?",
+      "de": "Kann ich mir deinen Regenschirm ausleihen?",
+      "luecke": "borrow",
+      "falsch": [
+        "lend",
+        "rent"
+      ],
+      "erklaerung": "sich etwas leihen = borrow sth (from sb)."
+    },
+    {
+      "id": "s7",
+      "fremd": "I'm feeling a bit under the weather today.",
+      "de": "Ich fühle mich heute etwas angeschlagen.",
+      "varianten": [
+        "I am feeling a bit under the weather today."
+      ],
+      "luecke": "under the weather",
+      "falsch": [
+        "below the weather",
+        "under the rain"
+      ],
+      "erklaerung": "under the weather = leicht krank, nicht fit."
+    },
+    {
+      "id": "s8",
+      "fremd": "Their decision to cancel the trip was the last straw.",
+      "de": "Ihre Entscheidung, die Reise abzusagen, brachte das Fass zum Überlaufen.",
+      "luecke": "the last straw",
+      "falsch": [
+        "the last drop",
+        "the final hair"
+      ],
+      "erklaerung": "the last straw (that breaks the camel's back) = der letzte Tropfen."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "i1",
+      "typ": "idiom",
+      "frage": "Was bedeutet „to cut corners“?",
+      "optionen": [
+        "an der falschen Stelle sparen, pfuschen",
+        "eine Abkürzung nehmen und Zeit gewinnen",
+        "Ecken abrunden",
+        "Kosten fair aufteilen"
+      ],
+      "richtig": 0,
+      "erklaerung": "cut corners = etwas schlampig/billig erledigen, um Zeit oder Geld zu sparen (negativ)."
+    },
+    {
+      "id": "i2",
+      "typ": "idiom",
+      "satz": "Nobody mentioned the budget cuts – they were the elephant in the room.",
+      "frage": "Was ist mit „the elephant in the room“ gemeint?",
+      "optionen": [
+        "ein offensichtliches Problem, das keiner anspricht",
+        "ein sehr großer Raum",
+        "eine wichtige Person im Meeting",
+        "ein unerwarteter Gast"
+      ],
+      "richtig": 0,
+      "erklaerung": "the elephant in the room = das offensichtliche Problem, über das niemand spricht."
+    },
+    {
+      "id": "i3",
+      "typ": "idiom",
+      "frage": "„I only see my cousins once in a blue moon.“ Wie oft?",
+      "optionen": [
+        "sehr selten",
+        "einmal im Monat",
+        "nur nachts",
+        "regelmäßig"
+      ],
+      "richtig": 0,
+      "erklaerung": "once in a blue moon = alle Jubeljahre."
+    },
+    {
+      "id": "i4",
+      "typ": "idiom",
+      "frage": "Was sagt man, wenn jemand genau das Richtige getroffen hat?",
+      "optionen": [
+        "You've hit the nail on the head.",
+        "You've hit the hammer on the nail.",
+        "You've hit the head on the wall.",
+        "You've nailed the head."
+      ],
+      "richtig": 0,
+      "erklaerung": "hit the nail on the head = den Nagel auf den Kopf treffen."
+    },
+    {
+      "id": "y1",
+      "typ": "synonym",
+      "satz": "We need a ___ amount of data for the analysis.",
+      "optionen": [
+        "large",
+        "big",
+        "great",
+        "tall"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mengen: a large amount/number. big amount ist umgangssprachlich, great amount nur bei abstrakten Dingen (a great amount of effort)."
+    },
+    {
+      "id": "y2",
+      "typ": "synonym",
+      "satz": "This is a matter of ___ importance.",
+      "optionen": [
+        "great",
+        "big",
+        "large",
+        "huge sized"
+      ],
+      "richtig": 0,
+      "erklaerung": "Abstrakte Nomen: great importance/interest/success."
+    },
+    {
+      "id": "y3",
+      "typ": "synonym",
+      "satz": "The company plans to ___ prices next month.",
+      "optionen": [
+        "raise",
+        "rise",
+        "arise",
+        "rouse"
+      ],
+      "richtig": 0,
+      "erklaerung": "raise (mit Objekt) = erhöhen; rise (ohne Objekt) = steigen: Prices rise."
+    },
+    {
+      "id": "y4",
+      "typ": "synonym",
+      "satz": "Be careful not to ___ your passport.",
+      "optionen": [
+        "lose",
+        "loose",
+        "loss",
+        "lost"
+      ],
+      "richtig": 0,
+      "erklaerung": "lose = verlieren (Verb); loose = locker (Adjektiv); loss = Verlust."
+    },
+    {
+      "id": "f1",
+      "typ": "fehler",
+      "satz": "Can you borrow me your pen?",
+      "fehler": "borrow",
+      "korrektur": [
+        "lend"
+      ],
+      "erklaerung": "jemandem etwas leihen = lend: Can you lend me your pen?"
+    },
+    {
+      "id": "f2",
+      "typ": "fehler",
+      "satz": "Unemployment has raised sharply this year.",
+      "fehler": "raised",
+      "korrektur": [
+        "risen"
+      ],
+      "erklaerung": "Ohne Objekt: rise – rose – risen."
+    },
+    {
+      "id": "f3",
+      "typ": "fehler",
+      "satz": "She is very sensible and cries at every sad film.",
+      "fehler": "sensible",
+      "korrektur": [
+        "sensitive"
+      ],
+      "erklaerung": "False Friend: sensible = vernünftig. „sensibel/empfindsam“ = sensitive."
+    },
+    {
+      "id": "u1",
+      "typ": "umformung",
+      "satz": "The test was extremely easy.",
+      "schluessel": "CAKE",
+      "anfang": "The test was",
+      "ende": ".",
+      "loesungen": [
+        "a piece of cake"
+      ],
+      "erklaerung": "a piece of cake = kinderleicht."
+    },
+    {
+      "id": "u2",
+      "typ": "umformung",
+      "satz": "Can I use your car for the weekend?",
+      "schluessel": "LEND",
+      "anfang": "Could you",
+      "ende": "for the weekend?",
+      "loesungen": [
+        "lend me your car",
+        "lend your car to me"
+      ],
+      "erklaerung": "lend sb sth = jemandem etwas leihen."
+    },
+    {
+      "id": "l1",
+      "typ": "lesen",
+      "titel": "Office talk",
+      "text": "When Sarah presented the new plan, everyone nodded politely, but nobody mentioned the elephant in the room: the deadline was simply unrealistic. Later, Tom admitted that he had got cold feet about raising the issue in front of the director. \"We can't keep cutting corners,\" Sarah said. \"Next time, let's make sure we're on the same page before the meeting.\"",
+      "fragen": [
+        {
+          "frage": "Was war „the elephant in the room“?",
+          "optionen": [
+            "Die unrealistische Frist",
+            "Der Direktor",
+            "Sarahs Präsentation"
+          ],
+          "richtig": 0,
+          "erklaerung": "„the deadline was simply unrealistic“ – das offensichtliche Problem, das keiner ansprach."
+        },
+        {
+          "frage": "Warum hat Tom nichts gesagt?",
+          "optionen": [
+            "Er hat sich nicht getraut.",
+            "Er war krank.",
+            "Er fand die Frist gut."
+          ],
+          "richtig": 0,
+          "erklaerung": "„he had got cold feet“ = er bekam kalte Füße, traute sich nicht."
+        }
+      ]
+    }
+  ]
+}

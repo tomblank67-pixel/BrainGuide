@@ -1,10 +1,10 @@
 // Baut aus den Einheiten (JSON) den Lernpfad und erzeugt für jeden Knoten eine abwechslungsreiche Übungsrunde.
 // Neue Übungstypen: Typ in typen.ts ergänzen, hier eine Fabrikfunktion schreiben, in components/pfad/Aufgabe.tsx darstellen.
-import type { Aufgabe, Einheit, Knoten, Option, PfadEinheit, Satz, Wort, Zeichen, Zh } from './typen'
+import type { Aufgabe, Einheit, EinheitBasis, Knoten, Option, PfadEinheit, Satz, Wort, Zeichen, Zh } from './typen'
 import { TON_NAMEN, ohneTon, setzeTon, tonVarianten, tonVon } from './pinyin'
 import type { PfadStand } from './fortschritt'
 
-const FARBEN = ['#E63946', '#2A9D8F', '#F4A261', '#457B9D', '#9B5DE5', '#E76F51', '#06A77D', '#D4A017', '#3A86FF', '#FF006E', '#8338EC', '#0096C7']
+export const FARBEN = ['#E63946', '#2A9D8F', '#F4A261', '#457B9D', '#9B5DE5', '#E76F51', '#06A77D', '#D4A017', '#3A86FF', '#FF006E', '#8338EC', '#0096C7']
 
 export const mische = <T,>(a: T[]): T[] => {
   const b = [...a]
@@ -14,8 +14,8 @@ export const mische = <T,>(a: T[]): T[] => {
   }
   return b
 }
-const zufall = <T,>(a: T[], n: number) => mische(a).slice(0, n)
-const eins = <T,>(a: T[]): T | undefined => a[Math.floor(Math.random() * a.length)]
+export const zufall = <T,>(a: T[], n: number) => mische(a).slice(0, n)
+export const eins = <T,>(a: T[]): T | undefined => a[Math.floor(Math.random() * a.length)]
 
 export const teile = (s: string) => s.trim().split(/\s+/)
 export const satzzeichen = (de: string) => (/\?\s*$/.test(de) ? '？' : /!\s*$/.test(de) ? '！' : '。')
@@ -28,7 +28,7 @@ export const wortKey = (einheit: string, wort: string) => `${einheit}/${wort}`
 
 // ---------------- Pfad aufbauen ----------------
 
-function stueckeln<T>(a: T[], groesse: number): T[][] {
+export function stueckeln<T>(a: T[], groesse: number): T[][] {
   const out: T[][] = []
   for (let i = 0; i < a.length; i += groesse) out.push(a.slice(i, i + groesse))
   if (out.length > 1 && out[out.length - 1].length < 2) out[out.length - 2].push(...out.pop()!)
@@ -90,10 +90,10 @@ export function bauePfad(einheiten: Einheit[], endlosAnzahl: number): PfadEinhei
   return pfad
 }
 
-export const alleKnoten = (pfad: PfadEinheit[]) => pfad.flatMap((e) => e.knoten)
+export const alleKnoten = <E extends EinheitBasis>(pfad: PfadEinheit<E>[]) => pfad.flatMap((e) => e.knoten)
 
 /** Index des ersten nicht erledigten Knotens (= aktueller Fokus). */
-export function aktuellerIndex(pfad: PfadEinheit[], erledigt: PfadStand['erledigt']) {
+export function aktuellerIndex<E extends EinheitBasis>(pfad: PfadEinheit<E>[], erledigt: PfadStand['erledigt']) {
   const ks = alleKnoten(pfad)
   const i = ks.findIndex((k) => !erledigt[k.id])
   return i < 0 ? ks.length - 1 : i

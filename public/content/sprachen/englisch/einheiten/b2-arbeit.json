@@ -1,0 +1,52 @@
+{
+  "id": "b2-arbeit",
+  "titel": "Arbeit & Meetings",
+  "beschreibung": "Meetings leiten, Aufgaben verteilen, Termine verschieben – mit den passenden Kollokationen und Phrasal Verbs.",
+  "emoji": "💼",
+  "niveau": "B2",
+  "stufe": 5,
+  "tipps": "### Phrasal Verbs im Büro\n- **put off** = verschieben (*We put off the meeting.*)\n- **call off** = absagen\n- **bring up** = ansprechen (ein Thema)\n- **follow up (on)** = nachfassen\n- **run out of** = ausgehen (Zeit, Geld)\n\n### make oder do?\n**make**: decision, progress, a suggestion, an appointment, a mistake. **do**: business, research, a favour, your best, homework.\n\n### False Friends\n*become* = werden (nicht „bekommen“ → *get/receive*), *chef* = Koch (Chef = *boss*), *eventually* = schließlich (eventuell = *possibly*).",
+  "woerter": [
+    { "id": "agenda", "fremd": "agenda", "de": "Tagesordnung", "beispiel": "What's the next item on the agenda?" },
+    { "id": "deadline", "fremd": "deadline", "de": "Frist", "alt": ["Abgabetermin", "Deadline"] },
+    { "id": "to-postpone", "fremd": "to postpone", "de": "verschieben", "alt": ["aufschieben"], "hinweis": "Umgangssprachlich: put off" },
+    { "id": "to-call-off", "fremd": "to call off", "de": "absagen", "alt": ["abblasen"] },
+    { "id": "to-bring-up", "fremd": "to bring up", "de": "ansprechen", "alt": ["zur Sprache bringen"], "beispiel": "She brought up the budget issue." },
+    { "id": "to-follow-up", "fremd": "to follow up", "de": "nachfassen", "alt": ["nachhaken", "weiterverfolgen"] },
+    { "id": "colleague", "fremd": "colleague", "de": "Kollege", "alt": ["Kollegin"] },
+    { "id": "to-delegate", "fremd": "to delegate", "de": "delegieren", "alt": ["übertragen"] },
+    { "id": "minutes", "fremd": "minutes", "de": "Protokoll", "hinweis": "the minutes of a meeting = das Sitzungsprotokoll" },
+    { "id": "workload", "fremd": "workload", "de": "Arbeitsbelastung", "alt": ["Arbeitspensum"] },
+    { "id": "to-run-out-of", "fremd": "to run out of", "de": "ausgehen", "alt": ["knapp werden"], "beispiel": "We're running out of time." },
+    { "id": "boss", "fremd": "boss", "de": "Chef", "alt": ["Chefin", "Vorgesetzter"], "hinweis": "False Friend: chef = Koch!" }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "Let's move on to the next item on the agenda.", "de": "Kommen wir zum nächsten Punkt der Tagesordnung.", "luecke": "move on", "falsch": ["go over", "come on"], "erklaerung": "move on to = zum nächsten Punkt übergehen." },
+    { "id": "s2", "fremd": "We'll have to postpone the meeting until next week.", "de": "Wir müssen das Meeting auf nächste Woche verschieben.", "varianten": ["We will have to postpone the meeting until next week."], "luecke": "postpone", "falsch": ["delay to", "move away"], "erklaerung": "verschieben = postpone / put off." },
+    { "id": "s3", "fremd": "Could you take the minutes today?", "de": "Könntest du heute Protokoll führen?", "luecke": "take", "falsch": ["write", "make"], "erklaerung": "Protokoll führen = take the minutes." },
+    { "id": "s4", "fremd": "I'd like to bring up one more point.", "de": "Ich möchte noch einen Punkt ansprechen.", "varianten": ["I would like to bring up one more point."], "luecke": "bring up", "falsch": ["bring in", "take up"], "erklaerung": "ein Thema ansprechen = bring up." },
+    { "id": "s5", "fremd": "We're running out of time.", "de": "Uns läuft die Zeit davon.", "alt": ["Die Zeit wird knapp."], "varianten": ["We are running out of time."], "luecke": "running out of", "falsch": ["running away from", "going out of"], "erklaerung": "run out of sth = etwas geht aus/wird knapp." },
+    { "id": "s6", "fremd": "I'll follow up on this by Friday.", "de": "Ich kümmere mich bis Freitag weiter darum.", "alt": ["Ich hake bis Freitag nach."], "varianten": ["I will follow up on this by Friday."], "luecke": "by", "falsch": ["until", "till"], "erklaerung": "by Friday = spätestens Freitag (Frist); until = bis (andauernd)." },
+    { "id": "s7", "fremd": "She became head of department last year.", "de": "Sie wurde letztes Jahr Abteilungsleiterin.", "luecke": "became", "falsch": ["got to", "received"], "erklaerung": "become = werden (False Friend: nicht „bekommen“)." },
+    { "id": "s8", "fremd": "Can we make it a bit shorter today?", "de": "Können wir es heute etwas kürzer machen?", "luecke": "make", "falsch": ["do", "get"], "erklaerung": "make sth shorter = etwas kürzer machen (Ergebnis erzeugen → make)." }
+  ],
+  "aufgaben": [
+    { "id": "k1", "typ": "kollokation", "satz": "We've ___ good progress on the project.", "optionen": ["made", "done", "had", "taken"], "richtig": 0, "erklaerung": "Fortschritte machen = make progress." },
+    { "id": "k2", "typ": "kollokation", "satz": "Could you ___ me a favour?", "optionen": ["do", "make", "give", "take"], "richtig": 0, "erklaerung": "einen Gefallen tun = do sb a favour." },
+    { "id": "k3", "typ": "kollokation", "satz": "Due to the strike, the conference was ___ off.", "optionen": ["called", "put", "taken", "set"], "richtig": 0, "erklaerung": "call off = absagen; put off = verschieben." },
+    { "id": "k4", "typ": "kollokation", "satz": "I can't ___ up with this noise any longer.", "optionen": ["put", "keep", "catch", "come"], "richtig": 0, "erklaerung": "put up with = ertragen, sich gefallen lassen." },
+    { "id": "f1", "typ": "fehler", "satz": "I hope I will become an answer soon.", "fehler": "become", "korrektur": ["get", "receive"], "erklaerung": "False Friend: become = werden. „bekommen“ = get/receive." },
+    { "id": "f2", "typ": "fehler", "satz": "Our chef wants the report by Monday.", "fehler": "chef", "korrektur": ["boss", "manager"], "erklaerung": "chef = Koch. Der Chef = boss/manager." },
+    { "id": "f3", "typ": "fehler", "satz": "We will eventually need more staff, but we are not sure yet.", "fehler": "eventually", "korrektur": ["possibly", "perhaps", "maybe"], "erklaerung": "eventually = schließlich/am Ende. „eventuell“ = possibly/perhaps." },
+    { "id": "u1", "typ": "umformung", "satz": "The meeting was postponed because the manager was ill.", "schluessel": "PUT", "anfang": "They", "ende": "the meeting because the manager was ill.", "loesungen": ["put off", "had to put off", "put back"], "erklaerung": "postpone = put off (oder put back): They put off the meeting …" },
+    { "id": "u2", "typ": "umformung", "satz": "We have almost no money left in the budget.", "schluessel": "RUN", "anfang": "We have almost", "ende": "money in the budget.", "loesungen": ["run out of"], "erklaerung": "run out of sth = etwas aufbrauchen. Present Perfect: have run out of." },
+    { "id": "w1", "typ": "wortbildung", "satz": "She has a reputation for being very ___ .", "stamm": "RELY", "loesungen": ["reliable"], "erklaerung": "rely (sich verlassen) → reliable (zuverlässig). Verneinung: unreliable." },
+    { "id": "w2", "typ": "wortbildung", "satz": "The new software has improved our ___ significantly.", "stamm": "PRODUCE", "loesungen": ["productivity"], "erklaerung": "produce → productive → productivity (Produktivität)." },
+    { "id": "w3", "typ": "wortbildung", "satz": "Her ___ to the project was enormous.", "stamm": "CONTRIBUTE", "loesungen": ["contribution"], "erklaerung": "Nomen zu contribute: contribution (Beitrag)." },
+    { "id": "r1", "typ": "register", "frage": "Im Meeting: Du möchtest jemanden höflich unterbrechen.", "optionen": ["Sorry to interrupt, but could I just add something?", "Stop talking, I want to say something.", "Hey, wait, me now!", "Shut up for a second."], "richtig": 0, "erklaerung": "Höflich unterbrechen: Sorry to interrupt, but … / Could I just come in here?" },
+    { "id": "h1", "typ": "hoerverstehen", "text": "Right, let's get started. As you know, the client meeting has been moved to Thursday. Tom, could you prepare the figures by Wednesday afternoon? And Lisa, please send the agenda to everyone tomorrow morning.", "fragen": [
+      { "frage": "Wann ist das Kundentreffen jetzt?", "optionen": ["Donnerstag", "Mittwoch", "Morgen früh"], "richtig": 0, "erklaerung": "„the client meeting has been moved to Thursday“." },
+      { "frage": "Was soll Lisa tun?", "optionen": ["Die Tagesordnung an alle schicken", "Die Zahlen vorbereiten", "Das Protokoll schreiben"], "richtig": 0, "erklaerung": "„Lisa, please send the agenda to everyone“." }
+    ] }
+  ]
+}

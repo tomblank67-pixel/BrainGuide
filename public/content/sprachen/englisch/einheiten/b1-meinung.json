@@ -1,0 +1,272 @@
+{
+  "id": "b1-meinung",
+  "titel": "Meinung & Pläne",
+  "beschreibung": "Meinung äußern, Zukunft mit will / going to, Gerund vs. Infinitiv.",
+  "emoji": "💭",
+  "niveau": "B1",
+  "stufe": 4,
+  "tipps": "### will vs. going to\n**going to**: Plan oder sichtbares Anzeichen (*I'm going to study medicine. Look at the clouds – it's going to rain.*). **will**: spontane Entscheidung, Versprechen, Vermutung (*I'll help you. I think it will be fine.*).\n\n### Gerund oder Infinitiv?\n*enjoy, avoid, finish, mind, suggest* + **-ing**; *want, decide, hope, plan, agree* + **to**.\n\n### Meinung\n*In my opinion, … / I'd say … / As far as I'm concerned, …* – Nicht: ~~According to me~~.",
+  "woerter": [
+    {
+      "id": "opinion",
+      "fremd": "opinion",
+      "de": "Meinung",
+      "alt": [
+        "Ansicht"
+      ]
+    },
+    {
+      "id": "to-agree",
+      "fremd": "to agree",
+      "de": "zustimmen",
+      "alt": [
+        "einverstanden sein",
+        "einer Meinung sein"
+      ]
+    },
+    {
+      "id": "to-disagree",
+      "fremd": "to disagree",
+      "de": "nicht zustimmen",
+      "alt": [
+        "anderer Meinung sein",
+        "widersprechen"
+      ]
+    },
+    {
+      "id": "to-suggest",
+      "fremd": "to suggest",
+      "de": "vorschlagen"
+    },
+    {
+      "id": "to-avoid",
+      "fremd": "to avoid",
+      "de": "vermeiden"
+    },
+    {
+      "id": "to-decide",
+      "fremd": "to decide",
+      "de": "entscheiden",
+      "alt": [
+        "beschließen"
+      ]
+    },
+    {
+      "id": "probably",
+      "fremd": "probably",
+      "de": "wahrscheinlich"
+    },
+    {
+      "id": "advantage",
+      "fremd": "advantage",
+      "de": "Vorteil"
+    },
+    {
+      "id": "disadvantage",
+      "fremd": "disadvantage",
+      "de": "Nachteil"
+    },
+    {
+      "id": "to-convince",
+      "fremd": "to convince",
+      "de": "überzeugen"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "fremd": "In my opinion, the plan is too expensive.",
+      "de": "Meiner Meinung nach ist der Plan zu teuer.",
+      "luecke": "In my opinion",
+      "falsch": [
+        "According to me",
+        "After my opinion"
+      ],
+      "erklaerung": "„Meiner Meinung nach“ = In my opinion (nicht according to me, nicht after my opinion)."
+    },
+    {
+      "id": "s2",
+      "fremd": "I'm going to study abroad next year.",
+      "de": "Ich werde nächstes Jahr im Ausland studieren.",
+      "varianten": [
+        "I am going to study abroad next year."
+      ],
+      "luecke": "going to",
+      "falsch": [
+        "will to",
+        "go to"
+      ],
+      "erklaerung": "Fester Plan → going to."
+    },
+    {
+      "id": "s3",
+      "fremd": "She suggested meeting on Friday.",
+      "de": "Sie hat vorgeschlagen, sich am Freitag zu treffen.",
+      "luecke": "meeting",
+      "falsch": [
+        "to meet",
+        "meet"
+      ],
+      "erklaerung": "suggest + -ing (oder: suggest that we meet)."
+    },
+    {
+      "id": "s4",
+      "fremd": "We decided to stay at home.",
+      "de": "Wir haben beschlossen, zu Hause zu bleiben.",
+      "luecke": "to stay",
+      "falsch": [
+        "staying",
+        "stay"
+      ],
+      "erklaerung": "decide + to-Infinitiv."
+    },
+    {
+      "id": "s5",
+      "fremd": "I completely agree with you.",
+      "de": "Ich stimme dir völlig zu.",
+      "alt": [
+        "Da bin ich ganz deiner Meinung."
+      ],
+      "luecke": "agree with",
+      "falsch": [
+        "am agree with",
+        "agree to"
+      ],
+      "erklaerung": "agree ist ein Verb: I agree (nicht I am agree); jemandem zustimmen = agree with sb."
+    },
+    {
+      "id": "s6",
+      "fremd": "Try to avoid making the same mistake.",
+      "de": "Versuche, denselben Fehler zu vermeiden.",
+      "luecke": "making",
+      "falsch": [
+        "to make",
+        "make"
+      ],
+      "erklaerung": "avoid + -ing."
+    },
+    {
+      "id": "s7",
+      "fremd": "It will probably rain tomorrow.",
+      "de": "Morgen wird es wahrscheinlich regnen.",
+      "luecke": "will probably",
+      "falsch": [
+        "probably will to",
+        "is probably"
+      ],
+      "erklaerung": "Vermutung → will; probably steht nach will."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "g1",
+      "typ": "grammatik",
+      "satz": "I enjoy ___ in the mountains.",
+      "optionen": [
+        "hiking",
+        "to hike",
+        "hike"
+      ],
+      "richtig": 0,
+      "erklaerung": "enjoy + -ing."
+    },
+    {
+      "id": "g2",
+      "typ": "grammatik",
+      "satz": "The phone is ringing. – Don't worry, I ___ answer it.",
+      "optionen": [
+        "will",
+        "am going to",
+        "am"
+      ],
+      "richtig": 0,
+      "erklaerung": "Spontane Entscheidung im Moment des Sprechens → will ('ll)."
+    },
+    {
+      "id": "g3",
+      "typ": "grammatik",
+      "satz": "Would you mind ___ the window?",
+      "optionen": [
+        "opening",
+        "to open",
+        "open"
+      ],
+      "richtig": 0,
+      "erklaerung": "mind + -ing: Would you mind opening …?"
+    },
+    {
+      "id": "f1",
+      "typ": "fehler",
+      "satz": "I am agree with your idea.",
+      "fehler": "am agree",
+      "korrektur": [
+        "agree"
+      ],
+      "erklaerung": "agree ist ein Vollverb: I agree (deutsch „ich bin einverstanden“ verleitet zu „I am agree“)."
+    },
+    {
+      "id": "f2",
+      "typ": "fehler",
+      "satz": "According to me, this film is boring.",
+      "fehler": "According to me,",
+      "korrektur": [
+        "In my opinion",
+        "I think",
+        "In my view"
+      ],
+      "erklaerung": "„According to …“ benutzt man nur für andere Quellen (according to the report), nicht für die eigene Meinung."
+    },
+    {
+      "id": "k1",
+      "typ": "kollokation",
+      "satz": "Can we ___ a decision today?",
+      "optionen": [
+        "make",
+        "do",
+        "take over"
+      ],
+      "richtig": 0,
+      "erklaerung": "Entscheidung treffen = make a decision (BE auch: take a decision)."
+    },
+    {
+      "id": "r1",
+      "typ": "register",
+      "frage": "Du willst höflich widersprechen. Was passt am besten?",
+      "optionen": [
+        "I see your point, but I'm not sure I agree.",
+        "That's wrong.",
+        "You don't understand."
+      ],
+      "richtig": 0,
+      "erklaerung": "Höflich: erst anerkennen (I see your point), dann vorsichtig widersprechen (I'm not sure I agree)."
+    },
+    {
+      "id": "l1",
+      "typ": "lesen",
+      "titel": "Working from home",
+      "text": "More and more companies allow their staff to work from home two or three days a week. Supporters say that employees save time and money because they don't have to commute. However, critics point out that it is harder to build relationships with colleagues when you rarely see them in person.",
+      "fragen": [
+        {
+          "frage": "Welchen Vorteil nennen die Befürworter?",
+          "optionen": [
+            "Man spart Zeit und Geld für den Arbeitsweg.",
+            "Man verdient mehr Geld.",
+            "Man hat mehr Kontakt zu Kollegen."
+          ],
+          "richtig": 0,
+          "erklaerung": "„save time and money because they don't have to commute“ (pendeln)."
+        },
+        {
+          "frage": "Was kritisieren die Gegner?",
+          "optionen": [
+            "Beziehungen zu Kollegen aufzubauen ist schwerer.",
+            "Die Firmen sparen kein Geld.",
+            "Die Arbeit zu Hause ist lauter."
+          ],
+          "richtig": 0,
+          "erklaerung": "„harder to build relationships with colleagues“."
+        }
+      ]
+    }
+  ]
+}

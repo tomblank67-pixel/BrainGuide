@@ -1,0 +1,35 @@
+{
+  "id": "a2-alltag",
+  "titel": "Alltag & Vergangenheit",
+  "beschreibung": "Tagesablauf, Simple Present und Simple Past.",
+  "emoji": "☕",
+  "niveau": "A2",
+  "stufe": 2,
+  "tipps": "### Simple Present\nGewohnheiten: *I work*, aber **he/she/it works** (-s!). Verneinung: *I don't work*, *she doesn't work*.\n\n### Simple Past\nAbgeschlossene Vergangenheit mit Zeitangabe: *I went there yesterday.* Regelmäßig: -ed (*worked*), unregelmäßig: go → went, buy → bought, see → saw.\n\n### Fragen\n*Do you …? / Does she …? / Did you …?* – nach *did* steht die Grundform: *Did you see* (nicht *saw*).",
+  "woerter": [
+    { "id": "breakfast", "fremd": "breakfast", "de": "Frühstück" },
+    { "id": "usually", "fremd": "usually", "de": "normalerweise", "alt": ["meistens", "gewöhnlich"] },
+    { "id": "yesterday", "fremd": "yesterday", "de": "gestern" },
+    { "id": "buy", "fremd": "to buy", "de": "kaufen", "hinweis": "Unregelmäßig: buy – bought – bought" },
+    { "id": "go-shopping", "fremd": "to go shopping", "de": "einkaufen gehen" },
+    { "id": "early", "fremd": "early", "de": "früh" },
+    { "id": "late", "fremd": "late", "de": "spät" },
+    { "id": "weekend", "fremd": "weekend", "de": "Wochenende" }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "She usually gets up early.", "de": "Sie steht normalerweise früh auf.", "luecke": "gets", "falsch": ["get", "getting"], "erklaerung": "Simple Present, she → -s: she gets." },
+    { "id": "s2", "fremd": "I bought a new phone yesterday.", "de": "Ich habe gestern ein neues Handy gekauft.", "luecke": "bought", "falsch": ["buyed", "have bought"], "erklaerung": "yesterday → Simple Past; buy – bought – bought." },
+    { "id": "s3", "fremd": "Did you go shopping at the weekend?", "de": "Warst du am Wochenende einkaufen?", "alt": ["Bist du am Wochenende einkaufen gegangen?"], "luecke": "go", "falsch": ["went", "going"], "erklaerung": "Nach did steht die Grundform: Did you go …?" },
+    { "id": "s4", "fremd": "He doesn't like coffee.", "de": "Er mag keinen Kaffee.", "varianten": ["He does not like coffee."], "luecke": "doesn't", "falsch": ["don't", "isn't"], "erklaerung": "he/she/it → doesn't + Grundform." },
+    { "id": "s5", "fremd": "We had breakfast at eight.", "de": "Wir haben um acht gefrühstückt.", "luecke": "had", "falsch": ["have", "ate"], "erklaerung": "Frühstücken = to have breakfast; Vergangenheit: had." },
+    { "id": "s6", "fremd": "The train was late again.", "de": "Der Zug war wieder zu spät.", "alt": ["Der Zug hatte wieder Verspätung."], "luecke": "was", "falsch": ["were", "is"], "erklaerung": "Vergangenheit von is → was." }
+  ],
+  "aufgaben": [
+    { "id": "g1", "typ": "grammatik", "satz": "My brother ___ in London.", "optionen": ["lives", "live", "living"], "richtig": 0, "erklaerung": "he (my brother) → -s im Simple Present." },
+    { "id": "g2", "typ": "grammatik", "satz": "We ___ to Spain last summer.", "optionen": ["went", "go", "have gone"], "richtig": 0, "erklaerung": "„last summer“ = abgeschlossener Zeitpunkt → Simple Past." },
+    { "id": "g3", "typ": "grammatik", "satz": "___ she work on Saturdays?", "optionen": ["Does", "Do", "Is"], "richtig": 0, "erklaerung": "Frage im Simple Present bei she → Does." },
+    { "id": "f1", "typ": "fehler", "satz": "Yesterday I have seen a great film.", "fehler": "have seen", "korrektur": ["saw"], "erklaerung": "Mit „yesterday“ steht im Englischen das Simple Past, nicht das Present Perfect (anders als im Deutschen)." },
+    { "id": "f2", "typ": "fehler", "satz": "She don't know the answer.", "fehler": "don't", "korrektur": ["doesn't", "does not"], "erklaerung": "he/she/it → doesn't." },
+    { "id": "k1", "typ": "kollokation", "satz": "I ___ a shower every morning.", "optionen": ["take", "make", "do"], "richtig": 0, "erklaerung": "Duschen = take (BE auch: have) a shower." }
+  ]
+}

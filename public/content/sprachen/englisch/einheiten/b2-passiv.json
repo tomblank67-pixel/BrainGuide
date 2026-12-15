@@ -1,0 +1,51 @@
+{
+  "id": "b2-passiv",
+  "titel": "Passiv & indirekte Rede",
+  "beschreibung": "Passiv in allen Zeiten, have something done, reported speech mit Zeitverschiebung.",
+  "emoji": "📰",
+  "niveau": "B2",
+  "stufe": 6,
+  "tipps": "### Passiv\nbe (in der passenden Zeit) + 3. Form: *The bridge **is being built** / **has been built** / **will be built**.*\n\n### have something done\nJemand anderes tut es für dich: *I **had my car repaired**.* (nicht *I repaired my car* – das hast du selbst gemacht).\n\n### It is said that … / He is said to …\n*It is believed that the painting is fake.* = *The painting **is believed to be** fake.*\n\n### Reported speech\nZeit rückt eine Stufe zurück: *\"I am tired\"* → *She said (that) she **was** tired.* will → would, can → could, Present Perfect → Past Perfect. *tell* braucht ein Objekt: *She **told me** …*, *say* nicht: *She **said** …*",
+  "woerter": [
+    { "id": "to-be-said-to", "fremd": "to be said to", "de": "angeblich sein", "alt": ["sollen"], "beispiel": "He is said to be very rich." },
+    { "id": "to-announce", "fremd": "to announce", "de": "ankündigen", "alt": ["bekannt geben"] },
+    { "id": "to-deny", "fremd": "to deny", "de": "bestreiten", "alt": ["leugnen", "abstreiten"] },
+    { "id": "to-admit", "fremd": "to admit", "de": "zugeben", "alt": ["eingestehen"] },
+    { "id": "to-warn", "fremd": "to warn", "de": "warnen" },
+    { "id": "to-insist", "fremd": "to insist", "de": "darauf bestehen", "alt": ["bestehen"] },
+    { "id": "to-repair", "fremd": "to repair", "de": "reparieren" },
+    { "id": "allegedly", "fremd": "allegedly", "de": "angeblich", "alt": ["mutmaßlich"] },
+    { "id": "spokesperson", "fremd": "spokesperson", "de": "Sprecher", "alt": ["Sprecherin", "Pressesprecher"] },
+    { "id": "to-be-expected-to", "fremd": "to be expected to", "de": "voraussichtlich", "alt": ["erwartet werden"] },
+    { "id": "to-complain", "fremd": "to complain", "de": "sich beschweren" },
+    { "id": "to-blame", "fremd": "to blame", "de": "die Schuld geben", "alt": ["beschuldigen", "verantwortlich machen"] }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "The new bridge is being built at the moment.", "de": "Die neue Brücke wird gerade gebaut.", "luecke": "is being built", "falsch": ["is building", "has built"], "erklaerung": "Passiv Present Progressive: is being + 3. Form." },
+    { "id": "s2", "fremd": "I had my hair cut yesterday.", "de": "Ich habe mir gestern die Haare schneiden lassen.", "luecke": "had my hair cut", "falsch": ["cut my hair", "let my hair cut"], "erklaerung": "have sth done = etwas machen lassen (nicht let)." },
+    { "id": "s3", "fremd": "The suspect is said to have left the country.", "de": "Der Verdächtige soll das Land verlassen haben.", "luecke": "is said to have left", "falsch": ["is said to leave", "says to have left"], "erklaerung": "„soll (angeblich) getan haben“ = is said to have + 3. Form." },
+    { "id": "s4", "fremd": "She told me that she was moving to Canada.", "de": "Sie hat mir erzählt, dass sie nach Kanada zieht.", "luecke": "told me", "falsch": ["said me", "told to me"], "erklaerung": "tell + Person (told me), say ohne Person (she said that …)." },
+    { "id": "s5", "fremd": "He denied stealing the money.", "de": "Er bestritt, das Geld gestohlen zu haben.", "luecke": "stealing", "falsch": ["to steal", "steal"], "erklaerung": "deny + -ing." },
+    { "id": "s6", "fremd": "The results will be announced next week.", "de": "Die Ergebnisse werden nächste Woche bekannt gegeben.", "luecke": "will be announced", "falsch": ["will announce", "are announcing"], "erklaerung": "Passiv Futur: will be + 3. Form." },
+    { "id": "s7", "fremd": "She asked me where I lived.", "de": "Sie fragte mich, wo ich wohne.", "luecke": "where I lived", "falsch": ["where did I live", "where do I live"], "erklaerung": "Indirekte Frage: keine Umstellung, kein did – where I lived." },
+    { "id": "s8", "fremd": "The flight is expected to arrive on time.", "de": "Der Flug soll pünktlich ankommen.", "alt": ["Der Flug kommt voraussichtlich pünktlich an."], "luecke": "is expected to", "falsch": ["expects to", "is expecting"], "erklaerung": "be expected to = voraussichtlich / man erwartet, dass." }
+  ],
+  "aufgaben": [
+    { "id": "g1", "typ": "grammatik", "satz": "The documents ___ yet.", "optionen": ["haven't been signed", "haven't signed", "aren't signing", "weren't sign"], "richtig": 0, "erklaerung": "Passiv Present Perfect: have been + 3. Form; „yet“ → Present Perfect." },
+    { "id": "g2", "typ": "grammatik", "satz": "He said he ___ call me the next day.", "optionen": ["would", "will", "can", "shall"], "richtig": 0, "erklaerung": "Reported speech: will → would." },
+    { "id": "g3", "typ": "grammatik", "satz": "She asked me if I ___ seen the film.", "optionen": ["had", "have", "did", "was"], "richtig": 0, "erklaerung": "Present Perfect wird in der indirekten Rede zum Past Perfect: had seen." },
+    { "id": "u1", "typ": "umformung", "satz": "People believe that the painting is a fake.", "schluessel": "BELIEVED", "anfang": "The painting", "ende": "a fake.", "loesungen": ["is believed to be"], "erklaerung": "It is believed that … = The painting is believed to be …" },
+    { "id": "u2", "typ": "umformung", "satz": "A mechanic is repairing my car.", "schluessel": "HAVING", "anfang": "I", "ende": "repaired.", "loesungen": ["am having my car"], "erklaerung": "have sth done in der Verlaufsform: I am having my car repaired." },
+    { "id": "u3", "typ": "umformung", "satz": "\"I'm sorry, I broke the vase,\" said Tom.", "schluessel": "ADMITTED", "anfang": "Tom", "ende": "the vase.", "loesungen": ["admitted breaking", "admitted having broken", "admitted that he had broken", "admitted that he broke"], "erklaerung": "admit + -ing (oder admit that + Satz)." },
+    { "id": "u4", "typ": "umformung", "satz": "\"Don't touch the wire,\" the electrician said to us.", "schluessel": "WARNED", "anfang": "The electrician", "ende": "the wire.", "loesungen": ["warned us not to touch"], "erklaerung": "warn sb not to do sth." },
+    { "id": "f1", "typ": "fehler", "satz": "She said me that she was tired.", "fehler": "said me", "korrektur": ["told me", "said"], "erklaerung": "say ohne Person, tell mit Person: She told me … / She said …" },
+    { "id": "f2", "typ": "fehler", "satz": "I let repair my bike last week.", "fehler": "let repair my bike", "korrektur": ["had my bike repaired", "got my bike repaired"], "erklaerung": "„etwas machen lassen“ = have sth done (nicht let)." },
+    { "id": "f3", "typ": "fehler", "satz": "He asked me where was the station.", "fehler": "where was the station.", "korrektur": ["where the station was"], "erklaerung": "In indirekten Fragen keine Umstellung: where the station was." },
+    { "id": "w1", "typ": "wortbildung", "satz": "The company made an official ___ this morning.", "stamm": "ANNOUNCE", "loesungen": ["announcement"], "erklaerung": "announce → announcement (Ankündigung)." },
+    { "id": "w2", "typ": "wortbildung", "satz": "He gave a ___ of any involvement in the scandal.", "stamm": "DENY", "loesungen": ["denial"], "erklaerung": "deny → denial (Dementi, Leugnen)." },
+    { "id": "h1", "typ": "hoerverstehen", "text": "A spokesperson for the airline said that the strike would continue until Sunday. Passengers whose flights have been cancelled are being offered a full refund or a free rebooking.", "fragen": [
+      { "frage": "Bis wann dauert der Streik?", "optionen": ["Bis Sonntag", "Bis morgen", "Das ist noch unklar"], "richtig": 0, "erklaerung": "„the strike would continue until Sunday“." },
+      { "frage": "Was wird betroffenen Passagieren angeboten?", "optionen": ["Volle Erstattung oder kostenlose Umbuchung", "Ein Hotelzimmer", "Ein Gutschein über 50 Prozent"], "richtig": 0, "erklaerung": "„a full refund or a free rebooking“." }
+    ] }
+  ]
+}

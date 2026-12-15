@@ -1,0 +1,35 @@
+{
+  "id": "a1-start",
+  "titel": "Erste Schritte",
+  "beschreibung": "Begrüßen, sich vorstellen, to be und Artikel.",
+  "emoji": "👋",
+  "niveau": "A1",
+  "stufe": 1,
+  "tipps": "### to be\n**I am** (I'm), **you are** (you're), **he/she/it is** (he's), **we/they are**.\n\n### a / an\n**a** vor Konsonanten-*Laut* (a book, a university), **an** vor Vokal-*Laut* (an apple, an hour).\n\n### Fragen\nMit *to be* wird umgestellt: *You are tired.* → *Are you tired?*",
+  "woerter": [
+    { "id": "hello", "fremd": "hello", "de": "hallo", "alt": ["guten Tag"] },
+    { "id": "thank-you", "fremd": "thank you", "de": "danke", "alt": ["danke schön"], "varianten": ["thanks"] },
+    { "id": "name", "fremd": "name", "de": "Name" },
+    { "id": "friend", "fremd": "friend", "de": "Freund", "alt": ["Freundin"] },
+    { "id": "house", "fremd": "house", "de": "Haus" },
+    { "id": "water", "fremd": "water", "de": "Wasser" },
+    { "id": "today", "fremd": "today", "de": "heute" },
+    { "id": "tired", "fremd": "tired", "de": "müde" }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "My name is Anna.", "de": "Mein Name ist Anna.", "alt": ["Ich heiße Anna."], "luecke": "is", "falsch": ["are", "am"], "erklaerung": "he/she/it → is; my name = it → is." },
+    { "id": "s2", "fremd": "I am from Germany.", "de": "Ich komme aus Deutschland.", "alt": ["Ich bin aus Deutschland."], "varianten": ["I'm from Germany."], "luecke": "am", "falsch": ["is", "are"], "erklaerung": "I → am." },
+    { "id": "s3", "fremd": "Are you tired today?", "de": "Bist du heute müde?", "alt": ["Sind Sie heute müde?"], "luecke": "Are", "falsch": ["Is", "Do"], "erklaerung": "Frage mit to be: Verb nach vorn – Are you …?" },
+    { "id": "s4", "fremd": "She is my friend.", "de": "Sie ist meine Freundin.", "luecke": "is", "falsch": ["are", "be"], "erklaerung": "she → is." },
+    { "id": "s5", "fremd": "This is an old house.", "de": "Das ist ein altes Haus.", "luecke": "an", "falsch": ["a", "the"], "erklaerung": "„old“ beginnt mit Vokal-Laut → an." },
+    { "id": "s6", "fremd": "We are not hungry.", "de": "Wir haben keinen Hunger.", "alt": ["Wir sind nicht hungrig."], "varianten": ["We aren't hungry.", "We're not hungry."], "erklaerung": "Hunger haben = to be hungry (mit to be!)." }
+  ],
+  "aufgaben": [
+    { "id": "g1", "typ": "grammatik", "satz": "They ___ my parents.", "optionen": ["are", "is", "am"], "richtig": 0, "erklaerung": "they → are." },
+    { "id": "g2", "typ": "grammatik", "satz": "I have ___ apple.", "optionen": ["an", "a", "two"], "richtig": 0, "erklaerung": "apple beginnt mit Vokal-Laut → an." },
+    { "id": "g3", "typ": "grammatik", "satz": "She ___ a teacher.", "optionen": ["is", "are", "am"], "richtig": 0, "erklaerung": "she → is." },
+    { "id": "g4", "typ": "grammatik", "satz": "It takes ___ hour.", "optionen": ["an", "a", "one of"], "richtig": 0, "erklaerung": "In „hour“ ist das h stumm → Vokal-Laut → an hour." },
+    { "id": "f1", "typ": "fehler", "satz": "I am 25 years.", "fehler": "years.", "korrektur": ["years old"], "erklaerung": "Alter: I am 25 (years old). „years“ allein ist falsch." },
+    { "id": "k1", "typ": "kollokation", "satz": "Nice to ___ you!", "optionen": ["meet", "know", "see"], "richtig": 0, "erklaerung": "Bei der ersten Begegnung: Nice to meet you." }
+  ]
+}

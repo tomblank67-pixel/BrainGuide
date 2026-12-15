@@ -1,8 +1,9 @@
 // Darstellung aller Übungstypen des Lernpfads. Jede Übung meldet über setPruefer eine Prüffunktion an;
 // der „Prüfen“-Knopf (und Enter) in PfadSitzung ruft sie auf. Paare/Neu/Zeichnen/Sprechen schließen selbst ab.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Aufgabe, Option, Zeichen, Wort } from '../../lib/pfad/typen'
+import type { Aufgabe, Option, Zeichen, Wort, Vorgabe as VorgabeTyp } from '../../lib/pfad/typen'
 import { pinyinNormal, pinyinOhneToene } from '../../lib/pfad/pinyin'
+import { normFremd, normVarianten, ohneRand, vergleicheFremd } from '../../lib/pfad/text'
 import { kannVorlesen, kannZuhoeren, vorlesen, zuhoeren } from '../../lib/speech'
 import { mische } from '../../lib/pfad/generator'
 import { Hanzi, type Hilfe } from './Hanzi'
@@ -48,7 +49,22 @@ function OptionInhalt({ o, hilfe }: { o: Option; hilfe: Hilfe }) {
   return <Hanzi zh={{ teile: [o.text], py: o.py ? [o.py] : undefined }} hilfe={hilfe === 'aus' ? 'aus' : hilfe} />
 }
 
-function Vorgabe({ a, hilfe, sprache }: { a: { vorgabe?: { zh?: { teile: string[]; py?: string[] }; text?: string }; audio?: string; nurAudio?: boolean }; hilfe: Hilfe; sprache: string }) {
+/** Fremdsprachentext; "___" wird als Lücke dargestellt (mit der gewählten Antwort gefüllt). */
+function FremdText({ text, fuellung, sprache }: { text: string; fuellung?: string | null; sprache: string }) {
+  const stuecke = text.split('___')
+  return (
+    <span className="fremd-text" lang={sprache}>
+      {stuecke.map((t, i) => (
+        <span key={i}>
+          {t}
+          {i < stuecke.length - 1 && <span className={`luecke ${fuellung ? 'gefuellt' : ''}`}>{fuellung || '\u2002\u2002\u2002'}</span>}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function Vorgabe({ a, hilfe, sprache, fuellung }: { a: { vorgabe?: VorgabeTyp; audio?: string; nurAudio?: boolean }; hilfe: Hilfe; sprache: string; fuellung?: string | null }) {
   if (a.nurAudio && a.audio)
     return (
       <div className="vorgabe hoeren">
@@ -64,7 +80,14 @@ function Vorgabe({ a, hilfe, sprache }: { a: { vorgabe?: { zh?: { teile: string[
           <Hanzi zh={a.vorgabe.zh} hilfe={hilfe} gross />
         </div>
       )}
+      {a.vorgabe.fremd && (
+        <div className="vorgabe-zh">
+          {a.audio && <AudioKnopf text={a.audio} sprache={sprache} auto={!a.vorgabe.fremd.includes('___')} />}
+          <FremdText text={a.vorgabe.fremd} fuellung={fuellung} sprache={sprache} />
+        </div>
+      )}
       {a.vorgabe.text && <div className="vorgabe-text">{a.vorgabe.text}</div>}
+      {a.vorgabe.unter && <div className="vorgabe-text klein">{a.vorgabe.unter}</div>}
     </div>
   )
 }
@@ -103,6 +126,25 @@ function Neu({ a, sprache, setPruefer }: Props<'neu'>) {
   )
 }
 
+function Vokabel({ a, sprache, setPruefer }: Props<'vokabel'>) {
+  const w = a.wort
+  useEffect(() => setPruefer(() => ({ status: 'neutral' })), [setPruefer])
+  return (
+    <div className="neu-karte">
+      <span className="neu-label">Neu</span>
+      <div className="neu-fremd" lang={sprache}>{w.fremd}</div>
+      <AudioKnopf text={w.fremd} sprache={sprache} gross auto />
+      <div className="neu-de">{w.de}</div>
+      {w.beispiel && (
+        <div className="neu-beispiel" lang={sprache}>
+          „{w.beispiel}“ <AudioKnopf text={w.beispiel} sprache={sprache} />
+        </div>
+      )}
+      {w.hinweis && <div className="neu-hinweis">💡 {w.hinweis}</div>}
+    </div>
+  )
+}
+
 // ---------- Auswahl (Bedeutung, Töne, Radikale, Lückentext, Hören …) ----------
 
 function Auswahl({ a, hilfe, sprache, fertig, setPruefer }: Props<'auswahl'>) {
@@ -120,6 +162,7 @@ function Auswahl({ a, hilfe, sprache, fertig, setPruefer }: Props<'auswahl'>) {
   }, [gewaehlt, a, setPruefer])
 
   const zhOptionen = a.optionen.every((o) => o.zh)
+  const lang = a.optionen.some((o) => o.text.length > 34)
   return (
     <>
       {a.luecke ? (
@@ -146,9 +189,19 @@ function Auswahl({ a, hilfe, sprache, fertig, setPruefer }: Props<'auswahl'>) {
           <div className="vorgabe-text klein">{a.luecke.de}</div>
         </div>
       ) : (
-        <Vorgabe a={a} hilfe={hilfe} sprache={sprache} />
+        <>
+          {a.kontext && (
+            <div className="lesetext card" lang={sprache}>
+              {a.kontext.titel && <strong>{a.kontext.titel}</strong>}
+              {a.kontext.text.split(/\n+/).map((absatz, i) => (
+                <p key={i}>{absatz}</p>
+              ))}
+            </div>
+          )}
+          <Vorgabe a={a} hilfe={hilfe} sprache={sprache} fuellung={gewaehlt !== null ? a.optionen[gewaehlt].text : null} />
+        </>
       )}
-      <div className={`optionen ${zhOptionen ? 'kacheln-gross' : ''} ${a.optionen.length === 2 ? 'zwei' : ''}`} role="radiogroup">
+      <div className={`optionen ${zhOptionen ? 'kacheln-gross' : ''} ${a.optionen.length === 2 && !lang ? 'zwei' : ''}`} role="radiogroup">
         {a.optionen.map((o, i) => {
           const zustand = !fertig ? (i === gewaehlt ? 'gewaehlt' : '') : i === a.richtig ? 'richtig' : i === gewaehlt ? 'falsch' : 'blass'
           return (
@@ -254,7 +307,7 @@ function Bauen({ a, hilfe, sprache, fertig, setPruefer }: Props<'bauen'>) {
   const nehmen = (i: number) => {
     if (fertig) return
     setGewaehlt((g) => [...g, i])
-    if (a.richtung === 'zh' && !a.nurAudio) vorlesen(a.kacheln[i].text, sprache)
+    if (a.richtung !== 'de' && !a.nurAudio) vorlesen(a.kacheln[i].text, sprache)
   }
   const zurueck = (i: number) => !fertig && setGewaehlt((g) => g.filter((x) => x !== i))
 
@@ -278,13 +331,15 @@ function Bauen({ a, hilfe, sprache, fertig, setPruefer }: Props<'bauen'>) {
       const ok =
         a.richtung === 'zh'
           ? a.loesungen.some((l) => l.join('') === antwort.join(''))
-          : a.loesungen.some((l) => vergleichDe(l.join(' ')) === vergleichDe(antwort.join(' ')))
+          : a.richtung === 'fremd'
+            ? a.loesungen.some((l) => normFremd(l.join(' ')) === normFremd(antwort.join(' ')))
+            : a.loesungen.some((l) => vergleichDe(l.join(' ')) === vergleichDe(antwort.join(' ')))
       return { status: ok ? 'richtig' : 'falsch', loesung: a.anzeige }
     })
   }, [gewaehlt, a, setPruefer])
 
   const kachel = (k: Option & { i: number }, onClick: () => void) => (
-    <button key={k.i} type="button" className={`kachel ${k.zh ? 'zh' : ''}`} onClick={onClick} disabled={fertig}>
+    <button key={k.i} type="button" className={`kachel ${k.zh ? 'zh' : ''}`} onClick={onClick} disabled={fertig} lang={a.richtung === 'fremd' ? sprache : undefined}>
       {k.zh ? <Hanzi zh={{ teile: [k.text], py: k.py ? [k.py] : undefined }} hilfe={hilfe === 'tippen' ? 'aus' : hilfe} /> : k.text}
     </button>
   )
@@ -327,6 +382,37 @@ function abstand(a: string, b: string) {
 
 export function pruefeEingabe(eingabe: string, a: Extract<Aufgabe, { typ: 'eingabe' }>): Ergebnis {
   const loesung = a.modus === 'zh' ? `${a.antworten[0]}${a.pinyin ? ` (${a.pinyin})` : ''}` : a.antworten[0]
+  if (a.modus === 'fremd') {
+    // Wer den ganzen Satz tippt (inkl. vorgegebenem Anfang/Ende), wird auch verstanden.
+    const vor = a.rahmen?.vor ? normFremd(a.rahmen.vor) : ''
+    const nach = a.rahmen?.nach ? normFremd(a.rahmen.nach) : ''
+    const ohneRahmen = (x: string) => {
+      if (vor && x.startsWith(vor + ' ')) x = x.slice(vor.length + 1)
+      if (nach && x.endsWith(' ' + nach)) x = x.slice(0, -nach.length - 1)
+      return x
+    }
+    // alle Lesarten der Eingabe (I'd = I would / I had) prüfen, die beste zählt
+    const ergebnisse = normVarianten(eingabe).map((x) => [ohneRahmen(x), vergleicheFremd(ohneRahmen(x), a.antworten)] as const)
+    const [, status] = ergebnisse.find(([, r]) => r === 'richtig') ?? ergebnisse.find(([, r]) => r === 'fast') ?? ergebnisse[0]
+    // Weitere richtige Lösungen zeigen – aber keine, die nur eine Kurzform derselben sind (I'd = I had).
+    const andere = (ohne: string[]) => {
+      const gesehen = new Set(ohne.flatMap(normVarianten))
+      return a.antworten.filter((x) => {
+        const v = normVarianten(x)
+        if (v.some((y) => gesehen.has(y))) return false
+        v.forEach((y) => gesehen.add(y))
+        return true
+      })
+    }
+    const anzeige = a.rahmen ? `${a.rahmen.vor} ${a.antworten[0]} ${a.rahmen.nach}`.trim() : loesung
+    const weitere = a.schluessel ? andere(status === 'richtig' ? ergebnisse.map(([x]) => x) : [a.antworten[0]]).slice(0, 2) : []
+    if (status === 'richtig') return { status, loesung: anzeige, hinweis: weitere.length ? `Auch richtig: ${weitere.join(' / ')}` : undefined }
+    if (status === 'fast') return { status, loesung: anzeige, hinweis: 'Fast – kleiner Tippfehler.' }
+    const mehr = weitere.length ? ` (auch richtig: ${weitere.join(' / ')})` : ''
+    if (a.schluessel && !normFremd(eingabe).split(' ').some((w) => a.schluessel!.toLowerCase().split(/\s+/).includes(w)))
+      return { status, loesung: anzeige + mehr, hinweis: a.rahmen ? `Das Schlüsselwort „${a.schluessel}“ muss unverändert vorkommen.` : `Bilde das Wort aus „${a.schluessel}“.` }
+    return { status, loesung: anzeige + mehr }
+  }
   if (a.modus === 'pinyin') {
     const e = pinyinNormal(eingabe)
     if (a.antworten.some((x) => pinyinNormal(x) === e)) return { status: 'richtig' }
@@ -363,10 +449,20 @@ function Eingabe({ a, hilfe, sprache, fertig, setPruefer }: Props<'eingabe'>) {
   return (
     <>
       <Vorgabe a={a} hilfe={hilfe} sprache={sprache} />
+      {a.schluessel && (
+        <div className="schluessel">
+          <span className="muted small">{a.rahmen ? 'Schlüsselwort (nicht verändern):' : 'Stammwort:'}</span> <strong lang={sprache}>{a.schluessel}</strong>
+        </div>
+      )}
+      {a.rahmen && (a.rahmen.vor || a.rahmen.nach) && (
+        <div className="rahmen" lang={sprache}>
+          {a.rahmen.vor} <span className="luecke">{text.trim() || '\u2002\u2002\u2002'}</span> {a.rahmen.nach}
+        </div>
+      )}
       <textarea
         ref={ref}
         className="eingabe-feld"
-        lang={a.modus === 'de' ? 'de' : 'zh-CN'}
+        lang={a.modus === 'de' ? 'de' : a.modus === 'fremd' ? sprache : 'zh-CN'}
         value={text}
         rows={2}
         readOnly={fertig}
@@ -379,7 +475,7 @@ function Eingabe({ a, hilfe, sprache, fertig, setPruefer }: Props<'eingabe'>) {
         enterKeyHint="done"
         onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
       />
-      {a.modus !== 'de' && <p className="muted small center">Tipp: Töne als Ziffern eingeben – „ni3 hao3“ wird zu „nǐ hǎo“.</p>}
+      {(a.modus === 'pinyin' || a.modus === 'zh') && <p className="muted small center">Tipp: Töne als Ziffern eingeben – „ni3 hao3“ wird zu „nǐ hǎo“.</p>}
     </>
   )
 }
@@ -469,8 +565,10 @@ function Zeichnen({ a, setPruefer }: Props<'zeichnen'>) {
 // ---------- Sprechen ----------
 
 function aehnlichkeit(ziel: string, gehoert: string) {
-  // Längste gemeinsame Teilfolge der Zeichen im Verhältnis zur Ziellänge.
-  const a = zhNormal(ziel), b = zhNormal(gehoert)
+  // Längste gemeinsame Teilfolge der Zeichen (Chinesisch) bzw. Wörter (lateinische Schrift) im Verhältnis zur Ziellänge.
+  const latein = !/\p{Script=Han}/u.test(ziel)
+  const a: string[] = latein ? normFremd(ziel).split(' ') : [...zhNormal(ziel)]
+  const b: string[] = latein ? normFremd(gehoert).split(' ') : [...zhNormal(gehoert)]
   const d = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0))
   for (let i = 1; i <= a.length; i++)
     for (let j = 1; j <= b.length; j++) d[i][j] = a[i - 1] === b[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1])
@@ -506,7 +604,7 @@ function Sprechen({ a, hilfe, sprache, abschliessen, fertig }: Props<'sprechen'>
       <div className="vorgabe">
         <div className="vorgabe-zh">
           <AudioKnopf text={a.ziel} sprache={sprache} />
-          <Hanzi zh={a.zh} hilfe={hilfe === 'aus' ? 'tippen' : hilfe} gross />
+          {a.zh ? <Hanzi zh={a.zh} hilfe={hilfe === 'aus' ? 'tippen' : hilfe} gross /> : <span className="fremd-text" lang={sprache}>{a.text}</span>}
         </div>
         <div className="vorgabe-text klein">{a.de}</div>
       </div>
@@ -516,7 +614,7 @@ function Sprechen({ a, hilfe, sprache, abschliessen, fertig }: Props<'sprechen'>
             🎤
           </button>
           <span className="muted small">{zustand === 'hoert' ? 'Ich höre zu …' : 'Antippen und den Satz laut sprechen'}</span>
-          {gehoert && <span className="gehoert" lang="zh-CN">{gehoert}</span>}
+          {gehoert && <span className="gehoert" lang={sprache}>{gehoert}</span>}
         </div>
       ) : (
         <div className="sprechen">
@@ -537,15 +635,83 @@ function Sprechen({ a, hilfe, sprache, abschliessen, fertig }: Props<'sprechen'>
   )
 }
 
+// ---------- Fehler finden & korrigieren ----------
+
+function FehlerFinden({ a, sprache, fertig, setPruefer }: Props<'fehler'>) {
+  const [wahl, setWahl] = useState<[number, number] | null>(null)
+  const [text, setText] = useState('')
+  const ref = useRef<HTMLInputElement>(null)
+  const [von, bis] = a.fehler
+
+  const waehlen = (i: number) => {
+    if (fertig) return
+    // Tippt man in den fehlerhaften Bereich, wird er ganz markiert (mehrteilige Fehler wie „since three years“).
+    const bereich: [number, number] = i >= von && i <= bis ? [von, bis] : [i, i]
+    setWahl(bereich)
+    setText(a.teile.slice(bereich[0], bereich[1] + 1).map(ohneRand).join(' '))
+    window.setTimeout(() => ref.current?.focus({ preventScroll: true }), 30)
+  }
+  useZahlenTasten(Math.min(9, a.teile.length), waehlen, !fertig && !wahl)
+
+  useEffect(() => {
+    if (!wahl || !text.trim()) return setPruefer(null)
+    setPruefer(() => {
+      if (wahl[0] !== von || wahl[1] !== bis) return { status: 'falsch', loesung: a.anzeige, hinweis: 'Der Fehler steckt an einer anderen Stelle.' }
+      const status = vergleicheFremd(text, a.korrektur)
+      if (status === 'falsch') return { status, loesung: a.anzeige, hinweis: 'Die Stelle stimmt, aber die Korrektur noch nicht.' }
+      return { status, loesung: a.anzeige, hinweis: status === 'fast' ? 'Fast – kleiner Tippfehler.' : undefined }
+    })
+  }, [wahl, text, a, von, bis, setPruefer])
+
+  return (
+    <>
+      <div className="fehler-satz" lang={sprache}>
+        {a.teile.map((t, i) => {
+          const markiert = wahl && i >= wahl[0] && i <= wahl[1]
+          const zustand = fertig ? (i >= von && i <= bis ? 'falsch-wort' : markiert ? 'markiert' : '') : markiert ? 'markiert' : ''
+          return (
+            <button key={i} type="button" className={`fehler-wort ${zustand}`} onClick={() => waehlen(i)} disabled={fertig}>
+              {t}
+            </button>
+          )
+        })}
+      </div>
+      {wahl ? (
+        <div className="fehler-korrektur">
+          <label className="muted small" htmlFor="korrektur">Ersetze „{a.teile.slice(wahl[0], wahl[1] + 1).map(ohneRand).join(' ')}“ durch:</label>
+          <input
+            id="korrektur"
+            ref={ref}
+            className="eingabe-feld"
+            lang={sprache}
+            value={text}
+            readOnly={fertig}
+            onChange={(e) => setText(e.target.value)}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="done"
+          />
+        </div>
+      ) : (
+        <p className="muted small center">Tippe auf das falsche Wort (oder die falsche Wortgruppe).</p>
+      )}
+    </>
+  )
+}
+
 // ---------- Verteiler ----------
 
 export function AufgabeAnzeige(p: Omit<Props<Aufgabe['typ']>, 'a'> & { a: Aufgabe }) {
   const titel =
-    p.a.typ === 'neu' ? '' : p.a.typ === 'zeichnen' ? 'Zeichne das Zeichen nach' : p.a.typ === 'sprechen' ? 'Sprich diesen Satz' : p.a.titel
+    p.a.typ === 'neu' || p.a.typ === 'vokabel' ? '' : p.a.typ === 'zeichnen' ? 'Zeichne das Zeichen nach' : p.a.typ === 'sprechen' ? 'Sprich diesen Satz' : p.a.titel
   return (
     <div className="aufgabe">
       {titel && <h2 className="aufgabe-titel">{titel}</h2>}
       {p.a.typ === 'neu' && <Neu {...(p as Props<'neu'>)} />}
+      {p.a.typ === 'vokabel' && <Vokabel {...(p as Props<'vokabel'>)} />}
+      {p.a.typ === 'fehler' && <FehlerFinden {...(p as Props<'fehler'>)} />}
       {p.a.typ === 'auswahl' && <Auswahl {...(p as Props<'auswahl'>)} />}
       {p.a.typ === 'paare' && <Paare {...(p as Props<'paare'>)} />}
       {p.a.typ === 'bauen' && <Bauen {...(p as Props<'bauen'>)} />}

@@ -2,9 +2,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { Kurs } from '../../lib/content'
-import type { Einheit, Knoten, PfadEinheit, Pinyinmodus } from '../../lib/pfad/typen'
-import { aktuellerIndex, alleKnoten, bauePfad } from '../../lib/pfad/generator'
+import type { EinheitBasis, Knoten, PfadEinheit, Pinyinmodus, RohEinheit } from '../../lib/pfad/typen'
+import { aktuellerIndex, alleKnoten } from '../../lib/pfad/generator'
 import { TAGESZIEL, heute, serie, usePfadStand } from '../../lib/pfad/fortschritt'
+import { STIMMEN_NAME, erzeugeEngine, niveauSetzen, stimmeVon } from '../../lib/pfad/engine'
+import { EINSTUFUNG_AUFGABEN } from '../../lib/pfad/generator-sprache'
 import { Markdown } from '../Markdown'
 
 const ICON: Record<Knoten['art'], string> = {
@@ -15,6 +17,7 @@ const ICON: Record<Knoten['art'], string> = {
   truhe: '🎁',
   praxis: '🏋️',
   test: '🏆',
+  training: '✍️',
 }
 const BESCHREIBUNG: Record<Knoten['art'], string> = {
   lernen: 'Neue Wörter kennenlernen und üben',
@@ -24,6 +27,7 @@ const BESCHREIBUNG: Record<Knoten['art'], string> = {
   truhe: 'Eine Belohnung für deinen Fleiß',
   praxis: 'Die Wörter, die dir am schwersten fallen',
   test: 'Prüfe, ob die ganze Einheit sitzt',
+  training: 'Kollokationen, Wortbildung, Umformungen, Fehler finden, Register',
 }
 // Rhythmus des geschwungenen Wegs (horizontaler Versatz in px)
 const VERSATZ = [0, 44, 70, 44, 0, -44, -70, -44]
@@ -40,9 +44,13 @@ function TagesRing({ wert }: { wert: number }) {
   )
 }
 
-export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: Kurs; einheiten: Einheit[] }) {
+export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: Kurs; einheiten: RohEinheit[] }) {
   const kursKey = `${feld}/${kurs.id}`
-  const { stand, speichern } = usePfadStand(kursKey)
+  const { stand, speichern, geladen } = usePfadStand(kursKey)
+  const engine = useMemo(() => erzeugeEngine(kurs, einheiten), [kurs, einheiten])
+  const niveaus = engine.niveaus
+  const sprachkurs = engine.profil === 'sprache'
+  const [niveauWahl, setNiveauWahl] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
   const [offen, setOffen] = useState<string | null>(null)
@@ -51,9 +59,13 @@ export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: 
   const [meldung, setMeldung] = useState<string | null>(null)
   const aktuellRef = useRef<HTMLDivElement>(null)
 
-  const pfad = useMemo(() => bauePfad(einheiten, stand.endlos + 1), [einheiten, stand.endlos])
+  const pfad = useMemo(() => engine.bauePfad(stand.endlos + 1), [engine, stand.endlos])
   const knotenListe = useMemo(() => alleKnoten(pfad), [pfad])
-  const aktIndex = aktuellerIndex(pfad, stand.erledigt)
+  // Kurse mit Niveaus: Fokus liegt hinter dem zuletzt erledigten Knoten. Lücken davor (z. B. später ergänzte
+  // Einheiten) bleiben offen, ohne einen zurückzuwerfen.
+  const aktIndex = niveaus
+    ? Math.min(knotenListe.length - 1, knotenListe.reduce((m, k, i) => (stand.erledigt[k.id] ? i + 1 : m), 0))
+    : aktuellerIndex(pfad, stand.erledigt)
   const aktKnoten = knotenListe[aktIndex]
   // „Üben“-Knopf: letzter freigeschalteter Übungsknoten
   const uebenKnoten = knotenListe.slice(0, aktIndex + 1).filter((k) => k.art === 'praxis').pop()
@@ -82,12 +94,54 @@ export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: 
     return () => window.clearTimeout(t)
   }, [meldung])
 
-  const gelernteWoerter = Object.values(stand.woerter).filter((w) => w.r > 0).length
+  const wortKeys = useMemo(() => (sprachkurs ? new Set(einheiten.flatMap((e) => e.woerter.map((w) => `${e.id}/${w.id}`))) : null), [einheiten, sprachkurs])
+  const gelernteWoerter = Object.entries(stand.woerter).filter(([k, w]) => w.r > 0 && (!wortKeys || wortKeys.has(k))).length
   const xpHeute = stand.tage[heute()] ?? 0
   const tageSerie = serie(stand.tage)
   const fortschritt = Math.round((knotenListe.filter((k) => stand.erledigt[k.id] && !k.einheit.startsWith('endlos')).length / Math.max(1, einheiten.reduce((n, e) => n + pfad.find((p) => p.id === e.id)!.knoten.length, 0))) * 100)
 
   const setPinyin = (p: Pinyinmodus) => speichern((s) => ({ ...s, pinyin: p }))
+  const stimme = stimmeVon(engine, stand)
+  const pfadUrl = (id: string) => `/lernfeld/${feld}/${kurs.id}/pfad/${id}`
+  const waehleNiveau = (id: string) => {
+    speichern((s) => niveauSetzen(s, engine, id))
+    setNiveauWahl(false)
+    setMeldung(`✓ Start bei ${id} – alles darunter ist übersprungen, aber offen.`)
+  }
+
+  // Erster Besuch in einem Kurs mit Niveaus: Einstufung anbieten statt bei null anzufangen.
+  if (niveaus && !geladen) return <p className="muted">Lädt…</p>
+  if (niveaus && (niveauWahl || (!stand.einstufung && !Object.keys(stand.erledigt).length)))
+    return (
+      <div className="pfad-seite">
+        <Link to={`/lernfeld/${feld}`} className="back">← Zurück</Link>
+        <section className="card willkommen">
+          <span className="pfad-kopf-emoji">{kurs.emoji}</span>
+          <h1 className="page-title">{niveauWahl ? 'Niveau wählen' : `Willkommen bei ${kurs.titel}`}</h1>
+          <p className="muted">
+            Der Kurs ist nach den Niveaus A1 bis C2 gegliedert. Steig direkt auf deinem Niveau ein: Der Einstufungstest
+            ({EINSTUFUNG_AUFGABEN} Aufgaben, ca. 5–8 Minuten) passt sich an und schlägt dir ein Startniveau vor.
+          </p>
+          <button className="btn primary wide gross" onClick={() => navigate(pfadUrl('einstufung'))} autoFocus>
+            🎯 Einstufungstest starten
+          </button>
+          <p className="muted small">
+            Oder wähle selbst, wo du anfangen willst. Alles darunter gilt als übersprungen, bleibt aber offen – bereits Gelerntes geht nie verloren.
+          </p>
+          <div className="niveau-wahl">
+            {niveaus.map((n) => (
+              <button key={n.id} className="niveau-knopf" onClick={() => waehleNiveau(n.id)}>
+                <strong>{n.id}</strong>
+                <span>{n.titel}</span>
+              </button>
+            ))}
+          </div>
+          {niveauWahl && (
+            <button className="btn wide" onClick={() => setNiveauWahl(false)}>Abbrechen</button>
+          )}
+        </section>
+      </div>
+    )
 
   const oeffneTruhe = (k: Knoten) => {
     setTruheAuf(k.id)
@@ -113,7 +167,10 @@ export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: 
           <span className="pfad-kopf-emoji">{kurs.emoji}</span>
           <div className="grow">
             <h1 className="page-title">{kurs.titel}</h1>
-            <div className="muted small">{fortschritt}% des Grundkurses · danach geht es endlos weiter</div>
+            <div className="muted small">
+              {stand.einstufung ? `Start: ${stand.einstufung.niveau} · ` : ''}
+              {fortschritt}% des Kurses · danach geht es endlos weiter
+            </div>
           </div>
         </div>
         <div className="statistik">
@@ -141,6 +198,16 @@ export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: 
           </div>
         </div>
         <div className="pfad-werkzeuge">
+          {engine.stimmen.length > 1 && (
+            <div className="segmented klein" role="group" aria-label="Stimme">
+              {engine.stimmen.map((st) => (
+                <button key={st} className={stimme === st ? 'active' : ''} aria-pressed={stimme === st} onClick={() => speichern((s) => ({ ...s, stimme: st }))}>
+                  {STIMMEN_NAME[st] ?? st}
+                </button>
+              ))}
+            </div>
+          )}
+          {engine.profil === 'chinesisch' && (
           <div className="segmented klein" role="group" aria-label="Pinyin anzeigen">
             {(
               [
@@ -154,30 +221,49 @@ export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: 
               </button>
             ))}
           </div>
+          )}
           <Link to={`/lernfeld/${feld}/${kurs.id}/wiederholen`} className="btn small">🃏 Karteikarten</Link>
           {uebenKnoten && (
-            <button className="btn small" onClick={() => navigate(`/lernfeld/${feld}/${kurs.id}/pfad/${uebenKnoten.id}`)}>
-              🏋️ Schwache Wörter
+            <button className="btn small" onClick={() => navigate(pfadUrl(uebenKnoten.id))}>
+              🏋️ {sprachkurs ? 'Schwache Stellen' : 'Schwache Wörter'}
             </button>
+          )}
+          {niveaus && (
+            <>
+              <button className="btn small" onClick={() => navigate(pfadUrl('einstufung'))}>🎯 Einstufung wiederholen</button>
+              <button className="btn small" onClick={() => setNiveauWahl(true)}>Niveau wählen</button>
+            </>
           )}
         </div>
       </section>
 
       <div className="pfad">
         {pfad.map((e, ei) => (
+          <div key={e.id} className="einheit-rahmen">
+          {niveaus && (ei === 0 || pfad[ei - 1].niveau !== e.niveau) && (
+            <NiveauKopf
+              e={e}
+              pfad={pfad}
+              niveaus={niveaus}
+              erledigt={stand.erledigt}
+              erreicht={knotenListe.indexOf(e.knoten[0]) <= aktIndex}
+              springen={ei > 0 && !e.endlos ? () => navigate(pfadUrl(`sprung.${e.id}`)) : undefined}
+            />
+          )}
           <EinheitAbschnitt
             key={e.id}
             e={e}
             nr={ei + 1}
             gesperrt={e.knoten.every((k) => knotenListe.indexOf(k) > aktIndex)}
             erledigt={e.knoten.every((k) => stand.erledigt[k.id])}
+            uebersprungen={e.knoten.every((k) => stand.erledigt[k.id]?.uebersprungen && stand.erledigt[k.id].mal <= 1)}
             tippsOffen={tipps === e.id}
             toggleTipps={() => setTipps(tipps === e.id ? null : e.id)}
-            springen={ei > 0 && !e.endlos && e.knoten.every((k) => knotenListe.indexOf(k) > aktIndex) ? () => navigate(`/lernfeld/${feld}/${kurs.id}/pfad/sprung.${e.id}`) : undefined}
+            springen={!niveaus && ei > 0 && !e.endlos && e.knoten.every((k) => knotenListe.indexOf(k) > aktIndex) ? () => navigate(pfadUrl(`sprung.${e.id}`)) : undefined}
           >
             {e.knoten.map((k, ki) => {
               const gi = knotenListe.indexOf(k)
-              const zustand = stand.erledigt[k.id] ? 'erledigt' : gi === aktIndex ? 'aktuell' : gi < aktIndex ? 'erledigt' : 'gesperrt'
+              const zustand = stand.erledigt[k.id] ? 'erledigt' : gi === aktIndex ? 'aktuell' : gi < aktIndex ? (niveaus ? 'frei' : 'erledigt') : 'gesperrt'
               const x = VERSATZ[(ki + ei * 3) % VERSATZ.length]
               const istOffen = offen === k.id
               return (
@@ -197,13 +283,15 @@ export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: 
                     }}
                   >
                     <span className="knoten-icon">{k.art === 'truhe' && zustand === 'erledigt' ? '✨' : zustand === 'erledigt' && k.art === 'lernen' ? '✓' : ICON[k.art]}</span>
+                    {stand.erledigt[k.id]?.uebersprungen && stand.erledigt[k.id].mal <= 1 && <span className="knoten-skip" title="Übersprungen">»</span>}
                     {zustand === 'aktuell' && <span className="puls" aria-hidden />}
                   </button>
                   {stand.erledigt[k.id]?.mal > 1 && <span className="knoten-krone" title={`${stand.erledigt[k.id].mal}× geschafft`}>👑{stand.erledigt[k.id].mal}</span>}
                   {istOffen && (
                     <div className="knoten-popup card" style={{ ['--farbe' as string]: e.farbe }}>
                       <strong>{k.art === 'lernen' ? `Neue Wörter: ${k.titel}` : k.titel}</strong>
-                      <span className="small">{BESCHREIBUNG[k.art]}</span>
+                      <span className="small">{sprachkurs && k.art === 'hoeren' ? 'Leseverständnis, Hörverständnis, Diktat und Nachsprechen' : sprachkurs && k.art === 'praxis' ? 'Wörter, Sätze und Aufgaben, bei denen du Fehler gemacht hast' : BESCHREIBUNG[k.art]}</span>
+                      {stand.erledigt[k.id]?.uebersprungen && stand.erledigt[k.id].mal <= 1 && <span className="small">» Übersprungen – du kannst es trotzdem üben.</span>}
                       {k.art === 'truhe' ? (
                         zustand === 'erledigt' ? (
                           <span className="small">Bereits geöffnet ✨</span>
@@ -212,7 +300,7 @@ export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: 
                         )
                       ) : (
                         <button className="btn popup-btn" autoFocus onClick={() => navigate(`/lernfeld/${feld}/${kurs.id}/pfad/${k.id}`)}>
-                          {zustand === 'erledigt' ? 'Wiederholen · +10 XP' : k.art === 'test' ? 'Meilenstein starten · +20 XP' : 'Starten · +10 XP'}
+                          {zustand === 'erledigt' ? (stand.erledigt[k.id]?.uebersprungen && stand.erledigt[k.id].mal <= 1 ? 'Trotzdem üben · +10 XP' : 'Wiederholen · +10 XP') : k.art === 'test' ? 'Meilenstein starten · +20 XP' : 'Starten · +10 XP'}
                         </button>
                       )}
                     </div>
@@ -221,9 +309,10 @@ export function PfadUebersicht({ feld, kurs, einheiten }: { feld: string; kurs: 
               )
             })}
           </EinheitAbschnitt>
+          </div>
         ))}
         <div className="pfad-ende">
-          <span>🐉</span>
+          <span>{sprachkurs ? '🌍' : '🐉'}</span>
           <strong>Der Pfad geht immer weiter</strong>
           <span className="muted small">Mit jeder geschafften Meisterrunde erscheint eine neue, schwerere Runde. Neue Themen-Einheiten kommen regelmäßig dazu.</span>
         </div>
@@ -239,15 +328,17 @@ function EinheitAbschnitt({
   nr,
   gesperrt,
   erledigt,
+  uebersprungen,
   tippsOffen,
   toggleTipps,
   springen,
   children,
 }: {
-  e: PfadEinheit
+  e: PfadEinheit<EinheitBasis>
   nr: number
   gesperrt: boolean
   erledigt: boolean
+  uebersprungen?: boolean
   tippsOffen: boolean
   toggleTipps: () => void
   springen?: () => void
@@ -258,8 +349,8 @@ function EinheitAbschnitt({
       <header className="einheit-banner">
         <div className="grow">
           <div className="einheit-nr">
-            {e.endlos ? 'Endlos' : `Einheit ${nr}`} · Stufe {Math.min(e.stufe, 9)}
-            {erledigt && ' · ✓ geschafft'}
+            {e.endlos ? 'Endlos' : `Einheit ${nr}`} · {e.niveau && !e.endlos ? `Niveau ${e.niveau}` : `Stufe ${Math.min(e.stufe, 9)}`}
+            {uebersprungen ? ' · » übersprungen' : erledigt && ' · ✓ geschafft'}
           </div>
           <h2>
             {e.emoji} {e.titel}
@@ -286,5 +377,54 @@ function EinheitAbschnitt({
       )}
       <div className="knoten-liste">{children}</div>
     </section>
+  )
+}
+
+function NiveauKopf({
+  e,
+  pfad,
+  niveaus,
+  erledigt,
+  erreicht,
+  springen,
+}: {
+  e: PfadEinheit<EinheitBasis>
+  pfad: PfadEinheit<EinheitBasis>[]
+  niveaus: { id: string; titel: string; beschreibung?: string }[]
+  erledigt: Record<string, { uebersprungen?: boolean }>
+  erreicht: boolean
+  springen?: () => void
+}) {
+  if (e.endlos)
+    return (
+      <header className="niveau-kopf endlos">
+        <span className="niveau-badge">∞</span>
+        <div className="grow">
+          <strong>Meisterrunden</strong>
+          <div className="muted small">Endlos weiter: gemischt, mit Schwerpunkt auf deinen Fehlern.</div>
+        </div>
+      </header>
+    )
+  const info = niveaus.find((n) => n.id === e.niveau)
+  const knoten = pfad.filter((x) => x.niveau === e.niveau && !x.endlos).flatMap((x) => x.knoten)
+  const fertig = knoten.filter((k) => erledigt[k.id]).length
+  const alleUebersprungen = fertig === knoten.length && knoten.every((k) => erledigt[k.id]?.uebersprungen)
+  return (
+    <header className={`niveau-kopf ${erreicht ? '' : 'gesperrt'}`} id={`niveau-${e.niveau}`}>
+      <span className="niveau-badge">{e.niveau}</span>
+      <div className="grow">
+        <strong>{info?.titel ?? e.niveau}</strong>
+        <div className="muted small">
+          {info?.beschreibung ? `${info.beschreibung} · ` : ''}
+          {alleUebersprungen ? 'übersprungen – trotzdem jederzeit offen' : `${Math.round((fertig / Math.max(1, knoten.length)) * 100)}% geschafft`}
+        </div>
+        <div className="progress"><div className="progress-bar" style={{ width: `${(fertig / Math.max(1, knoten.length)) * 100}%` }} /></div>
+      </div>
+      {springen && !erreicht && (
+        <button className="btn small primary" onClick={springen} title="Kurzer Test (12 Aufgaben) über das Niveau darunter">
+          ⏩ Zu {e.niveau} springen
+        </button>
+      )}
+    </header>
   )
 }

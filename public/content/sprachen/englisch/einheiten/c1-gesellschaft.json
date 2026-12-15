@@ -1,0 +1,52 @@
+{
+  "id": "c1-gesellschaft",
+  "titel": "Nachrichten & Gesellschaft",
+  "beschreibung": "Politik, Wirtschaft und soziale Themen präzise ausdrücken – Vokabular aus Nachrichten und Kommentaren.",
+  "emoji": "🏛️",
+  "niveau": "C1",
+  "stufe": 7,
+  "tipps": "### Nachrichtensprache\n- **to spark** (outrage, debate) = auslösen\n- **to tackle** a problem = ein Problem angehen\n- **to curb** = eindämmen\n- **a surge in** = ein sprunghafter Anstieg\n- **to be at odds with** = im Widerspruch stehen zu\n\n### Starke Kollokationen\n*widespread criticism*, *heated debate*, *growing concern*, *a pressing issue*, *to pose a threat*, *to raise awareness*.\n\n### Achtung\n*actual* = tatsächlich (aktuell = *current*), *to control* = steuern/beherrschen (kontrollieren = *to check*).",
+  "woerter": [
+    { "id": "to-tackle", "fremd": "to tackle", "de": "angehen", "alt": ["anpacken", "in Angriff nehmen"], "beispiel": "The government must tackle unemployment." },
+    { "id": "to-spark", "fremd": "to spark", "de": "auslösen", "alt": ["entfachen"], "beispiel": "The decision sparked widespread protests." },
+    { "id": "to-curb", "fremd": "to curb", "de": "eindämmen", "alt": ["begrenzen", "zügeln"] },
+    { "id": "inequality", "fremd": "inequality", "de": "Ungleichheit" },
+    { "id": "surge", "fremd": "surge", "de": "sprunghafter Anstieg", "alt": ["Anstieg", "Welle"] },
+    { "id": "pressing", "fremd": "pressing", "de": "dringend", "alt": ["drängend"], "beispiel": "Housing is one of the most pressing issues." },
+    { "id": "widespread", "fremd": "widespread", "de": "weit verbreitet", "alt": ["verbreitet"] },
+    { "id": "to-implement", "fremd": "to implement", "de": "umsetzen", "alt": ["durchführen", "einführen"] },
+    { "id": "legislation", "fremd": "legislation", "de": "Gesetzgebung", "alt": ["Gesetze"] },
+    { "id": "to-be-at-odds-with", "fremd": "to be at odds with", "de": "im Widerspruch stehen zu", "alt": ["uneins sein mit"] },
+    { "id": "current", "fremd": "current", "de": "aktuell", "alt": ["derzeitig", "gegenwärtig"], "hinweis": "False Friend: actual = tatsächlich" },
+    { "id": "to-raise-awareness", "fremd": "to raise awareness", "de": "das Bewusstsein schärfen", "alt": ["sensibilisieren", "aufmerksam machen"] }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "The new law sparked widespread criticism.", "de": "Das neue Gesetz löste weit verbreitete Kritik aus.", "luecke": "sparked", "falsch": ["fired", "lit"], "erklaerung": "spark criticism/debate/protests = auslösen." },
+    { "id": "s2", "fremd": "Affordable housing remains a pressing issue.", "de": "Bezahlbarer Wohnraum bleibt ein drängendes Problem.", "luecke": "pressing", "falsch": ["pushing", "urging"], "erklaerung": "a pressing issue/problem = drängendes Problem." },
+    { "id": "s3", "fremd": "The measures are designed to curb inflation.", "de": "Die Maßnahmen sollen die Inflation eindämmen.", "luecke": "curb", "falsch": ["curve", "cut off"], "erklaerung": "curb = eindämmen, bremsen." },
+    { "id": "s4", "fremd": "There has been a surge in online fraud.", "de": "Es gab einen sprunghaften Anstieg bei Online-Betrug.", "luecke": "surge in", "falsch": ["surge of", "rise of"], "erklaerung": "a surge/rise/increase in sth (Präposition in)." },
+    { "id": "s5", "fremd": "His statements are at odds with the official figures.", "de": "Seine Aussagen widersprechen den offiziellen Zahlen.", "alt": ["Seine Aussagen stehen im Widerspruch zu den offiziellen Zahlen."], "luecke": "at odds with", "falsch": ["at odds to", "in odds with"], "erklaerung": "be at odds with = im Widerspruch stehen zu." },
+    { "id": "s6", "fremd": "The campaign aims to raise awareness of mental health.", "de": "Die Kampagne soll das Bewusstsein für psychische Gesundheit schärfen.", "luecke": "raise awareness", "falsch": ["rise awareness", "lift awareness"], "erklaerung": "raise (transitiv) awareness; rise ist intransitiv." },
+    { "id": "s7", "fremd": "The reforms have yet to be implemented.", "de": "Die Reformen müssen erst noch umgesetzt werden.", "luecke": "have yet to be", "falsch": ["have still to", "are yet"], "erklaerung": "have yet to do sth = etwas ist noch nicht geschehen." },
+    { "id": "s8", "fremd": "The current situation is far from ideal.", "de": "Die aktuelle Lage ist alles andere als ideal.", "luecke": "current", "falsch": ["actual", "topical"], "erklaerung": "aktuell = current (actual = tatsächlich)." }
+  ],
+  "aufgaben": [
+    { "id": "k1", "typ": "kollokation", "satz": "Climate change ___ a serious threat to coastal cities.", "optionen": ["poses", "makes", "puts", "does"], "richtig": 0, "erklaerung": "pose a threat/risk/challenge = darstellen." },
+    { "id": "k2", "typ": "kollokation", "satz": "The proposal triggered a ___ debate in parliament.", "optionen": ["heated", "hot", "warm", "burning"], "richtig": 0, "erklaerung": "a heated debate = hitzige Debatte." },
+    { "id": "k3", "typ": "kollokation", "satz": "There is ___ concern about rising energy prices.", "optionen": ["growing", "rising up", "big", "increasing up"], "richtig": 0, "erklaerung": "growing concern = wachsende Sorge." },
+    { "id": "k4", "typ": "kollokation", "satz": "The government has ___ a blind eye to the problem.", "optionen": ["turned", "closed", "shut", "kept"], "richtig": 0, "erklaerung": "turn a blind eye to = ein Auge zudrücken, ignorieren." },
+    { "id": "f1", "typ": "fehler", "satz": "The actual unemployment rate is published every month.", "fehler": "actual", "korrektur": ["current", "latest"], "erklaerung": "actual = tatsächlich. „aktuell“ = current/latest." },
+    { "id": "f2", "typ": "fehler", "satz": "The police controlled our passports at the border.", "fehler": "controlled", "korrektur": ["checked", "inspected"], "erklaerung": "kontrollieren (überprüfen) = check. control = steuern, beherrschen." },
+    { "id": "u1", "typ": "umformung", "satz": "The government has not dealt with the housing crisis yet.", "schluessel": "TACKLE", "anfang": "The government has yet", "ende": "the housing crisis.", "loesungen": ["to tackle"], "erklaerung": "have yet to + Grundform; deal with = tackle." },
+    { "id": "u2", "typ": "umformung", "satz": "Many people disagree with the new policy.", "schluessel": "ODDS", "anfang": "Many people are", "ende": "the new policy.", "loesungen": ["at odds with"], "erklaerung": "be at odds with sth/sb = nicht übereinstimmen." },
+    { "id": "w1", "typ": "wortbildung", "satz": "Rising ___ is one of the biggest challenges of our time.", "stamm": "EQUAL", "loesungen": ["inequality"], "erklaerung": "equal → equality → inequality (Ungleichheit)." },
+    { "id": "w2", "typ": "wortbildung", "satz": "The ___ of the new rules will take several months.", "stamm": "IMPLEMENT", "loesungen": ["implementation"], "erklaerung": "implement → implementation (Umsetzung)." },
+    { "id": "w3", "typ": "wortbildung", "satz": "The minister's comments were widely seen as ___ .", "stamm": "RESPONSIBLE", "loesungen": ["irresponsible"], "erklaerung": "Verneinung von responsible: ir- (vor r) → irresponsible." },
+    { "id": "s1x", "typ": "synonym", "frage": "Welches Wort passt nicht als Synonym zu „to increase sharply“?", "optionen": ["to dwindle", "to soar", "to surge", "to skyrocket"], "richtig": 0, "erklaerung": "dwindle = schwinden (Gegenteil). soar, surge, skyrocket = stark steigen." },
+    { "id": "l1", "typ": "lesen", "titel": "Four-day week", "text": "A growing number of companies are experimenting with a four-day working week without cutting pay. Early results from pilot schemes suggest that productivity has, at worst, remained stable, while sick days and staff turnover have fallen noticeably. Sceptics, however, argue that the model is hard to apply to sectors such as healthcare or retail, where services must be available every day.", "fragen": [
+      { "frage": "Was zeigen die ersten Ergebnisse der Pilotprojekte?", "optionen": ["Die Produktivität blieb mindestens stabil, Krankentage gingen zurück.", "Die Produktivität ist stark gesunken.", "Die Löhne wurden gekürzt."], "richtig": 0, "erklaerung": "„productivity has, at worst, remained stable, while sick days … have fallen“." },
+      { "frage": "Was bedeutet „staff turnover“?", "optionen": ["Personalfluktuation", "Umsatz pro Mitarbeiter", "Schichtwechsel"], "richtig": 0, "erklaerung": "staff turnover = wie viele Mitarbeitende kündigen und ersetzt werden müssen." },
+      { "frage": "Welchen Einwand haben die Skeptiker?", "optionen": ["Branchen mit täglichem Service können das Modell schwer umsetzen.", "Die Mitarbeitenden wollen mehr arbeiten.", "Die Studien sind gefälscht."], "richtig": 0, "erklaerung": "„hard to apply to sectors such as healthcare or retail“." }
+    ] }
+  ]
+}

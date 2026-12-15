@@ -1,0 +1,41 @@
+{
+  "id": "c2-nuancen",
+  "titel": "Feine Unterschiede",
+  "beschreibung": "Bedeutungsnuancen, Konnotationen und gehobene Wortwahl – wenn „richtig“ nicht mehr reicht.",
+  "emoji": "🎯",
+  "niveau": "C2",
+  "stufe": 9,
+  "tipps": "### Konnotation\n*slim* (positiv) – *thin* (neutral) – *skinny* (eher negativ); *thrifty* (sparsam, positiv) – *stingy* (geizig).\n\n### Verwechslungsgefahr\n- *historic* (historisch bedeutsam) / *historical* (die Geschichte betreffend)\n- *economic* (wirtschaftlich) / *economical* (sparsam)\n- *continual* (immer wieder) / *continuous* (ununterbrochen)\n- *imply* (andeuten – Sprecher) / *infer* (schließen – Hörer)\n- *disinterested* (unparteiisch) / *uninterested* (desinteressiert)",
+  "woerter": [
+    { "id": "thrifty", "fremd": "thrifty", "de": "sparsam", "alt": ["haushälterisch"] },
+    { "id": "stingy", "fremd": "stingy", "de": "geizig" },
+    { "id": "historic", "fremd": "historic", "de": "historisch bedeutsam", "alt": ["geschichtsträchtig"] },
+    { "id": "economical", "fremd": "economical", "de": "sparsam", "alt": ["wirtschaftlich im Verbrauch"] },
+    { "id": "to-imply", "fremd": "to imply", "de": "andeuten", "alt": ["implizieren", "unterstellen"] },
+    { "id": "to-infer", "fremd": "to infer", "de": "folgern", "alt": ["schließen", "ableiten"] },
+    { "id": "disinterested", "fremd": "disinterested", "de": "unparteiisch", "alt": ["unvoreingenommen"] },
+    { "id": "continual", "fremd": "continual", "de": "ständig wiederkehrend", "alt": ["immer wieder", "fortwährend"] },
+    { "id": "ubiquitous", "fremd": "ubiquitous", "de": "allgegenwärtig" },
+    { "id": "to-undermine", "fremd": "to undermine", "de": "untergraben", "alt": ["unterminieren", "schwächen"] }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "The moon landing was a historic moment.", "de": "Die Mondlandung war ein historischer Moment.", "luecke": "historic", "falsch": ["historical", "historian"], "erklaerung": "historic = geschichtlich bedeutsam; historical = die Vergangenheit betreffend (historical documents)." },
+    { "id": "s2", "fremd": "Are you implying that I lied?", "de": "Willst du damit andeuten, dass ich gelogen habe?", "luecke": "implying", "falsch": ["inferring", "applying"], "erklaerung": "Der Sprecher impliziert (imply), der Zuhörer schließt daraus (infer)." },
+    { "id": "s3", "fremd": "Smartphones have become ubiquitous.", "de": "Smartphones sind allgegenwärtig geworden.", "luecke": "ubiquitous", "falsch": ["unique", "ambiguous"], "erklaerung": "ubiquitous = überall vorhanden." },
+    { "id": "s4", "fremd": "We need a disinterested judge for this case.", "de": "Wir brauchen für diesen Fall einen unparteiischen Richter.", "luecke": "disinterested", "falsch": ["uninterested", "uninteresting"], "erklaerung": "disinterested = unparteiisch; uninterested = desinteressiert." },
+    { "id": "s5", "fremd": "Constant criticism can undermine a person's confidence.", "de": "Ständige Kritik kann das Selbstvertrauen eines Menschen untergraben.", "luecke": "undermine", "falsch": ["underline", "undergo"], "erklaerung": "undermine = untergraben; underline = unterstreichen; undergo = durchmachen." },
+    { "id": "s6", "fremd": "This car is very economical on fuel.", "de": "Dieses Auto ist sehr sparsam im Verbrauch.", "luecke": "economical", "falsch": ["economic", "economy"], "erklaerung": "economical = sparsam; economic = wirtschaftlich (economic growth)." }
+  ],
+  "aufgaben": [
+    { "id": "y1", "typ": "synonym", "frage": "Welches Wort ist ein Kompliment?", "optionen": ["slender", "skinny", "scrawny", "bony"], "richtig": 0, "erklaerung": "slender = schlank (positiv). skinny/scrawny/bony = dürr, knochig (negativ)." },
+    { "id": "y2", "typ": "synonym", "satz": "The ___ noise from the building site drove us mad.", "optionen": ["continual", "continuous", "continued", "contiguous"], "richtig": 0, "erklaerung": "continual = immer wieder (mit Unterbrechungen) – typisch für Lärm, der nervt. continuous = ununterbrochen." },
+    { "id": "y3", "typ": "synonym", "frage": "Wer „infers“ etwas?", "optionen": ["der Zuhörer/Leser, der eine Schlussfolgerung zieht", "der Sprecher, der etwas andeutet", "ein Richter, der urteilt", "jemand, der etwas verbessert"], "richtig": 0, "erklaerung": "infer = folgern (Empfänger). imply = andeuten (Sender)." },
+    { "id": "y4", "typ": "synonym", "satz": "The government announced new ___ measures to boost growth.", "optionen": ["economic", "economical", "economy's", "economist"], "richtig": 0, "erklaerung": "economic = die Wirtschaft betreffend." },
+    { "id": "y5", "typ": "synonym", "frage": "Welches Wort beschreibt Sparsamkeit positiv?", "optionen": ["thrifty", "stingy", "mean", "tight-fisted"], "richtig": 0, "erklaerung": "thrifty = sparsam (positiv); stingy, mean, tight-fisted = geizig (negativ)." },
+    { "id": "f1", "typ": "fehler", "satz": "I was completely disinterested in the lecture and fell asleep.", "fehler": "disinterested", "korrektur": ["uninterested"], "erklaerung": "Desinteressiert = uninterested. disinterested = unparteiisch (Puristen bestehen auf dem Unterschied)." },
+    { "id": "f2", "typ": "fehler", "satz": "From his tone, I implied that he was angry.", "fehler": "implied", "korrektur": ["inferred", "gathered", "concluded"], "erklaerung": "Der Zuhörer folgert: infer. (Er hat es angedeutet = he implied it.)" },
+    { "id": "w1", "typ": "wortbildung", "satz": "The witness's account was full of ___ .", "stamm": "CONSISTENT", "loesungen": ["inconsistencies"], "erklaerung": "consistent → inconsistent → inconsistency → Plural (full of): inconsistencies." },
+    { "id": "w2", "typ": "wortbildung", "satz": "Her ___ remarks offended several guests.", "stamm": "TACT", "loesungen": ["tactless"], "erklaerung": "tactless = taktlos (-less = ohne)." },
+    { "id": "u1", "typ": "umformung", "satz": "I didn't mean to suggest that you were lying.", "schluessel": "IMPLYING", "anfang": "I wasn't", "ende": "lying.", "loesungen": ["implying that you were", "implying you were"], "erklaerung": "imply = andeuten: I wasn't implying that you were lying." }
+  ]
+}

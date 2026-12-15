@@ -1,0 +1,368 @@
+{
+  "id": "c1-wissenschaft",
+  "titel": "Wissenschaft & Technik",
+  "beschreibung": "Forschung, Daten und Technologie beschreiben – präzise, sachlich und mit vorsichtigen Formulierungen.",
+  "emoji": "🔬",
+  "niveau": "C1",
+  "stufe": 7,
+  "tipps": "### Hedging (vorsichtig formulieren)\n*The data **suggest** that … / This **may** indicate … / It **appears** that … / There is **some evidence** that …* – in der Wissenschaft wird selten *proves* gesagt.\n\n### data\nFormell Plural (*the data **are***), im Alltag oft Singular (*the data **is***). Beides wird akzeptiert.\n\n### Verben für Forschung\n*conduct* research/a study, *carry out* an experiment, *draw* conclusions, *reach* a consensus, *shed light on* sth.",
+  "woerter": [
+    {
+      "id": "to-conduct",
+      "fremd": "to conduct",
+      "de": "durchführen",
+      "beispiel": "The study was conducted over five years."
+    },
+    {
+      "id": "findings",
+      "fremd": "findings",
+      "de": "Ergebnisse",
+      "alt": [
+        "Befunde",
+        "Erkenntnisse"
+      ]
+    },
+    {
+      "id": "to-indicate",
+      "fremd": "to indicate",
+      "de": "hindeuten auf",
+      "alt": [
+        "anzeigen",
+        "darauf hinweisen"
+      ]
+    },
+    {
+      "id": "breakthrough",
+      "fremd": "breakthrough",
+      "de": "Durchbruch"
+    },
+    {
+      "id": "reliable",
+      "fremd": "reliable",
+      "de": "zuverlässig",
+      "alt": [
+        "verlässlich"
+      ]
+    },
+    {
+      "id": "to-shed-light-on",
+      "fremd": "to shed light on",
+      "de": "Licht ins Dunkel bringen",
+      "alt": [
+        "aufklären",
+        "beleuchten"
+      ]
+    },
+    {
+      "id": "sample",
+      "fremd": "sample",
+      "de": "Stichprobe",
+      "alt": [
+        "Probe"
+      ]
+    },
+    {
+      "id": "to-outperform",
+      "fremd": "to outperform",
+      "de": "übertreffen",
+      "alt": [
+        "besser abschneiden als"
+      ]
+    },
+    {
+      "id": "consensus",
+      "fremd": "consensus",
+      "de": "Konsens",
+      "alt": [
+        "Übereinstimmung"
+      ]
+    },
+    {
+      "id": "to-emerge",
+      "fremd": "to emerge",
+      "de": "sich herausstellen",
+      "alt": [
+        "auftauchen",
+        "entstehen"
+      ]
+    },
+    {
+      "id": "feasible",
+      "fremd": "feasible",
+      "de": "machbar",
+      "alt": [
+        "durchführbar"
+      ]
+    },
+    {
+      "id": "side-effect",
+      "fremd": "side effect",
+      "de": "Nebenwirkung",
+      "alt": [
+        "Nebeneffekt"
+      ]
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "fremd": "The study was conducted over a period of ten years.",
+      "de": "Die Studie wurde über einen Zeitraum von zehn Jahren durchgeführt.",
+      "luecke": "conducted",
+      "falsch": [
+        "made",
+        "led"
+      ],
+      "erklaerung": "eine Studie durchführen = conduct a study (nicht make)."
+    },
+    {
+      "id": "s2",
+      "fremd": "The findings suggest that sleep affects memory.",
+      "de": "Die Ergebnisse deuten darauf hin, dass Schlaf das Gedächtnis beeinflusst.",
+      "luecke": "affects",
+      "falsch": [
+        "effects",
+        "affect on"
+      ],
+      "erklaerung": "affect (Verb) = beeinflussen; effect = Nomen (Wirkung)."
+    },
+    {
+      "id": "s3",
+      "fremd": "This discovery could be a major breakthrough.",
+      "de": "Diese Entdeckung könnte ein großer Durchbruch sein.",
+      "luecke": "breakthrough",
+      "falsch": [
+        "breakdown",
+        "outbreak"
+      ],
+      "erklaerung": "breakthrough = Durchbruch; breakdown = Zusammenbruch/Panne; outbreak = Ausbruch."
+    },
+    {
+      "id": "s4",
+      "fremd": "The sample was too small to draw firm conclusions.",
+      "de": "Die Stichprobe war zu klein, um sichere Schlüsse zu ziehen.",
+      "luecke": "draw",
+      "falsch": [
+        "pull",
+        "take out"
+      ],
+      "erklaerung": "Schlüsse ziehen = draw conclusions."
+    },
+    {
+      "id": "s5",
+      "fremd": "It soon emerged that the data had been manipulated.",
+      "de": "Es stellte sich bald heraus, dass die Daten manipuliert worden waren.",
+      "luecke": "emerged",
+      "falsch": [
+        "appeared out",
+        "came off"
+      ],
+      "erklaerung": "It emerged that … = Es stellte sich heraus, dass …"
+    },
+    {
+      "id": "s6",
+      "fremd": "The new model outperforms its predecessor in every test.",
+      "de": "Das neue Modell übertrifft seinen Vorgänger in jedem Test.",
+      "luecke": "outperforms",
+      "falsch": [
+        "overperforms",
+        "outdoes in"
+      ],
+      "erklaerung": "outperform = besser abschneiden als."
+    },
+    {
+      "id": "s7",
+      "fremd": "Is the plan technically feasible?",
+      "de": "Ist der Plan technisch machbar?",
+      "luecke": "feasible",
+      "falsch": [
+        "possibly",
+        "doable of"
+      ],
+      "erklaerung": "feasible = machbar, durchführbar."
+    },
+    {
+      "id": "s8",
+      "fremd": "Further research is needed to shed light on the causes.",
+      "de": "Weitere Forschung ist nötig, um die Ursachen zu klären.",
+      "luecke": "shed light on",
+      "falsch": [
+        "throw light at",
+        "shed light to"
+      ],
+      "erklaerung": "shed/throw light on sth = Licht auf etwas werfen, aufklären."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "k1",
+      "typ": "kollokation",
+      "satz": "Scientists have ___ a consensus on the main causes.",
+      "optionen": [
+        "reached",
+        "made",
+        "found out",
+        "got to"
+      ],
+      "richtig": 0,
+      "erklaerung": "reach a consensus/an agreement."
+    },
+    {
+      "id": "k2",
+      "typ": "kollokation",
+      "satz": "The experiment was ___ out under strict conditions.",
+      "optionen": [
+        "carried",
+        "made",
+        "done",
+        "led"
+      ],
+      "richtig": 0,
+      "erklaerung": "carry out an experiment = durchführen."
+    },
+    {
+      "id": "k3",
+      "typ": "kollokation",
+      "satz": "The results are statistically ___ .",
+      "optionen": [
+        "significant",
+        "important",
+        "meaningful in",
+        "relevant to"
+      ],
+      "richtig": 0,
+      "erklaerung": "statistically significant = statistisch signifikant."
+    },
+    {
+      "id": "s1x",
+      "typ": "synonym",
+      "frage": "Welches Verb ist für ein Studienergebnis am vorsichtigsten?",
+      "optionen": [
+        "suggest",
+        "prove",
+        "show clearly",
+        "demonstrate beyond doubt"
+      ],
+      "richtig": 0,
+      "erklaerung": "suggest = deutet darauf hin (Hedging). prove/demonstrate beyond doubt sind sehr stark – in der Forschung selten angemessen."
+    },
+    {
+      "id": "s2x",
+      "typ": "synonym",
+      "frage": "„affect“ oder „effect“? – „The drug had no ___ on the patients.“",
+      "optionen": [
+        "effect",
+        "affect",
+        "effection",
+        "affection"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nomen = effect (Wirkung). affect ist das Verb (beeinflussen)."
+    },
+    {
+      "id": "f1",
+      "typ": "fehler",
+      "satz": "The researchers made a study on 500 participants.",
+      "fehler": "made",
+      "korrektur": [
+        "conducted",
+        "carried out",
+        "did"
+      ],
+      "erklaerung": "„eine Studie machen“ = conduct/carry out a study."
+    },
+    {
+      "id": "f2",
+      "typ": "fehler",
+      "satz": "The new technology will effect millions of people.",
+      "fehler": "effect",
+      "korrektur": [
+        "affect"
+      ],
+      "erklaerung": "Verb = affect. (to effect = bewirken, sehr formell und selten.)"
+    },
+    {
+      "id": "u1",
+      "typ": "umformung",
+      "satz": "It is possible that the results are wrong.",
+      "schluessel": "MAY",
+      "anfang": "The results",
+      "ende": "wrong.",
+      "loesungen": [
+        "may be"
+      ],
+      "erklaerung": "Möglichkeit/Hedging: may be."
+    },
+    {
+      "id": "u2",
+      "typ": "umformung",
+      "satz": "We discovered later that the device was faulty.",
+      "schluessel": "EMERGED",
+      "anfang": "It later",
+      "ende": "the device was faulty.",
+      "loesungen": [
+        "emerged that"
+      ],
+      "erklaerung": "It emerged that … = es stellte sich heraus."
+    },
+    {
+      "id": "w1",
+      "typ": "wortbildung",
+      "satz": "The ___ of the data has been questioned.",
+      "stamm": "RELY",
+      "loesungen": [
+        "reliability"
+      ],
+      "erklaerung": "rely → reliable → reliability (Zuverlässigkeit)."
+    },
+    {
+      "id": "w2",
+      "typ": "wortbildung",
+      "satz": "Building a city on Mars is currently ___ .",
+      "stamm": "FEASIBLE",
+      "loesungen": [
+        "unfeasible",
+        "infeasible"
+      ],
+      "erklaerung": "Verneinung: unfeasible (auch infeasible) = nicht machbar."
+    },
+    {
+      "id": "w3",
+      "typ": "wortbildung",
+      "satz": "Her research led to a ___ discovery.",
+      "stamm": "GROUND",
+      "loesungen": [
+        "groundbreaking",
+        "ground-breaking"
+      ],
+      "erklaerung": "groundbreaking = bahnbrechend."
+    },
+    {
+      "id": "h1",
+      "typ": "hoerverstehen",
+      "text": "Our results suggest that people who walk at least seven thousand steps a day have a lower risk of heart disease. However, this was an observational study, so we can't say for certain that walking is the cause. Other factors, such as diet, may also play a role.",
+      "fragen": [
+        {
+          "frage": "Was können die Forschenden NICHT sicher sagen?",
+          "optionen": [
+            "Dass das Gehen die Ursache ist",
+            "Dass Gehen gesund ist",
+            "Wie viele Schritte die Teilnehmenden gingen"
+          ],
+          "richtig": 0,
+          "erklaerung": "„we can't say for certain that walking is the cause“ – Beobachtungsstudie, keine Kausalität."
+        },
+        {
+          "frage": "Welcher weitere Faktor wird genannt?",
+          "optionen": [
+            "Ernährung",
+            "Schlaf",
+            "Alter"
+          ],
+          "richtig": 0,
+          "erklaerung": "„Other factors, such as diet, may also play a role.“"
+        }
+      ]
+    }
+  ]
+}

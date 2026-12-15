@@ -1,0 +1,45 @@
+{
+  "id": "c2-stil",
+  "titel": "Stil & Rhetorik",
+  "beschreibung": "Nominalstil, Understatement, rhetorische Mittel und elegante Satzverknüpfung.",
+  "emoji": "🖋️",
+  "niveau": "C2",
+  "stufe": 9,
+  "tipps": "### Nominalstil (formell)\n*The company **expanded rapidly**.* → *The company's **rapid expansion** …*\n\n### Understatement (typisch britisch)\n*not bad* = gut, *a bit of a problem* = ein großes Problem, *I'm not entirely convinced* = Ich bin dagegen.\n\n### Partizipialsätze\n*Having finished the report, she went home.* = Nachdem sie den Bericht beendet hatte … – Subjekt muss in beiden Teilen gleich sein!\n\n### Subjunctive\n*It is essential that he **be** informed.* / *I suggest that she **apply** early.* (Grundform, auch bei he/she)",
+  "woerter": [
+    { "id": "understatement", "fremd": "understatement", "de": "Untertreibung" },
+    { "id": "to-elaborate", "fremd": "to elaborate", "de": "näher ausführen", "alt": ["ausführen", "erläutern"] },
+    { "id": "concise", "fremd": "concise", "de": "prägnant", "alt": ["knapp", "präzise"] },
+    { "id": "verbose", "fremd": "verbose", "de": "weitschweifig", "alt": ["wortreich", "langatmig"] },
+    { "id": "nuanced", "fremd": "nuanced", "de": "differenziert", "alt": ["nuanciert"] },
+    { "id": "to-reiterate", "fremd": "to reiterate", "de": "wiederholen", "alt": ["bekräftigen"] },
+    { "id": "notwithstanding", "fremd": "notwithstanding", "de": "ungeachtet", "alt": ["trotz"] },
+    { "id": "albeit", "fremd": "albeit", "de": "wenn auch", "alt": ["wenngleich"] },
+    { "id": "hence", "fremd": "hence", "de": "daher", "alt": ["deshalb", "folglich"] },
+    { "id": "to-convey", "fremd": "to convey", "de": "vermitteln", "alt": ["übermitteln", "ausdrücken"] }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "The plan was successful, albeit expensive.", "de": "Der Plan war erfolgreich, wenn auch teuer.", "luecke": "albeit", "falsch": ["although of", "despite"], "erklaerung": "albeit + Adjektiv/Nomen = wenn auch (formell)." },
+    { "id": "s2", "fremd": "Having finished the report, she went home.", "de": "Nachdem sie den Bericht fertiggestellt hatte, ging sie nach Hause.", "luecke": "Having finished", "falsch": ["Finishing having", "Had finished"], "erklaerung": "Perfekt-Partizip: Having + 3. Form = nachdem … hatte." },
+    { "id": "s3", "fremd": "It is essential that every employee be informed.", "de": "Es ist unerlässlich, dass jeder Mitarbeiter informiert wird.", "luecke": "be", "falsch": ["is", "will be"], "erklaerung": "Subjunctive nach essential that: Grundform be." },
+    { "id": "s4", "fremd": "Could you elaborate on that point?", "de": "Könnten Sie diesen Punkt näher ausführen?", "luecke": "elaborate on", "falsch": ["elaborate about", "explain on"], "erklaerung": "elaborate on sth = näher ausführen." },
+    { "id": "s5", "fremd": "Her writing is concise and elegant.", "de": "Ihr Schreibstil ist prägnant und elegant.", "luecke": "concise", "falsch": ["precise of", "verbose"], "erklaerung": "concise = prägnant, knapp (Gegenteil: verbose)." },
+    { "id": "s6", "fremd": "The data were incomplete, hence the delay.", "de": "Die Daten waren unvollständig, daher die Verzögerung.", "luecke": "hence", "falsch": ["thus of", "since"], "erklaerung": "hence + Nomen = daher (formell, ohne Verb möglich)." }
+  ],
+  "aufgaben": [
+    { "id": "u1", "typ": "umformung", "satz": "The company expanded rapidly, which surprised the analysts.", "schluessel": "EXPANSION", "anfang": "The company's", "ende": "surprised the analysts.", "loesungen": ["rapid expansion"], "erklaerung": "Nominalstil: expanded rapidly → rapid expansion." },
+    { "id": "u2", "typ": "umformung", "satz": "After she had read the contract, she signed it.", "schluessel": "HAVING", "anfang": "", "ende": "the contract, she signed it.", "loesungen": ["Having read"], "erklaerung": "Partizipialsatz: Having read … = Nachdem sie gelesen hatte." },
+    { "id": "u3", "typ": "umformung", "satz": "Although the weather was bad, the festival was a success.", "schluessel": "NOTWITHSTANDING", "anfang": "", "ende": ", the festival was a success.", "loesungen": ["Notwithstanding the bad weather", "The bad weather notwithstanding"], "erklaerung": "notwithstanding + Nomen (sehr formell), kann auch nachgestellt werden." },
+    { "id": "r1", "typ": "register", "frage": "Ein Brite sagt im Meeting: „I'm not entirely convinced.“ Was meint er meist?", "optionen": ["Er ist ziemlich dagegen.", "Er ist begeistert.", "Er ist völlig unentschlossen.", "Er hat nicht zugehört."], "richtig": 0, "erklaerung": "Britisches Understatement: höflich formulierte, aber deutliche Ablehnung." },
+    { "id": "r2", "typ": "register", "frage": "Welche Formulierung passt in einen wissenschaftlichen Aufsatz?", "optionen": ["These findings warrant further investigation.", "We should totally look into this more.", "This needs way more research, obviously.", "Someone should check this out."], "richtig": 0, "erklaerung": "warrant further investigation = rechtfertigen weitere Untersuchungen – gehobener, sachlicher Stil." },
+    { "id": "r3", "typ": "register", "frage": "Welche Antwort ist ein typisches Understatement für „Das war eine Katastrophe“?", "optionen": ["It wasn't exactly a roaring success.", "It was the worst thing ever!", "It was an absolute disaster.", "It failed completely."], "richtig": 0, "erklaerung": "„not exactly a roaring success“ untertreibt bewusst – typisch britisch." },
+    { "id": "f1", "typ": "fehler", "satz": "Walking down the street, the trees looked beautiful.", "fehler": "the trees looked", "korrektur": ["I thought the trees looked", "I noticed the trees looked", "I saw that the trees looked"], "erklaerung": "Dangling Participle: Das Subjekt des Partizips (wer geht?) muss auch Subjekt des Hauptsatzes sein – die Bäume gehen nicht spazieren." },
+    { "id": "f2", "typ": "fehler", "satz": "I suggest that he applies as soon as possible.", "fehler": "applies", "korrektur": ["apply", "should apply"], "erklaerung": "Subjunctive nach suggest that: Grundform (he apply) – BE auch: he should apply." },
+    { "id": "w1", "typ": "wortbildung", "satz": "The report was criticised for its ___ .", "stamm": "VERBOSE", "loesungen": ["verbosity", "verboseness"], "erklaerung": "verbose → verbosity (Weitschweifigkeit)." },
+    { "id": "w2", "typ": "wortbildung", "satz": "She gave a highly ___ account of the negotiations.", "stamm": "NUANCE", "loesungen": ["nuanced"], "erklaerung": "nuance → nuanced (differenziert)." },
+    { "id": "l1", "typ": "lesen", "titel": "On brevity", "text": "Good writing, it has often been said, is not a matter of adding but of removing. The verbose writer mistakes length for depth, piling clause upon clause in the hope that sheer volume will convey authority. Yet the most memorable sentences tend to be concise, albeit rarely simple: they achieve their effect through precision rather than ornament.", "fragen": [
+      { "frage": "Was ist laut Text der Fehler des „verbose writer“?", "optionen": ["Er hält Länge für Tiefe.", "Er schreibt zu einfach.", "Er verwendet zu wenige Nebensätze."], "richtig": 0, "erklaerung": "„mistakes length for depth“ = verwechselt Länge mit Tiefe." },
+      { "frage": "Wodurch wirken gute Sätze laut Text?", "optionen": ["Durch Präzision statt Ausschmückung", "Durch viele Adjektive", "Durch Einfachheit um jeden Preis"], "richtig": 0, "erklaerung": "„through precision rather than ornament“ – und sie sind „concise, albeit rarely simple“." }
+    ] }
+  ]
+}

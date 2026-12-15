@@ -1,5 +1,6 @@
 // Lerninhalte liegen als JSON-Dateien unter public/content/ und werden zur Laufzeit geladen.
 // Format, Regeln und Beispiele: CONTENT.md. Geprüft wird alles von scripts/validate-content.mjs.
+import type { PfadKonfig } from './pfad/typen'
 
 export type LernfeldInfo = {
   id: string
@@ -22,8 +23,8 @@ export type Kurs = KursInfo & {
   /** BCP-47-Sprachcode für die Sprachausgabe, z. B. "zh-CN", "es-ES". */
   sprache?: string
   lektionen: LektionInfo[]
-  /** Lernpfad-Kurs (z. B. Chinesisch): Liste der Einheiten-IDs unter einheiten/<id>.json. Format: CONTENT.md */
-  pfad?: { einheiten: string[] }
+  /** Lernpfad-Kurs (Chinesisch, Englisch …): Einheiten unter einheiten/<id>.json, Profil, Niveaus. Format: CONTENT.md */
+  pfad?: PfadKonfig
 }
 
 export type Karte = {

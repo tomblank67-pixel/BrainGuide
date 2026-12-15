@@ -1,0 +1,352 @@
+{
+  "id": "c1-modal",
+  "titel": "Modalverben der Vergangenheit",
+  "beschreibung": "must have, can't have, should have, needn't have, might have – Vermutungen und Kritik über Vergangenes.",
+  "emoji": "🕵️",
+  "niveau": "C1",
+  "stufe": 8,
+  "tipps": "### Modalverb + have + 3. Form\n| Form | Bedeutung |\n|---|---|\n| **must have** done | muss … haben (fast sicher) |\n| **can't/couldn't have** done | kann nicht … haben (fast sicher nicht) |\n| **may/might/could have** done | könnte … haben (vielleicht) |\n| **should have** done | hätte … sollen (Kritik/Bedauern) |\n| **needn't have** done | hätte nicht … müssen (hat es aber getan) |\n| **didn't need to** do | musste nicht (und hat es wohl nicht getan) |\n\n### Achtung Deutsch\n„Er muss es vergessen haben“ = *He **must have** forgotten it* – nicht ~~He had to forget it~~ (das hieße: er war gezwungen).\n\nVerneinung von *must have* (Vermutung) ist **can't have**, nicht ~~mustn't have~~.",
+  "woerter": [
+    {
+      "id": "must-have",
+      "fremd": "must have",
+      "de": "muss … haben",
+      "alt": [
+        "müssen … haben"
+      ]
+    },
+    {
+      "id": "cant-have",
+      "fremd": "can't have",
+      "de": "kann nicht … haben",
+      "alt": [
+        "kann unmöglich … haben"
+      ]
+    },
+    {
+      "id": "should-have",
+      "fremd": "should have",
+      "de": "hätte … sollen",
+      "alt": [
+        "hätte sollen"
+      ]
+    },
+    {
+      "id": "neednt-have",
+      "fremd": "needn't have",
+      "de": "hätte nicht … müssen",
+      "alt": [
+        "hätte nicht müssen"
+      ]
+    },
+    {
+      "id": "might-have",
+      "fremd": "might have",
+      "de": "könnte … haben",
+      "alt": [
+        "hätte … können"
+      ]
+    },
+    {
+      "id": "to-overlook",
+      "fremd": "to overlook",
+      "de": "übersehen"
+    },
+    {
+      "id": "to-mislay",
+      "fremd": "to mislay",
+      "de": "verlegen",
+      "alt": [
+        "verlegt haben"
+      ]
+    },
+    {
+      "id": "to-assume",
+      "fremd": "to assume",
+      "de": "annehmen",
+      "alt": [
+        "vermuten"
+      ]
+    },
+    {
+      "id": "presumably",
+      "fremd": "presumably",
+      "de": "vermutlich",
+      "alt": [
+        "wahrscheinlich"
+      ]
+    },
+    {
+      "id": "to-be-to-blame",
+      "fremd": "to be to blame",
+      "de": "schuld sein",
+      "alt": [
+        "schuld haben"
+      ]
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "fremd": "She must have missed the train.",
+      "de": "Sie muss den Zug verpasst haben.",
+      "luecke": "must have missed",
+      "falsch": [
+        "had to miss",
+        "must missed"
+      ],
+      "erklaerung": "Fast sichere Vermutung über Vergangenes: must have + 3. Form."
+    },
+    {
+      "id": "s2",
+      "fremd": "He can't have seen us, he was asleep.",
+      "de": "Er kann uns nicht gesehen haben, er hat geschlafen.",
+      "varianten": [
+        "He cannot have seen us, he was asleep."
+      ],
+      "luecke": "can't have",
+      "falsch": [
+        "mustn't have",
+        "didn't have to"
+      ],
+      "erklaerung": "Verneinte Vermutung: can't have (nicht mustn't have)."
+    },
+    {
+      "id": "s3",
+      "fremd": "You should have told me earlier.",
+      "de": "Du hättest es mir früher sagen sollen.",
+      "luecke": "should have told",
+      "falsch": [
+        "should told",
+        "must have told"
+      ],
+      "erklaerung": "Kritik: should have + 3. Form."
+    },
+    {
+      "id": "s4",
+      "fremd": "We needn't have hurried, the film started late.",
+      "de": "Wir hätten uns nicht beeilen müssen, der Film fing spät an.",
+      "luecke": "needn't have hurried",
+      "falsch": [
+        "didn't need hurry",
+        "mustn't have hurried"
+      ],
+      "erklaerung": "needn't have = unnötigerweise getan."
+    },
+    {
+      "id": "s5",
+      "fremd": "I might have left my keys at the office.",
+      "de": "Vielleicht habe ich meine Schlüssel im Büro gelassen.",
+      "luecke": "might have left",
+      "falsch": [
+        "might left",
+        "might to have left"
+      ],
+      "erklaerung": "Möglichkeit Vergangenheit: might have + 3. Form."
+    },
+    {
+      "id": "s6",
+      "fremd": "Presumably someone has overlooked the error.",
+      "de": "Vermutlich hat jemand den Fehler übersehen.",
+      "luecke": "overlooked",
+      "falsch": [
+        "overseen",
+        "looked over"
+      ],
+      "erklaerung": "übersehen = overlook (oversee = beaufsichtigen!)."
+    },
+    {
+      "id": "s7",
+      "fremd": "Nobody is to blame for the accident.",
+      "de": "Niemand ist schuld an dem Unfall.",
+      "luecke": "to blame",
+      "falsch": [
+        "to be blamed of",
+        "blaming"
+      ],
+      "erklaerung": "be to blame for sth = schuld sein an."
+    },
+    {
+      "id": "s8",
+      "fremd": "They could have won if they had tried harder.",
+      "de": "Sie hätten gewinnen können, wenn sie sich mehr angestrengt hätten.",
+      "luecke": "could have won",
+      "falsch": [
+        "could won",
+        "can have won"
+      ],
+      "erklaerung": "„hätte … können“ = could have + 3. Form."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "g1",
+      "typ": "grammatik",
+      "satz": "The ground is wet. It ___ rained last night.",
+      "optionen": [
+        "must have",
+        "should have",
+        "can't have",
+        "needn't have"
+      ],
+      "richtig": 0,
+      "erklaerung": "Logische Schlussfolgerung → must have."
+    },
+    {
+      "id": "g2",
+      "typ": "grammatik",
+      "satz": "You ___ bought milk – we already had two bottles.",
+      "optionen": [
+        "needn't have",
+        "mustn't have",
+        "can't have",
+        "shouldn't"
+      ],
+      "richtig": 0,
+      "erklaerung": "Unnötig getan → needn't have bought."
+    },
+    {
+      "id": "g3",
+      "typ": "grammatik",
+      "satz": "She ___ written this essay herself – it's far too good.",
+      "optionen": [
+        "can't have",
+        "mustn't have",
+        "shouldn't have",
+        "needn't have"
+      ],
+      "richtig": 0,
+      "erklaerung": "Fast sicher nicht → can't have."
+    },
+    {
+      "id": "g4",
+      "typ": "grammatik",
+      "satz": "I ___ go to the bank, so I stayed at home.",
+      "optionen": [
+        "didn't need to",
+        "needn't have",
+        "mustn't",
+        "can't have"
+      ],
+      "richtig": 0,
+      "erklaerung": "didn't need to = es war nicht nötig (und wurde nicht getan)."
+    },
+    {
+      "id": "u1",
+      "typ": "umformung",
+      "satz": "I'm sure he forgot about the meeting.",
+      "schluessel": "MUST",
+      "anfang": "He",
+      "ende": "about the meeting.",
+      "loesungen": [
+        "must have forgotten"
+      ],
+      "erklaerung": "I'm sure + Vergangenheit → must have + 3. Form."
+    },
+    {
+      "id": "u2",
+      "typ": "umformung",
+      "satz": "It was a mistake not to book in advance.",
+      "schluessel": "SHOULD",
+      "anfang": "We",
+      "ende": "in advance.",
+      "loesungen": [
+        "should have booked"
+      ],
+      "erklaerung": "Bedauern/Kritik: should have booked."
+    },
+    {
+      "id": "u3",
+      "typ": "umformung",
+      "satz": "I'm sure she didn't take the money.",
+      "schluessel": "CAN'T",
+      "anfang": "She",
+      "ende": "the money.",
+      "loesungen": [
+        "can't have taken"
+      ],
+      "erklaerung": "Sicher nicht → can't have + 3. Form."
+    },
+    {
+      "id": "u4",
+      "typ": "umformung",
+      "satz": "It wasn't necessary for you to wait, but you did.",
+      "schluessel": "NEEDN'T",
+      "anfang": "You",
+      "ende": ".",
+      "loesungen": [
+        "needn't have waited"
+      ],
+      "erklaerung": "needn't have + 3. Form = unnötigerweise getan."
+    },
+    {
+      "id": "f1",
+      "typ": "fehler",
+      "satz": "He had to forget his password, because he can't log in.",
+      "fehler": "had to forget",
+      "korrektur": [
+        "must have forgotten"
+      ],
+      "erklaerung": "Vermutung über Vergangenes: must have forgotten. „had to forget“ = musste vergessen (Zwang)."
+    },
+    {
+      "id": "f2",
+      "typ": "fehler",
+      "satz": "She mustn't have heard the bell.",
+      "fehler": "mustn't",
+      "korrektur": [
+        "can't",
+        "couldn't",
+        "cannot"
+      ],
+      "erklaerung": "Verneinte Vermutung: can't/couldn't have heard."
+    },
+    {
+      "id": "f3",
+      "typ": "fehler",
+      "satz": "You should had asked for help.",
+      "fehler": "should had",
+      "korrektur": [
+        "should have"
+      ],
+      "erklaerung": "Nach Modalverb steht have (Grundform): should have asked."
+    },
+    {
+      "id": "w1",
+      "typ": "wortbildung",
+      "satz": "The meeting was cancelled, ___ because of the strike.",
+      "stamm": "PRESUME",
+      "loesungen": [
+        "presumably"
+      ],
+      "erklaerung": "Adverb: presumably (vermutlich)."
+    },
+    {
+      "id": "h1",
+      "typ": "hoerverstehen",
+      "text": "I can't find my phone anywhere. I had it on the bus, I'm sure of that, because I called you from there. So I must have dropped it between the bus stop and the office. Or someone might have picked it up already.",
+      "fragen": [
+        {
+          "frage": "Wo hatte die Person das Handy sicher noch?",
+          "optionen": [
+            "Im Bus",
+            "Im Büro",
+            "Zu Hause"
+          ],
+          "richtig": 0,
+          "erklaerung": "„I had it on the bus, I'm sure of that“."
+        },
+        {
+          "frage": "Was vermutet die Person am stärksten?",
+          "optionen": [
+            "Sie hat es zwischen Haltestelle und Büro verloren.",
+            "Jemand hat es im Bus gestohlen.",
+            "Es liegt im Büro."
+          ],
+          "richtig": 0,
+          "erklaerung": "„must have dropped it between the bus stop and the office“ – must have = starke Vermutung; might have = nur Möglichkeit."
+        }
+      ]
+    }
+  ]
+}

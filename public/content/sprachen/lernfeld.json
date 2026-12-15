@@ -10,6 +10,12 @@
       "titel": "Chinesisch",
       "beschreibung": "Endloser Lernpfad: Töne, Zeichen, Sätze, Hören und Sprechen – von den ersten Wörtern bis zu Redewendungen.",
       "emoji": "🇨🇳"
+    },
+    {
+      "id": "englisch",
+      "titel": "Englisch",
+      "beschreibung": "Lernpfad A1–C2 mit Einstufungstest und Springen – Schwerpunkt B2/C1: Umformungen, Wortbildung, Kollokationen, Stil, Lese- und Hörverstehen.",
+      "emoji": "🇬🇧"
     }
   ]
 }

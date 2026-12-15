@@ -1,0 +1,38 @@
+{
+  "id": "englisch",
+  "titel": "Englisch",
+  "beschreibung": "Lernpfad von A1 bis C2 mit Einstufungstest – Schwerpunkt B2 und C1: Grammatik, Kollokationen, Umformungen, Stil.",
+  "emoji": "🇬🇧",
+  "sprache": "en-GB",
+  "lektionen": [],
+  "pfad": {
+    "profil": "sprache",
+    "stimmen": ["en-GB", "en-US"],
+    "niveaus": [
+      { "id": "A1", "titel": "Einstieg", "beschreibung": "Erste Sätze" },
+      { "id": "A2", "titel": "Grundlagen", "beschreibung": "Alltag" },
+      { "id": "B1", "titel": "Mittelstufe", "beschreibung": "Selbstständig im Alltag" },
+      { "id": "B2", "titel": "Gute Mittelstufe", "beschreibung": "Beruf & Diskussion" },
+      { "id": "C1", "titel": "Fortgeschritten", "beschreibung": "Nuanciert & präzise" },
+      { "id": "C2", "titel": "Exzellent", "beschreibung": "Fast muttersprachlich" }
+    ],
+    "einheiten": [
+      "a1-start",
+      "a2-alltag",
+      "b1-reisen",
+      "b1-meinung",
+      "b2-arbeit",
+      "b2-emails",
+      "b2-diskussion",
+      "b2-konditional",
+      "b2-passiv",
+      "c1-gesellschaft",
+      "c1-wissenschaft",
+      "c1-inversion",
+      "c1-modal",
+      "c1-idioms",
+      "c2-nuancen",
+      "c2-stil"
+    ]
+  }
+}

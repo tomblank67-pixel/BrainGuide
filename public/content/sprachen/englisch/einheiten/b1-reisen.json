@@ -1,0 +1,281 @@
+{
+  "id": "b1-reisen",
+  "titel": "Reisen & Erlebnisse",
+  "beschreibung": "Present Perfect vs. Simple Past, since/for und typische Reisesituationen.",
+  "emoji": "✈️",
+  "niveau": "B1",
+  "stufe": 3,
+  "tipps": "### Present Perfect\nErfahrung oder Bezug zur Gegenwart: *I have been to Japan.* (irgendwann) – *I went to Japan in 2019.* (Zeitpunkt → Simple Past).\n\n### since vs. for\n**since** + Zeitpunkt (*since Monday, since 2015*), **for** + Zeitraum (*for three years*). Deutsch „seit“ deckt beides ab!\n\n### Typischer Fehler\n„Ich wohne seit drei Jahren hier“ = *I **have lived** here **for** three years* (nicht *I live here since …*).",
+  "woerter": [
+    {
+      "id": "luggage",
+      "fremd": "luggage",
+      "de": "Gepäck",
+      "varianten": [
+        "baggage"
+      ],
+      "hinweis": "Unzählbar: much luggage, a piece of luggage"
+    },
+    {
+      "id": "delay",
+      "fremd": "delay",
+      "de": "Verspätung",
+      "alt": [
+        "Verzögerung"
+      ]
+    },
+    {
+      "id": "to-book",
+      "fremd": "to book",
+      "de": "buchen",
+      "alt": [
+        "reservieren"
+      ]
+    },
+    {
+      "id": "sightseeing",
+      "fremd": "sightseeing",
+      "de": "Besichtigungen",
+      "alt": [
+        "Sightseeing"
+      ]
+    },
+    {
+      "id": "abroad",
+      "fremd": "abroad",
+      "de": "im Ausland",
+      "alt": [
+        "ins Ausland"
+      ]
+    },
+    {
+      "id": "journey",
+      "fremd": "journey",
+      "de": "Reise",
+      "alt": [
+        "Fahrt"
+      ],
+      "hinweis": "journey = die Fahrt/Strecke, trip = kurze Reise, travel = Reisen allgemein (Verb/unzählbar)"
+    },
+    {
+      "id": "accommodation",
+      "fremd": "accommodation",
+      "de": "Unterkunft"
+    },
+    {
+      "id": "to-miss",
+      "fremd": "to miss",
+      "de": "verpassen",
+      "alt": [
+        "vermissen"
+      ]
+    },
+    {
+      "id": "departure",
+      "fremd": "departure",
+      "de": "Abflug",
+      "alt": [
+        "Abfahrt"
+      ]
+    },
+    {
+      "id": "worth",
+      "fremd": "worth",
+      "de": "wert",
+      "beispiel": "The museum is worth a visit."
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "fremd": "Have you ever been to Scotland?",
+      "de": "Warst du schon einmal in Schottland?",
+      "luecke": "been",
+      "falsch": [
+        "gone",
+        "went"
+      ],
+      "erklaerung": "Erfahrung „schon einmal dort gewesen“ = have been to (gone to = ist hingefahren und noch dort)."
+    },
+    {
+      "id": "s2",
+      "fremd": "We have lived here for three years.",
+      "de": "Wir wohnen seit drei Jahren hier.",
+      "varianten": [
+        "We've lived here for three years."
+      ],
+      "luecke": "for",
+      "falsch": [
+        "since",
+        "during"
+      ],
+      "erklaerung": "Zeitraum (three years) → for; dazu Present Perfect."
+    },
+    {
+      "id": "s3",
+      "fremd": "I have known her since 2015.",
+      "de": "Ich kenne sie seit 2015.",
+      "varianten": [
+        "I've known her since 2015."
+      ],
+      "luecke": "since",
+      "falsch": [
+        "for",
+        "from"
+      ],
+      "erklaerung": "Zeitpunkt (2015) → since."
+    },
+    {
+      "id": "s4",
+      "fremd": "Our flight had a two-hour delay.",
+      "de": "Unser Flug hatte zwei Stunden Verspätung.",
+      "luecke": "delay",
+      "falsch": [
+        "late",
+        "retard"
+      ],
+      "erklaerung": "Verspätung = delay (Nomen)."
+    },
+    {
+      "id": "s5",
+      "fremd": "The old town is definitely worth a visit.",
+      "de": "Die Altstadt ist auf jeden Fall einen Besuch wert.",
+      "luecke": "worth",
+      "falsch": [
+        "worthy",
+        "value"
+      ],
+      "erklaerung": "be worth + Nomen/-ing: worth a visit, worth seeing."
+    },
+    {
+      "id": "s6",
+      "fremd": "We missed the last train home.",
+      "de": "Wir haben den letzten Zug nach Hause verpasst.",
+      "luecke": "missed",
+      "falsch": [
+        "lost",
+        "failed"
+      ],
+      "erklaerung": "Zug verpassen = miss (nicht lose)."
+    },
+    {
+      "id": "s7",
+      "fremd": "How much luggage are you taking?",
+      "de": "Wie viel Gepäck nimmst du mit?",
+      "luecke": "much",
+      "falsch": [
+        "many",
+        "lots"
+      ],
+      "erklaerung": "luggage ist unzählbar → how much."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "g1",
+      "typ": "grammatik",
+      "satz": "I ___ to Rome last year.",
+      "optionen": [
+        "went",
+        "have been",
+        "have gone"
+      ],
+      "richtig": 0,
+      "erklaerung": "„last year“ = abgeschlossener Zeitpunkt → Simple Past."
+    },
+    {
+      "id": "g2",
+      "typ": "grammatik",
+      "satz": "She has worked here ___ January.",
+      "optionen": [
+        "since",
+        "for",
+        "from"
+      ],
+      "richtig": 0,
+      "erklaerung": "Zeitpunkt → since."
+    },
+    {
+      "id": "f1",
+      "typ": "fehler",
+      "satz": "I have lived in Berlin since five years.",
+      "fehler": "since",
+      "korrektur": [
+        "for"
+      ],
+      "erklaerung": "Zeitraum (five years) → for; since nur mit Zeitpunkt (since 2020). Deutsch „seit“ deckt beides ab."
+    },
+    {
+      "id": "f2",
+      "typ": "fehler",
+      "satz": "We moved to Paris for five years ago.",
+      "fehler": "for five years ago.",
+      "korrektur": [
+        "five years ago"
+      ],
+      "erklaerung": "„ago“ (= vor) steht ohne „for“: We moved to Paris five years ago."
+    },
+    {
+      "id": "f3",
+      "typ": "fehler",
+      "satz": "Can you give me an information about the hotel?",
+      "fehler": "an information",
+      "korrektur": [
+        "some information",
+        "information"
+      ],
+      "erklaerung": "information ist unzählbar: some information, a piece of information."
+    },
+    {
+      "id": "k1",
+      "typ": "kollokation",
+      "satz": "Can I ___ a room for two nights?",
+      "optionen": [
+        "book",
+        "make",
+        "hold"
+      ],
+      "richtig": 0,
+      "erklaerung": "Zimmer reservieren = book a room."
+    },
+    {
+      "id": "k2",
+      "typ": "kollokation",
+      "satz": "We need to ___ off at the next stop.",
+      "optionen": [
+        "get",
+        "go",
+        "step"
+      ],
+      "richtig": 0,
+      "erklaerung": "Aussteigen aus Bus/Zug = get off; einsteigen = get on."
+    },
+    {
+      "id": "h1",
+      "typ": "hoerverstehen",
+      "text": "Attention please. The ten fifteen train to Manchester is delayed by about twenty minutes. It will now depart from platform four instead of platform two. We apologise for any inconvenience.",
+      "fragen": [
+        {
+          "frage": "Wie viel Verspätung hat der Zug?",
+          "optionen": [
+            "etwa 20 Minuten",
+            "etwa 15 Minuten",
+            "etwa 4 Minuten"
+          ],
+          "richtig": 0,
+          "erklaerung": "„delayed by about twenty minutes“."
+        },
+        {
+          "frage": "Von welchem Gleis fährt der Zug jetzt ab?",
+          "optionen": [
+            "Gleis 4",
+            "Gleis 2",
+            "Gleis 10"
+          ],
+          "richtig": 0,
+          "erklaerung": "„platform four instead of platform two“ – statt Gleis 2 jetzt Gleis 4."
+        }
+      ]
+    }
+  ]
+}

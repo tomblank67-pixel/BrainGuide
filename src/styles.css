@@ -455,7 +455,7 @@ a.card.row { gap: 14px; }
 .feedback-text strong { font-size: 1.2rem; }
 .richtig .feedback-text strong { color: var(--ok); } .falsch .feedback-text strong { color: var(--nein); }
 .fast .feedback-text strong { color: var(--fast); } .neutral .feedback-text strong { color: var(--info); }
-.feedback-text b { font-family: var(--cjk); }
+.feedback-text b[lang='zh-CN'] { font-family: var(--cjk); }
 .erklaerung { font-size: 0.92rem; color: var(--muted); }
 .fuss-tipp { display: block; }
 .btn.gross { padding: 14px 30px; font-size: 1.05rem; min-width: 150px; border-radius: 16px; box-shadow: 0 4px 0 var(--brand-strong); text-transform: uppercase; letter-spacing: 0.03em; }
@@ -546,4 +546,64 @@ select {
 }
 @media (max-width: 680px) {
   .bottomnav a { padding: 4px 8px; }
+}
+
+/* ============ Sprachkurse mit Niveaus (z. B. Englisch) ============ */
+.fremd-text { font-size: 1.45rem; font-weight: 600; line-height: 1.45; text-align: center; }
+.vorgabe .fremd-text .luecke { min-width: 3em; }
+.neu-fremd { font-size: 2.4rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.neu-beispiel { font-style: italic; color: var(--muted); max-width: 460px; display: flex; align-items: center; gap: 8px; }
+.neu-beispiel .audio-btn { width: 36px; height: 36px; font-size: 1rem; }
+.lesetext { border-top-width: 1px; max-height: 42vh; overflow-y: auto; gap: 8px; line-height: 1.6; }
+.lesetext p { margin: 0; }
+.schluessel { text-align: center; }
+.schluessel strong { display: inline-block; margin-left: 6px; padding: 4px 12px; border-radius: 10px; letter-spacing: 0.06em; text-transform: uppercase; background: color-mix(in srgb, var(--brand) 12%, var(--surface)); color: var(--brand); border: 2px solid color-mix(in srgb, var(--brand) 40%, var(--border)); }
+.rahmen { text-align: center; font-size: 1.15rem; line-height: 1.8; }
+.rahmen .luecke { min-width: 4em; padding: 0 4px; }
+.fehler-satz { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 14px 0; }
+.fehler-wort { font: inherit; font-size: 1.2rem; color: var(--text); cursor: pointer; padding: 6px 10px; border-radius: 10px; border: 2px solid transparent; background: var(--surface); border-bottom: 2px dashed var(--border); }
+.fehler-wort:hover:not(:disabled) { border-color: var(--border); }
+.fehler-wort:disabled { cursor: default; }
+.fehler-wort.markiert { border: 2px solid var(--info); background: color-mix(in srgb, var(--info) 10%, var(--surface)); }
+.fehler-wort.falsch-wort { border: 2px solid var(--nein); background: color-mix(in srgb, var(--nein) 12%, var(--surface)); text-decoration: line-through; }
+.fehler-korrektur { display: flex; flex-direction: column; gap: 6px; }
+
+.willkommen { border-top-width: 1px; align-items: center; text-align: center; gap: 12px; }
+.willkommen .page-title { margin: 0; }
+.willkommen > p { margin: 0; max-width: 480px; }
+.niveau-wahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 560px; }
+.niveau-knopf {
+  font: inherit; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 12px 6px; border-radius: 16px; background: var(--surface); border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border);
+}
+.niveau-knopf strong { font-size: 1.3rem; color: var(--brand); }
+.niveau-knopf span { font-size: 0.75rem; color: var(--muted); }
+.niveau-knopf em { font-style: normal; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ok); }
+.niveau-knopf:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
+.niveau-knopf.aktiv { border-color: var(--info); background: color-mix(in srgb, var(--info) 10%, var(--surface)); box-shadow: 0 4px 0 color-mix(in srgb, var(--info) 55%, var(--border)); }
+
+.niveau-kopf {
+  display: flex; align-items: center; gap: 14px; margin: 26px 0 12px; padding: 14px 16px; border-radius: 20px;
+  background: var(--surface); border: 2px solid var(--border);
+}
+.niveau-kopf .progress { margin-top: 6px; height: 8px; }
+.niveau-kopf.gesperrt { opacity: 0.85; }
+.niveau-kopf.gesperrt .niveau-badge { background: color-mix(in srgb, var(--brand) 40%, #8a8a93); }
+.niveau-badge { flex-shrink: 0; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-weight: 800; font-size: 1.35rem; color: #fff; background: var(--brand); box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18); }
+.niveau-kopf.endlos .niveau-badge { background: linear-gradient(160deg, #f59e0b, #ea580c); }
+.niveau-kopf .btn.small { white-space: nowrap; }
+.knoten.frei { opacity: 0.9; }
+.knoten-skip { position: absolute; top: -4px; right: -6px; font-size: 0.95rem; font-weight: 800; color: var(--muted); font-family: system-ui, sans-serif; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; width: 24px; height: 24px; display: grid; place-items: center; }
+.einstufung-zaehler { font-weight: 800; color: var(--muted); min-width: 48px; text-align: right; }
+.einstufung-hinweis { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); }
+.niveau-balken { width: 100%; max-width: 560px; border-top-width: 1px; gap: 8px; }
+.niveau-balken-zeile { display: grid; grid-template-columns: 34px 1fr 40px; align-items: center; gap: 10px; text-align: left; }
+.niveau-balken-zeile .progress { height: 10px; }
+.niveau-balken-zeile.vorschlag strong { color: var(--brand); }
+.einstufung-ergebnis h1 { color: var(--brand); }
+@media (max-width: 680px) {
+  .niveau-kopf { flex-wrap: wrap; }
+  .niveau-kopf .btn.small { width: 100%; }
+  .fremd-text { font-size: 1.2rem; }
+  .neu-fremd { font-size: 1.9rem; }
 }

@@ -1,0 +1,368 @@
+{
+  "id": "b2-diskussion",
+  "titel": "Diskutieren & argumentieren",
+  "beschreibung": "Argumente abwägen, Zustimmung und Widerspruch nuanciert ausdrücken, Linking Words.",
+  "emoji": "🗣️",
+  "niveau": "B2",
+  "stufe": 6,
+  "tipps": "### Linking Words\n- Gegensatz: **although / even though** + Satz, **despite / in spite of** + Nomen/-ing, **however** (Satzanfang, Komma)\n- Zusatz: **moreover, furthermore, in addition**\n- Folge: **therefore, as a result, consequently**\n\n### despite\n*Despite **the rain**, …* / *Despite **being** tired, …* – nie ~~despite of~~ und nie ~~despite it rained~~.\n\n### Abschwächen\n*I tend to think … / It could be argued that … / To some extent …*",
+  "woerter": [
+    {
+      "id": "argument",
+      "fremd": "argument",
+      "de": "Argument",
+      "alt": [
+        "Streit"
+      ],
+      "hinweis": "Kann auch „Streit“ bedeuten: They had an argument."
+    },
+    {
+      "id": "to-claim",
+      "fremd": "to claim",
+      "de": "behaupten"
+    },
+    {
+      "id": "evidence",
+      "fremd": "evidence",
+      "de": "Beweise",
+      "alt": [
+        "Belege",
+        "Beweis"
+      ],
+      "hinweis": "Unzählbar: a piece of evidence"
+    },
+    {
+      "id": "to-outweigh",
+      "fremd": "to outweigh",
+      "de": "überwiegen"
+    },
+    {
+      "id": "drawback",
+      "fremd": "drawback",
+      "de": "Nachteil",
+      "alt": [
+        "Kehrseite"
+      ]
+    },
+    {
+      "id": "although",
+      "fremd": "although",
+      "de": "obwohl"
+    },
+    {
+      "id": "despite",
+      "fremd": "despite",
+      "de": "trotz"
+    },
+    {
+      "id": "therefore",
+      "fremd": "therefore",
+      "de": "deshalb",
+      "alt": [
+        "daher",
+        "folglich"
+      ]
+    },
+    {
+      "id": "to-some-extent",
+      "fremd": "to some extent",
+      "de": "bis zu einem gewissen Grad",
+      "alt": [
+        "in gewissem Maße"
+      ]
+    },
+    {
+      "id": "point-of-view",
+      "fremd": "point of view",
+      "de": "Standpunkt",
+      "alt": [
+        "Sichtweise",
+        "Perspektive"
+      ]
+    },
+    {
+      "id": "to-take-into-account",
+      "fremd": "to take into account",
+      "de": "berücksichtigen",
+      "alt": [
+        "in Betracht ziehen"
+      ]
+    },
+    {
+      "id": "convincing",
+      "fremd": "convincing",
+      "de": "überzeugend"
+    }
+  ],
+  "saetze": [
+    {
+      "id": "s1",
+      "fremd": "Despite the high costs, the project was a success.",
+      "de": "Trotz der hohen Kosten war das Projekt ein Erfolg.",
+      "luecke": "Despite",
+      "falsch": [
+        "Although",
+        "Despite of"
+      ],
+      "erklaerung": "despite + Nomen (ohne of); although + ganzer Satz."
+    },
+    {
+      "id": "s2",
+      "fremd": "Although it was raining, we went for a walk.",
+      "de": "Obwohl es regnete, gingen wir spazieren.",
+      "luecke": "Although",
+      "falsch": [
+        "Despite",
+        "However"
+      ],
+      "erklaerung": "although + Satz mit Subjekt und Verb."
+    },
+    {
+      "id": "s3",
+      "fremd": "The advantages clearly outweigh the drawbacks.",
+      "de": "Die Vorteile überwiegen eindeutig die Nachteile.",
+      "luecke": "outweigh",
+      "falsch": [
+        "overweigh",
+        "outnumber"
+      ],
+      "erklaerung": "überwiegen = outweigh."
+    },
+    {
+      "id": "s4",
+      "fremd": "There is no evidence to support this claim.",
+      "de": "Es gibt keine Belege für diese Behauptung.",
+      "luecke": "evidence",
+      "falsch": [
+        "evidences",
+        "proves"
+      ],
+      "erklaerung": "evidence ist unzählbar – kein Plural-s."
+    },
+    {
+      "id": "s5",
+      "fremd": "I agree with you to some extent.",
+      "de": "Ich stimme dir bis zu einem gewissen Grad zu.",
+      "luecke": "to some extent",
+      "falsch": [
+        "in some extent",
+        "to some degrees"
+      ],
+      "erklaerung": "Feste Wendung: to some extent / to a certain extent."
+    },
+    {
+      "id": "s6",
+      "fremd": "We have to take the costs into account.",
+      "de": "Wir müssen die Kosten berücksichtigen.",
+      "luecke": "into account",
+      "falsch": [
+        "in account",
+        "on account"
+      ],
+      "erklaerung": "take sth into account = berücksichtigen."
+    },
+    {
+      "id": "s7",
+      "fremd": "That's a fair point, but I see it differently.",
+      "de": "Das ist ein berechtigter Einwand, aber ich sehe das anders.",
+      "varianten": [
+        "That is a fair point, but I see it differently."
+      ],
+      "luecke": "fair point",
+      "falsch": [
+        "right point",
+        "correct point"
+      ],
+      "erklaerung": "„berechtigter Punkt“ = a fair point / a good point."
+    },
+    {
+      "id": "s8",
+      "fremd": "Her arguments were not very convincing.",
+      "de": "Ihre Argumente waren nicht sehr überzeugend.",
+      "luecke": "convincing",
+      "falsch": [
+        "convinced",
+        "convincible"
+      ],
+      "erklaerung": "convincing = überzeugend (Wirkung); convinced = überzeugt (Person)."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "g1",
+      "typ": "grammatik",
+      "satz": "___ being exhausted, she finished the report.",
+      "optionen": [
+        "Despite",
+        "Although",
+        "However",
+        "Even though"
+      ],
+      "richtig": 0,
+      "erklaerung": "despite + -ing; although/even though bräuchten einen Satz (although she was exhausted)."
+    },
+    {
+      "id": "g2",
+      "typ": "grammatik",
+      "satz": "The plan is risky. ___, it might be our only option.",
+      "optionen": [
+        "However",
+        "Although",
+        "Despite",
+        "Whereas"
+      ],
+      "richtig": 0,
+      "erklaerung": "However verbindet zwei Sätze (Satzanfang + Komma). Although/whereas verbinden Teilsätze innerhalb eines Satzes."
+    },
+    {
+      "id": "k1",
+      "typ": "kollokation",
+      "satz": "You ___ a good point there.",
+      "optionen": [
+        "make",
+        "do",
+        "say",
+        "tell"
+      ],
+      "richtig": 0,
+      "erklaerung": "make a point = ein Argument vorbringen."
+    },
+    {
+      "id": "k2",
+      "typ": "kollokation",
+      "satz": "Let's not ___ to conclusions.",
+      "optionen": [
+        "jump",
+        "run",
+        "go",
+        "fall"
+      ],
+      "richtig": 0,
+      "erklaerung": "jump to conclusions = voreilige Schlüsse ziehen."
+    },
+    {
+      "id": "k3",
+      "typ": "kollokation",
+      "satz": "The proposal met with strong ___ from the staff.",
+      "optionen": [
+        "opposition",
+        "contrary",
+        "counter",
+        "against"
+      ],
+      "richtig": 0,
+      "erklaerung": "strong opposition = starker Widerstand."
+    },
+    {
+      "id": "u1",
+      "typ": "umformung",
+      "satz": "Although she had little experience, she got the job.",
+      "schluessel": "DESPITE",
+      "anfang": "She got the job",
+      "ende": "little experience.",
+      "loesungen": [
+        "despite having",
+        "despite her having",
+        "despite the fact that she had"
+      ],
+      "erklaerung": "despite + -ing (despite having) oder despite the fact that + Satz."
+    },
+    {
+      "id": "u2",
+      "typ": "umformung",
+      "satz": "We should consider the risks.",
+      "schluessel": "ACCOUNT",
+      "anfang": "We should",
+      "ende": "the risks.",
+      "loesungen": [
+        "take into account",
+        "take account of"
+      ],
+      "erklaerung": "consider = take into account / take account of."
+    },
+    {
+      "id": "f1",
+      "typ": "fehler",
+      "satz": "Despite of the rain, the match went ahead.",
+      "fehler": "Despite of",
+      "korrektur": [
+        "Despite",
+        "In spite of"
+      ],
+      "erklaerung": "Entweder despite oder in spite of – nie „despite of“."
+    },
+    {
+      "id": "f2",
+      "typ": "fehler",
+      "satz": "The police have found new evidences.",
+      "fehler": "evidences.",
+      "korrektur": [
+        "evidence"
+      ],
+      "erklaerung": "evidence ist unzählbar: new evidence / several pieces of evidence."
+    },
+    {
+      "id": "w1",
+      "typ": "wortbildung",
+      "satz": "His explanation was completely ___ .",
+      "stamm": "CONVINCE",
+      "loesungen": [
+        "unconvincing"
+      ],
+      "erklaerung": "„completely“ + Kontext: nicht überzeugend → unconvincing."
+    },
+    {
+      "id": "w2",
+      "typ": "wortbildung",
+      "satz": "There is growing ___ about the new rules.",
+      "stamm": "AGREE",
+      "loesungen": [
+        "disagreement"
+      ],
+      "erklaerung": "agree → agreement → disagreement (Uneinigkeit)."
+    },
+    {
+      "id": "s1x",
+      "typ": "synonym",
+      "frage": "Welches Wort ist am neutralsten für „behaupten“ (ohne Wertung)?",
+      "optionen": [
+        "state",
+        "claim",
+        "allege",
+        "pretend"
+      ],
+      "richtig": 0,
+      "erklaerung": "state = feststellen (neutral). claim = behaupten (Zweifel möglich), allege = (unbewiesen) behaupten, pretend = so tun als ob (False Friend!)."
+    },
+    {
+      "id": "r1",
+      "typ": "register",
+      "frage": "Akademisch-vorsichtig formuliert:",
+      "optionen": [
+        "It could be argued that the policy has failed.",
+        "The policy totally failed, obviously.",
+        "Everybody knows the policy failed.",
+        "The policy is rubbish."
+      ],
+      "richtig": 0,
+      "erklaerung": "„It could be argued that …“ formuliert vorsichtig (Hedging) – typisch für Essays."
+    },
+    {
+      "id": "h1",
+      "typ": "hoerverstehen",
+      "text": "I see where you're coming from, and to some extent I agree. Public transport should be cheaper. However, making it completely free would cost billions, and that money would have to come from somewhere, probably from higher taxes.",
+      "fragen": [
+        {
+          "frage": "Welche Haltung hat der Sprecher?",
+          "optionen": [
+            "Teilweise Zustimmung, aber Bedenken wegen der Kosten",
+            "Volle Zustimmung zu kostenlosem Nahverkehr",
+            "Ablehnung jeder Preissenkung"
+          ],
+          "richtig": 0,
+          "erklaerung": "„to some extent I agree … However, making it completely free would cost billions“."
+        }
+      ]
+    }
+  ]
+}

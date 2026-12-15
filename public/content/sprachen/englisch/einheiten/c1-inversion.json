@@ -1,0 +1,46 @@
+{
+  "id": "c1-inversion",
+  "titel": "Inversion & Betonung",
+  "beschreibung": "Never have I … / Not only … but also / Hardly … when – und Cleft Sentences für Nachdruck.",
+  "emoji": "🔄",
+  "niveau": "C1",
+  "stufe": 8,
+  "tipps": "### Inversion nach negativen Ausdrücken\nSteht ein einschränkender Ausdruck am Satzanfang, folgt die **Fragestellung** (Hilfsverb vor Subjekt):\n- *Never **have I** seen such chaos.*\n- *Not only **did she** win, but she also broke the record.*\n- *Hardly **had we** arrived when it started to rain.* / *No sooner **had we** arrived than …*\n- *Under no circumstances **should you** open this door.*\n- *Only then **did I** realise …* / *Little **did he** know …*\n\n### Konditional ohne if\n*Had I known* = If I had known; *Should you need help* = If you need help; *Were I you* = If I were you.\n\n### Cleft Sentences\n*It was Tom **who** called.* / ***What** I need is a holiday.* / ***All** I want is some peace.*",
+  "woerter": [
+    { "id": "seldom", "fremd": "seldom", "de": "selten" },
+    { "id": "hardly", "fremd": "hardly", "de": "kaum" },
+    { "id": "no-sooner", "fremd": "no sooner … than", "de": "kaum … als", "alt": ["kaum dass"] },
+    { "id": "under-no-circumstances", "fremd": "under no circumstances", "de": "unter keinen Umständen", "alt": ["auf keinen Fall"] },
+    { "id": "little-did", "fremd": "little did I know", "de": "ich ahnte nicht", "alt": ["ich hatte keine Ahnung"] },
+    { "id": "not-until", "fremd": "not until", "de": "erst als", "alt": ["erst wenn", "nicht bevor"] },
+    { "id": "on-no-account", "fremd": "on no account", "de": "keinesfalls", "alt": ["auf keinen Fall"] },
+    { "id": "rarely", "fremd": "rarely", "de": "selten" },
+    { "id": "only-then", "fremd": "only then", "de": "erst dann", "alt": ["erst da"] },
+    { "id": "at-no-time", "fremd": "at no time", "de": "zu keinem Zeitpunkt", "alt": ["nie"] }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "Never have I seen such a beautiful sunset.", "de": "Noch nie habe ich einen so schönen Sonnenuntergang gesehen.", "luecke": "have I", "falsch": ["I have", "did I"], "erklaerung": "Never am Satzanfang → Inversion: have I seen." },
+    { "id": "s2", "fremd": "Not only did she win, but she also broke the record.", "de": "Sie hat nicht nur gewonnen, sondern auch den Rekord gebrochen.", "luecke": "did she win", "falsch": ["she won", "won she"], "erklaerung": "Not only am Anfang → Inversion mit did im Simple Past." },
+    { "id": "s3", "fremd": "Hardly had we arrived when it started to rain.", "de": "Kaum waren wir angekommen, fing es an zu regnen.", "luecke": "when", "falsch": ["than", "that"], "erklaerung": "Hardly … when / No sooner … than." },
+    { "id": "s4", "fremd": "Under no circumstances should you open this door.", "de": "Unter keinen Umständen solltest du diese Tür öffnen.", "luecke": "should you", "falsch": ["you should", "you must"], "erklaerung": "Under no circumstances + Inversion." },
+    { "id": "s5", "fremd": "Little did he know what was waiting for him.", "de": "Er ahnte nicht, was ihn erwartete.", "luecke": "did he know", "falsch": ["he knew", "knew he"], "erklaerung": "Little did he know = er hatte keine Ahnung (literarisch)." },
+    { "id": "s6", "fremd": "Had I known about the problem, I would have helped.", "de": "Hätte ich von dem Problem gewusst, hätte ich geholfen.", "luecke": "Had I known", "falsch": ["If I knew", "Would I have known"], "erklaerung": "Had I known = If I had known (formell, ohne if)." },
+    { "id": "s7", "fremd": "What I really need is a long holiday.", "de": "Was ich wirklich brauche, ist ein langer Urlaub.", "luecke": "What", "falsch": ["That", "Which"], "erklaerung": "Cleft Sentence: What I need is … (nicht That/Which)." },
+    { "id": "s8", "fremd": "It was only then that I realised my mistake.", "de": "Erst da wurde mir mein Fehler bewusst.", "luecke": "It was only then that", "falsch": ["Only then I", "It was only then when"], "erklaerung": "Betonung: It was … that … (oder: Only then did I realise …)." }
+  ],
+  "aufgaben": [
+    { "id": "g1", "typ": "grammatik", "satz": "Seldom ___ such a talented young player.", "optionen": ["have I seen", "I have seen", "I saw", "saw I"], "richtig": 0, "erklaerung": "Seldom am Anfang → Inversion: have I seen." },
+    { "id": "g2", "typ": "grammatik", "satz": "No sooner had she left ___ the phone rang.", "optionen": ["than", "when", "then", "that"], "richtig": 0, "erklaerung": "No sooner … than (Vergleichsstruktur!), Hardly … when." },
+    { "id": "g3", "typ": "grammatik", "satz": "___ you need any help, please let me know.", "optionen": ["Should", "Would", "Had", "Did"], "richtig": 0, "erklaerung": "Should you need … = If you (should) need … (formell)." },
+    { "id": "g4", "typ": "grammatik", "satz": "Not until I got home ___ that my wallet was missing.", "optionen": ["did I notice", "I noticed", "I did notice", "noticed I"], "richtig": 0, "erklaerung": "Not until … am Anfang → Inversion im Hauptsatz: did I notice." },
+    { "id": "u1", "typ": "umformung", "satz": "I have never been so embarrassed in my life.", "schluessel": "NEVER", "anfang": "", "ende": "so embarrassed in my life.", "loesungen": ["Never have I been", "Never in my life have I been"], "erklaerung": "Never am Satzanfang + Inversion: Never have I been …" },
+    { "id": "u2", "typ": "umformung", "satz": "She sings and she also plays the piano.", "schluessel": "ONLY", "anfang": "Not", "ende": "but she also plays the piano.", "loesungen": ["only does she sing", "only does she sing,"], "erklaerung": "Not only + Inversion (Simple Present → does she sing)." },
+    { "id": "u3", "typ": "umformung", "satz": "If I had realised it was so late, I would have left.", "schluessel": "HAD", "anfang": "", "ende": "it was so late, I would have left.", "loesungen": ["Had I realised", "Had I realized"], "erklaerung": "Konditional ohne if: Had I realised …" },
+    { "id": "u4", "typ": "umformung", "satz": "You must not touch the exhibits at any time.", "schluessel": "ACCOUNT", "anfang": "On", "ende": "the exhibits.", "loesungen": ["no account must you touch", "no account should you touch"], "erklaerung": "On no account + Inversion: On no account must you touch …" },
+    { "id": "u5", "typ": "umformung", "satz": "I only need a bit of peace and quiet.", "schluessel": "ALL", "anfang": "", "ende": "a bit of peace and quiet.", "loesungen": ["All I need is"], "erklaerung": "Cleft Sentence: All I need is … (= das Einzige, was ich brauche)." },
+    { "id": "f1", "typ": "fehler", "satz": "Never I have heard such nonsense.", "fehler": "I have", "korrektur": ["have I"], "erklaerung": "Nach Never am Satzanfang: Inversion – have I." },
+    { "id": "f2", "typ": "fehler", "satz": "Hardly had I sat down than the phone rang.", "fehler": "than", "korrektur": ["when", "before"], "erklaerung": "Hardly … when (than gehört zu No sooner)." },
+    { "id": "f3", "typ": "fehler", "satz": "Only later I realised what had happened.", "fehler": "I realised", "korrektur": ["did I realise", "did I realize"], "erklaerung": "Only later am Anfang → Inversion: did I realise." },
+    { "id": "r1", "typ": "register", "frage": "Welche Variante klingt am formellsten/schriftsprachlichsten?", "optionen": ["Should you have any questions, do not hesitate to contact us.", "If you've got questions, just give us a shout.", "Any questions? Just ask!", "Questions? Call us."], "richtig": 0, "erklaerung": "Inversion mit Should ist sehr formell – typisch für Geschäftsbriefe." }
+  ]
+}

@@ -1,10 +1,10 @@
 // Lädt einen Pfad-Kurs samt aller Einheiten (mit Zwischenspeicher, damit Seitenwechsel schnell sind).
 import { useEffect, useState } from 'react'
 import { loadKurs, type Kurs } from '../content'
-import type { Einheit } from './typen'
+import type { RohEinheit } from './typen'
 
 const base = `${import.meta.env.BASE_URL}content/`
-const cache = new Map<string, Promise<{ kurs: Kurs; einheiten: Einheit[] }>>()
+const cache = new Map<string, Promise<{ kurs: Kurs; einheiten: RohEinheit[] }>>()
 
 export function ladePfad(feld: string, kursId: string) {
   const key = `${feld}/${kursId}`
@@ -16,7 +16,7 @@ export function ladePfad(feld: string, kursId: string) {
         ids.map((id) =>
           fetch(`${base}${feld}/${kursId}/einheiten/${id}.json`, { cache: 'no-cache' }).then((r) => {
             if (!r.ok) throw new Error(`Einheit fehlt: ${id}`)
-            return r.json() as Promise<Einheit>
+            return r.json() as Promise<RohEinheit>
           }),
         ),
       )
@@ -29,7 +29,7 @@ export function ladePfad(feld: string, kursId: string) {
 }
 
 export function usePfadDaten(feld: string, kursId: string) {
-  const [daten, setDaten] = useState<{ kurs: Kurs; einheiten: Einheit[] } | null>(null)
+  const [daten, setDaten] = useState<{ kurs: Kurs; einheiten: RohEinheit[] } | null>(null)
   const [fehler, setFehler] = useState(false)
   useEffect(() => {
     ladePfad(feld, kursId).then(setDaten, () => setFehler(true))

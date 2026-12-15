@@ -9,6 +9,7 @@ Live: https://tomblank67-pixel.github.io/BrainGuide/
 |---|---|---|
 | Neuen **Kurs** in einem bestehenden Lernfeld (z. B. Chinesisch unter Sprachen) | [`docs/neuer-kurs.md`](docs/neuer-kurs.md) | ❌ nein, nur JSON |
 | Neue **Einheit im Chinesisch-Lernpfad** | [`CONTENT.md`](CONTENT.md) → Abschnitt „Lernpfad-Kurse“ | ❌ nein, nur JSON |
+| Neue **Einheit im Englisch-Pfad** (oder neue Sprache mit Niveaus A1–C2) | [`CONTENT.md`](CONTENT.md) → Abschnitt „Sprachkurse mit Niveaus“ | ❌ nein, nur JSON |
 | Neue **Lektionen** zu einem bestehenden Kurs | [`docs/neuer-kurs.md`](docs/neuer-kurs.md) → Abschnitt „Lektion ergänzen“ | ❌ nein |
 | Komplett neues **Lernfeld** (z. B. „Geschichte“) | [`docs/neues-lernfeld.md`](docs/neues-lernfeld.md) | ❌ nein |
 | Neue **Funktion** in der App (Kalender, Push, neuer Quiztyp …) | [`docs/neue-funktion.md`](docs/neue-funktion.md) | ✅ ja |
@@ -25,14 +26,18 @@ public/content/          ← ALLE Lerninhalte (JSON). Format: CONTENT.md
   <lernfeld>/<kurs>/kurs.json
   <lernfeld>/<kurs>/<lektion>.json
   sprachen/chinesisch/einheiten/<id>.json  ← Lernpfad-Einheiten (Wörter, Sätze, Zeichen)
+  sprachen/englisch/einheiten/<id>.json    ← Englisch-Pfad A1–C2 (Wörter, Sätze, Aufgaben: Umformung, Fehler …)
 scripts/validate-content.mjs  ← prüft Inhalte, läuft vor jedem Build
 src/
   pages/                 ← Seiten (Home, Entdecken, LernfeldSeite, KursSeite, LektionSeite, Wiederholen, PfadSitzung, Kalender, Einstellungen, Login, Register)
   components/            ← Karteikarten (Spaced Repetition), Quiz, Markdown, Layout, Logo
-  components/pfad/       ← Lernpfad: PfadUebersicht (geschwungener Pfad), Uebungen (alle Übungstypen), Hanzi (Pinyin über Zeichen)
+  components/pfad/       ← Lernpfad: PfadUebersicht (Pfad, Niveau-Abschnitte), Uebungen (alle Übungstypen), Einstufung
+                           (adaptiver Einstufungstest), Hanzi (Pinyin über Zeichen)
   lib/                   ← content.ts (Typen + Laden), srs.ts (Wiederholungsplan), auth.tsx, supabase.ts, config.ts, theme.ts, speech.ts (Vorlesen + Spracherkennung),
                            aktivitaet.ts (Lernzeit-Erfassung für den Kalender: useLernzeit, Login-Tage)
-  lib/pfad/              ← typen.ts, generator.ts (Pfad + Übungen erzeugen), fortschritt.ts (XP, Serie, Sync), pinyin.ts, daten.ts
+  lib/pfad/              ← engine.ts (wählt per kurs.json → pfad.profil den Generator), generator.ts (Chinesisch),
+                           generator-sprache.ts (Englisch & Co.: Niveaus, Einstufung, Sprung), text.ts (tolerante
+                           Antwortprüfung), typen.ts, fortschritt.ts (XP, Serie, Sync), pinyin.ts, daten.ts
   styles.css             ← komplettes Design, CSS-Variablen für Tag/Nacht
 supabase/migrations/     ← Datenbankschema (nur neue Dateien anlegen, nie alte ändern)
 supabase/functions/      ← Edge Functions (register = Registrierung mit Einladungscode)
@@ -69,6 +74,10 @@ supabase/functions/      ← Edge Functions (register = Registrierung mit Einlad
 - ✅ Chinesisch-Lernpfad: 12 Einheiten (Töne bis Redewendungen), endlose Meisterrunden, 8 Übungsarten, XP/Serie/
   Tagesziel, „Springen“-Test, Truhen, Karteikarten; Tabelle `pfad_fortschritt`. Neue Übungstypen: `lib/pfad/generator.ts`
   + `components/pfad/Uebungen.tsx`
+- ✅ Englisch-Lernpfad (Profil `sprache`): 16 Einheiten A1–C2, Schwerpunkt B2/C1; GER-Niveau-Abschnitte, adaptiver
+  Einstufungstest, „Zu B2/C1 springen“, Stimme en-GB/en-US, Übungen: Umformung, Wortbildung, Kollokation, Fehler finden,
+  Register, Lese-/Hörverstehen, Idioms/Synonyme. Die Pfad-Engine ist sprachunabhängig: Profil in `kurs.json`
+  (`chinesisch` | `sprache`) legt Generator und Übungsarten fest – neue Sprachen (Spanisch …) brauchen nur JSON.
 - ✅ Phase 3: Kalender (`/kalender`): Login-Tage, Lerntage farblich nach Dauer, Serie, Tagesdetail (was/wie lange/
   wie viele richtig), Lernzeit nachtragen. Tabellen `login_tage`, `lern_aktivitaet`, RPC `aktivitaet_erfassen`.
   **Jede Lernansicht muss `useLernzeit()` aufrufen** (siehe `docs/neue-funktion.md`), sonst fehlt sie im Kalender.

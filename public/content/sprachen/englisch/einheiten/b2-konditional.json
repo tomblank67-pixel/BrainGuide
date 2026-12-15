@@ -1,0 +1,51 @@
+{
+  "id": "b2-konditional",
+  "titel": "Konditionalsätze & Wünsche",
+  "beschreibung": "If-Sätze Typ 0–3, gemischte Bedingungen, I wish / if only, unless und as long as.",
+  "emoji": "🔀",
+  "niveau": "B2",
+  "stufe": 6,
+  "tipps": "### Die Typen\n| Typ | if-Satz | Hauptsatz | Bedeutung |\n|---|---|---|---|\n| 1 | Present | will | realistisch |\n| 2 | Past | would | unwahrscheinlich/irreal jetzt |\n| 3 | Past Perfect | would have + 3. Form | irreal Vergangenheit |\n| gemischt | Past Perfect | would (jetzt) | Vergangenheit → Folge heute |\n\n**Nie** *will/would* im if-Satz: ~~If I would have time~~ → *If I had time*.\n\n### I wish / if only\n- Wunsch für jetzt → **Past**: *I wish I **knew** the answer.*\n- Bedauern Vergangenheit → **Past Perfect**: *I wish I **had** studied harder.*\n- Ärger über andere → **would**: *I wish you **would** stop.*\n\n### unless\n= if … not: *Unless you hurry, you'll miss the bus.*",
+  "woerter": [
+    { "id": "unless", "fremd": "unless", "de": "es sei denn", "alt": ["außer wenn", "wenn nicht"] },
+    { "id": "as-long-as", "fremd": "as long as", "de": "solange", "alt": ["vorausgesetzt"] },
+    { "id": "provided-that", "fremd": "provided that", "de": "vorausgesetzt, dass", "alt": ["vorausgesetzt"] },
+    { "id": "otherwise", "fremd": "otherwise", "de": "sonst", "alt": ["andernfalls"] },
+    { "id": "to-regret", "fremd": "to regret", "de": "bedauern", "alt": ["bereuen"] },
+    { "id": "in-case", "fremd": "in case", "de": "falls", "alt": ["für den Fall, dass"], "hinweis": "Vorsorge: Take an umbrella in case it rains." },
+    { "id": "if-only", "fremd": "if only", "de": "wenn doch nur", "alt": ["wenn nur"] },
+    { "id": "to-wish", "fremd": "to wish", "de": "wünschen", "alt": ["sich wünschen"] },
+    { "id": "consequence", "fremd": "consequence", "de": "Folge", "alt": ["Konsequenz"] },
+    { "id": "opportunity", "fremd": "opportunity", "de": "Gelegenheit", "alt": ["Chance"] },
+    { "id": "to-afford", "fremd": "to afford", "de": "sich leisten", "alt": ["sich etwas leisten können"] },
+    { "id": "hindsight", "fremd": "with hindsight", "de": "im Nachhinein", "alt": ["rückblickend"] }
+  ],
+  "saetze": [
+    { "id": "s1", "fremd": "If I had more time, I would learn Japanese.", "de": "Wenn ich mehr Zeit hätte, würde ich Japanisch lernen.", "varianten": ["If I had more time, I'd learn Japanese."], "luecke": "had", "falsch": ["would have", "have"], "erklaerung": "Typ 2: if + Past, Hauptsatz would." },
+    { "id": "s2", "fremd": "If we had left earlier, we wouldn't have missed the train.", "de": "Wenn wir früher losgegangen wären, hätten wir den Zug nicht verpasst.", "varianten": ["If we had left earlier, we would not have missed the train."], "luecke": "had left", "falsch": ["would have left", "left"], "erklaerung": "Typ 3: if + Past Perfect, Hauptsatz would have + 3. Form." },
+    { "id": "s3", "fremd": "I wish I knew the answer.", "de": "Ich wünschte, ich wüsste die Antwort.", "luecke": "knew", "falsch": ["know", "would know"], "erklaerung": "Wunsch für die Gegenwart → Past: I wish I knew." },
+    { "id": "s4", "fremd": "If only I had listened to you!", "de": "Hätte ich doch nur auf dich gehört!", "alt": ["Wenn ich doch nur auf dich gehört hätte!"], "luecke": "had listened", "falsch": ["listened", "would listen"], "erklaerung": "Bedauern über Vergangenheit → Past Perfect." },
+    { "id": "s5", "fremd": "Unless you hurry, you will miss the bus.", "de": "Wenn du dich nicht beeilst, verpasst du den Bus.", "varianten": ["Unless you hurry, you'll miss the bus."], "luecke": "Unless", "falsch": ["If", "Except"], "erklaerung": "unless = if … not (hier ohne zusätzliche Verneinung)." },
+    { "id": "s6", "fremd": "Take an umbrella in case it rains.", "de": "Nimm einen Schirm mit, falls es regnet.", "luecke": "in case", "falsch": ["if", "unless"], "erklaerung": "in case = vorsorglich, für den Fall dass." },
+    { "id": "s7", "fremd": "If I had taken that job, I would be rich now.", "de": "Hätte ich den Job angenommen, wäre ich jetzt reich.", "varianten": ["If I had taken that job, I'd be rich now."], "luecke": "would be", "falsch": ["would have been", "will be"], "erklaerung": "Gemischter Konditional: Vergangenheit (Past Perfect) → Folge jetzt (would + Grundform)." },
+    { "id": "s8", "fremd": "I wish you would stop interrupting me.", "de": "Ich wünschte, du würdest aufhören, mich zu unterbrechen.", "luecke": "would stop", "falsch": ["stopped to", "will stop"], "erklaerung": "Ärger über das Verhalten anderer: I wish you would …" }
+  ],
+  "aufgaben": [
+    { "id": "g1", "typ": "grammatik", "satz": "If it ___ tomorrow, we'll cancel the picnic.", "optionen": ["rains", "will rain", "would rain", "rained"], "richtig": 0, "erklaerung": "Typ 1: if + Present; nie will im if-Satz." },
+    { "id": "g2", "typ": "grammatik", "satz": "If I ___ you, I would accept the offer.", "optionen": ["were", "am", "would be", "had been"], "richtig": 0, "erklaerung": "Ratschlag: If I were you … (Typ 2, were für alle Personen)." },
+    { "id": "g3", "typ": "grammatik", "satz": "I wish I ___ to the party last night.", "optionen": ["had gone", "went", "would go", "have gone"], "richtig": 0, "erklaerung": "Bedauern über Vergangenheit → I wish + Past Perfect." },
+    { "id": "g4", "typ": "grammatik", "satz": "You can borrow my car ___ you drive carefully.", "optionen": ["as long as", "unless", "in case", "otherwise"], "richtig": 0, "erklaerung": "Bedingung: as long as / provided that = solange, vorausgesetzt." },
+    { "id": "u1", "typ": "umformung", "satz": "I'm sorry I didn't go to university.", "schluessel": "WISH", "anfang": "I", "ende": "to university.", "loesungen": ["wish I had gone", "wish that I had gone", "wish I'd gone"], "erklaerung": "Bedauern Vergangenheit: I wish + Past Perfect." },
+    { "id": "u2", "typ": "umformung", "satz": "You won't pass the exam if you don't study.", "schluessel": "UNLESS", "anfang": "You won't pass the exam", "ende": "", "loesungen": ["unless you study"], "erklaerung": "if … not = unless (ohne zusätzliches not)." },
+    { "id": "u3", "typ": "umformung", "satz": "I didn't know you were ill, so I didn't visit you.", "schluessel": "HAD", "anfang": "If I", "ende": "you were ill, I would have visited you.", "loesungen": ["had known"], "erklaerung": "Typ 3: If I had known …, I would have visited you." },
+    { "id": "u4", "typ": "umformung", "satz": "It's a pity I can't speak French.", "schluessel": "ONLY", "anfang": "If", "ende": "French.", "loesungen": ["only I could speak", "only I spoke", "only I were able to speak"], "erklaerung": "Wunsch Gegenwart: If only + Past (could speak)." },
+    { "id": "f1", "typ": "fehler", "satz": "If I would have more money, I would travel more.", "fehler": "would have", "korrektur": ["had"], "erklaerung": "Kein would im if-Satz: If I had more money …" },
+    { "id": "f2", "typ": "fehler", "satz": "I wish I can speak Spanish.", "fehler": "can", "korrektur": ["could"], "erklaerung": "I wish + Past: I wish I could speak …" },
+    { "id": "f3", "typ": "fehler", "satz": "If you will need help, call me.", "fehler": "will need", "korrektur": ["need"], "erklaerung": "Typ 1: kein will im if-Satz → If you need help …" },
+    { "id": "w1", "typ": "wortbildung", "satz": "The ___ of the decision were felt for years.", "stamm": "CONSEQUENT", "loesungen": ["consequences"], "erklaerung": "Nomen Plural: consequences (Folgen)." },
+    { "id": "l1", "typ": "lesen", "titel": "Regrets", "text": "Looking back, Mark says he has only one real regret. When he was twenty-two, he was offered a place on a research ship heading to Antarctica, but he turned it down because he didn't want to leave his girlfriend. \"If I had gone, I would probably be a marine biologist now,\" he says. \"Then again, if I hadn't stayed, I wouldn't have married her – and I wouldn't change that for anything.\"", "fragen": [
+      { "frage": "Warum hat Mark das Angebot abgelehnt?", "optionen": ["Er wollte seine Freundin nicht verlassen.", "Er hatte Angst vor der Kälte.", "Er hatte schon einen anderen Job."], "richtig": 0, "erklaerung": "„he didn't want to leave his girlfriend“." },
+      { "frage": "Wie sieht Mark seine Entscheidung heute?", "optionen": ["Gemischt – er würde seine Ehe nicht eintauschen.", "Er bereut sie zutiefst.", "Er ist Meeresbiologe geworden."], "richtig": 0, "erklaerung": "„I wouldn't change that for anything“ – er sieht auch das Gute." }
+    ] }
+  ]
+}

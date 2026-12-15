@@ -12,6 +12,15 @@ Für alles, was Code braucht (Kalender, Push, neuer Quiztyp, neue Seite …). Er
 - PWA über `vite-plugin-pwa` (`vite.config.ts`). Für Web-Push muss später auf `injectManifest` mit eigenem
   Service Worker umgestellt werden.
 
+## Lernpfad: neue Übungsart
+
+Die Pfad-Engine (`src/lib/pfad/engine.ts`) wählt pro Kurs ein Profil: `chinesisch` → `generator.ts`,
+`sprache` → `generator-sprache.ts`. Neue Übungsart:
+1. Inhaltsformat (falls nötig) in `typen.ts` (`SAufgabe`) + `scripts/validate-content.mjs` + `CONTENT.md`.
+2. Anzeigetyp in `typen.ts` (`Aufgabe`), Erzeugung im passenden Generator (bei `sprache`: `aufgabenAusRoh`, Name in
+   `UEBUNGSARTEN`), Darstellung in `components/pfad/Uebungen.tsx` (Prüffunktion über `setPruefer`).
+3. Texteingaben mit `vergleicheFremd` aus `lib/pfad/text.ts` prüfen (Kurzformen, Tippfehler, mehrere Lösungen).
+
 ## Neue Lernansicht / Übungsart → Lernkalender anschließen
 
 Jede Seite, auf der gelernt wird, ruft `useLernzeit()` aus `src/lib/aktivitaet.ts` auf. Sonst taucht die Zeit

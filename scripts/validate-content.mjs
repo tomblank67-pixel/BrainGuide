@@ -10,7 +10,7 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const fehler = []
 const warnungen = []
 const benutzt = new Set()
-let stats = { lernfelder: 0, kurse: 0, lektionen: 0, karten: 0, fragen: 0, einheiten: 0, woerter: 0, saetze: 0 }
+let stats = { lernfelder: 0, kurse: 0, lektionen: 0, karten: 0, fragen: 0, einheiten: 0, woerter: 0, saetze: 0, aufgaben: 0 }
 
 const rel = (p) => relative(ROOT, p) || '.'
 const err = (datei, msg) => fehler.push(`${rel(datei)}: ${msg}`)
@@ -127,6 +127,91 @@ function pruefeEinheit(datei, id) {
   })
 }
 
+// Einheit eines allgemeinen Sprachkurses (pfad.profil "sprache", z. B. Englisch), Format: CONTENT.md
+const AUSWAHL_TYPEN = ['kollokation', 'grammatik', 'register', 'idiom', 'synonym']
+const AUFGABEN_TYPEN = [...AUSWAHL_TYPEN, 'umformung', 'wortbildung', 'fehler', 'lesen', 'hoerverstehen']
+const UEBUNGSARTEN = ['vokabel', 'auswahl', 'paare', 'satzbau', 'luecke', 'eingabe', 'hoeren', 'diktat', 'sprechen', ...AUFGABEN_TYPEN]
+const textListe = (v) => Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === 'string' && x.trim())
+const ohneRand = (w) => w.replace(/^[„“"'(«]+|[.,!?;:"“”)»]+$/g, '')
+
+function pruefeAuswahl(datei, wo, q) {
+  if (!textListe(q?.optionen) || q.optionen.length < 2) return err(datei, `${wo}: "optionen" braucht mindestens 2 Texte`)
+  if (!Number.isInteger(q.richtig) || q.richtig < 0 || q.richtig >= q.optionen.length) err(datei, `${wo}: "richtig" muss der Index (ab 0) einer Option sein`)
+  if (new Set(q.optionen.map((o) => o.trim().toLowerCase())).size !== q.optionen.length) err(datei, `${wo}: Optionen doppelt`)
+  if (typeof q.erklaerung !== 'string' || !q.erklaerung.trim()) err(datei, `${wo}: "erklaerung" (auf Deutsch) fehlt`)
+}
+
+function pruefeSprachEinheit(datei, id, niveaus) {
+  const e = lese(datei)
+  if (!e) return
+  stats.einheiten++
+  if (e.id !== id) err(datei, `"id" (${e.id}) passt nicht zum Eintrag in kurs.json (${id})`)
+  for (const f of ['titel', 'beschreibung', 'emoji']) text(datei, e, f)
+  text(datei, e, 'tipps', false)
+  if (!Number.isInteger(e.stufe) || e.stufe < 1 || e.stufe > 9) err(datei, `"stufe" muss eine ganze Zahl von 1 bis 9 sein`)
+  if (niveaus && !niveaus.includes(e.niveau)) err(datei, `"niveau" muss eines von ${niveaus.join(', ')} sein`)
+  const woerter = liste(datei, e, 'woerter')
+  const saetze = liste(datei, e, 'saetze')
+  const aufgaben = e.aufgaben === undefined ? [] : liste(datei, e, 'aufgaben')
+  if (woerter.length < 4) err(datei, 'eine Einheit braucht mindestens 4 Wörter')
+  ids(datei, [...woerter, ...saetze, ...aufgaben], 'Eintrag (Wort/Satz/Aufgabe)')
+  woerter.forEach((w, i) => {
+    stats.woerter++
+    const wo = `Wort ${w?.id ?? '#' + (i + 1)}`
+    for (const f of ['fremd', 'de']) if (typeof w?.[f] !== 'string' || !w[f].trim()) err(datei, `${wo}: "${f}" fehlt`)
+    for (const f of ['alt', 'varianten']) if (w?.[f] !== undefined && !textListe(w[f])) err(datei, `${wo}: "${f}" muss eine Liste von Texten sein`)
+    for (const f of ['hinweis', 'beispiel']) if (w?.[f] !== undefined && typeof w[f] !== 'string') err(datei, `${wo}: "${f}" muss Text sein`)
+  })
+  saetze.forEach((s, i) => {
+    stats.saetze++
+    const wo = `Satz ${s?.id ?? '#' + (i + 1)}`
+    for (const f of ['fremd', 'de']) if (typeof s?.[f] !== 'string' || !s[f].trim()) return err(datei, `${wo}: "${f}" fehlt`)
+    if (s.fremd.trim().split(/\s+/).length < 3) err(datei, `${wo}: ein Satz braucht mindestens 3 Wörter`)
+    for (const f of ['alt', 'varianten']) if (s[f] !== undefined && !textListe(s[f])) err(datei, `${wo}: "${f}" muss eine Liste von Texten sein`)
+    if (s.luecke !== undefined) {
+      if (typeof s.luecke !== 'string' || !s.fremd.includes(s.luecke)) err(datei, `${wo}: "luecke" muss genau so in "fremd" vorkommen`)
+      if (!textListe(s.falsch)) err(datei, `${wo}: zu "luecke" gehört "falsch" (Liste falscher Optionen)`)
+      else if (s.falsch.includes(s.luecke)) err(datei, `${wo}: die richtige Lösung steht auch in "falsch"`)
+    }
+  })
+  aufgaben.forEach((a, i) => {
+    stats.aufgaben++
+    const wo = `Aufgabe ${a?.id ?? '#' + (i + 1)} (${a?.typ})`
+    if (!AUFGABEN_TYPEN.includes(a?.typ)) return err(datei, `${wo}: "typ" muss eines von ${AUFGABEN_TYPEN.join(', ')} sein`)
+    const erkl = () => typeof a.erklaerung !== 'string' || !a.erklaerung.trim() ? err(datei, `${wo}: "erklaerung" (auf Deutsch) fehlt`) : undefined
+    if (AUSWAHL_TYPEN.includes(a.typ)) {
+      if (!a.frage && !a.satz) err(datei, `${wo}: braucht "frage" oder "satz"`)
+      pruefeAuswahl(datei, wo, a)
+    } else if (a.typ === 'umformung') {
+      for (const f of ['satz', 'schluessel']) text(datei, a, f)
+      if (!textListe(a.loesungen)) err(datei, `${wo}: "loesungen" braucht mindestens eine Lösung`)
+      else if (a.schluessel && a.loesungen.some((l) => !l.toLowerCase().includes(a.schluessel.toLowerCase())))
+        err(datei, `${wo}: jede Lösung muss das Schlüsselwort "${a.schluessel}" enthalten`)
+      erkl()
+    } else if (a.typ === 'wortbildung') {
+      for (const f of ['satz', 'stamm']) text(datei, a, f)
+      if (!a.satz?.includes('___')) err(datei, `${wo}: "satz" braucht eine Lücke ___`)
+      if (!textListe(a.loesungen)) err(datei, `${wo}: "loesungen" braucht mindestens eine Lösung`)
+      erkl()
+    } else if (a.typ === 'fehler') {
+      for (const f of ['satz', 'fehler']) text(datei, a, f)
+      if (!textListe(a.korrektur)) err(datei, `${wo}: "korrektur" braucht mindestens eine Lösung`)
+      const teile = (a.satz ?? '').trim().split(/\s+/).map(ohneRand)
+      const f = (a.fehler ?? '').trim().split(/\s+/).map(ohneRand)
+      if (!teile.some((_, i) => f.every((t, j) => teile[i + j] === t))) err(datei, `${wo}: "fehler" muss als ganze Wörter in "satz" vorkommen`)
+      erkl()
+    } else {
+      text(datei, a, 'text')
+      const fragen = liste(datei, a, 'fragen')
+      if (!fragen.length) err(datei, `${wo}: braucht mindestens eine Frage`)
+      fragen.forEach((q, j) => {
+        if (typeof q?.frage !== 'string' || !q.frage.trim()) err(datei, `${wo} Frage ${j + 1}: "frage" fehlt`)
+        pruefeAuswahl(datei, `${wo} Frage ${j + 1}`, q)
+      })
+    }
+  })
+}
+
 function pruefeKurs(ordner, info) {
   const datei = join(ordner, 'kurs.json')
   const k = lese(datei)
@@ -138,11 +223,35 @@ function pruefeKurs(ordner, info) {
     err(datei, `"sprache" muss ein Sprachcode wie "zh-CN" oder "es-ES" sein`)
   if (k.pfad !== undefined) {
     const einheiten = liste(datei, k.pfad, 'einheiten')
+    const profil = k.pfad.profil ?? 'chinesisch'
+    if (!['chinesisch', 'sprache'].includes(profil)) err(datei, `pfad.profil muss "chinesisch" oder "sprache" sein`)
+    let niveaus = null
+    if (k.pfad.niveaus !== undefined) {
+      niveaus = liste(datei, k.pfad, 'niveaus').map((n) => n?.id)
+      k.pfad.niveaus.forEach((n, i) => (typeof n?.id !== 'string' || typeof n?.titel !== 'string') && err(datei, `pfad.niveaus #${i + 1}: braucht "id" und "titel"`))
+      if (profil !== 'sprache') err(datei, 'pfad.niveaus gibt es nur mit pfad.profil "sprache"')
+    }
+    if (k.pfad.stimmen !== undefined && (!textListe(k.pfad.stimmen) || k.pfad.stimmen.some((x) => !/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(x))))
+      err(datei, 'pfad.stimmen muss eine Liste von Sprachcodes sein, z. B. ["en-GB", "en-US"]')
+    if (k.pfad.uebungen !== undefined && (!textListe(k.pfad.uebungen) || k.pfad.uebungen.some((x) => !UEBUNGSARTEN.includes(x))))
+      err(datei, `pfad.uebungen: erlaubt sind ${UEBUNGSARTEN.join(', ')}`)
     const gesehen = new Set()
+    let letztesNiveau = -1
     for (const id of einheiten) {
       if (typeof id !== 'string' || !ID.test(id)) err(datei, `pfad.einheiten: ungültige ID ${JSON.stringify(id)}`)
       else if (gesehen.has(id)) err(datei, `pfad.einheiten: "${id}" ist doppelt`)
-      else gesehen.add(id), pruefeEinheit(join(ordner, 'einheiten', `${id}.json`), id)
+      else {
+        gesehen.add(id)
+        const pfadDatei = join(ordner, 'einheiten', `${id}.json`)
+        if (profil === 'sprache') {
+          pruefeSprachEinheit(pfadDatei, id, niveaus)
+          if (niveaus && existsSync(pfadDatei)) {
+            const n = niveaus.indexOf(JSON.parse(readFileSync(pfadDatei, 'utf8')).niveau)
+            if (n < letztesNiveau) err(datei, `pfad.einheiten: "${id}" steht hinter einer Einheit mit höherem Niveau – nach Niveau sortieren`)
+            letztesNiveau = Math.max(letztesNiveau, n)
+          }
+        } else pruefeEinheit(pfadDatei, id)
+      }
     }
   }
   const lektionen = liste(datei, k, 'lektionen')
@@ -199,5 +308,5 @@ if (fehler.length) {
 }
 console.log(
   `✅ Inhalte ok: ${stats.lernfelder} Lernfelder, ${stats.kurse} Kurse, ${stats.lektionen} Lektionen, ${stats.karten} Karten, ${stats.fragen} Quizfragen` +
-    (stats.einheiten ? `, ${stats.einheiten} Pfad-Einheiten (${stats.woerter} Wörter, ${stats.saetze} Sätze)` : ''),
+    (stats.einheiten ? `, ${stats.einheiten} Pfad-Einheiten (${stats.woerter} Wörter, ${stats.saetze} Sätze, ${stats.aufgaben} Aufgaben)` : ''),
 )

@@ -4,14 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { usePfadDaten } from '../lib/pfad/daten'
 import { usePfadStand, heute, type PfadStand } from '../lib/pfad/fortschritt'
-import { alleKnoten, baueSitzung, bauePfad } from '../lib/pfad/generator'
+import { alleKnoten } from '../lib/pfad/generator'
+import { erzeugeEngine, stimmeVon, type Engine, type Sitzung } from '../lib/pfad/engine'
 import type { Aufgabe } from '../lib/pfad/typen'
 import { kannVorlesen } from '../lib/speech'
 import { AufgabeAnzeige, type Ergebnis, type Pruefer } from '../components/pfad/Uebungen'
 import type { Hilfe } from '../components/pfad/Hanzi'
 import { useLernzeit } from '../lib/aktivitaet'
-
-const LOB = ['Super!', 'Richtig!', 'Klasse!', 'Stark!', 'Genau so!', 'Perfekt!', '太好了!', '很好!']
+import { Einstufung } from '../components/pfad/Einstufung'
 
 export function hilfeFuer(stand: PfadStand, stufe: number): Hilfe {
   if (stand.pinyin === 'immer') return 'zeigen'
@@ -28,13 +28,26 @@ export function PfadSitzung() {
   const { stand, speichern, geladen } = usePfadStand(`${feld}/${kursId}`)
   const zurueck = `/lernfeld/${feld}/${kursId}`
 
+  const engine = useMemo(() => (daten ? erzeugeEngine(daten.kurs, daten.einheiten) : null), [daten])
   const sitzung = useMemo(() => {
-    if (!daten || !geladen) return null
-    const pfad = bauePfad(daten.einheiten, stand.endlos + 1)
-    return baueSitzung(knotenId, pfad, daten.einheiten, stand, { audio: kannVorlesen })
+    if (!engine || !geladen || knotenId === 'einstufung') return null
+    return engine.baueSitzung(knotenId, stand, { audio: kannVorlesen })
     // Nur einmal pro Runde erzeugen, nicht bei jeder Fortschrittsänderung.
-  }, [daten, geladen, knotenId]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [engine, geladen, knotenId]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (fehler) return <div className="sitzung"><p className="error">Kurs konnte nicht geladen werden.</p></div>
+  if (knotenId === 'einstufung' && engine?.niveaus && geladen)
+    return (
+      <Einstufung
+        engine={engine}
+        einheiten={daten!.einheiten}
+        feld={feld}
+        kursId={kursId}
+        stand={stand}
+        speichern={speichern}
+        beenden={() => navigate(zurueck, { replace: true, state: { von: knotenId } })}
+      />
+    )
   if (fehler) return <div className="sitzung"><p className="error">Kurs konnte nicht geladen werden.</p></div>
   if (!sitzung) return <div className="sitzung"><p className="muted center">Lädt…</p></div>
   if (!sitzung.aufgaben.length)
@@ -49,13 +62,14 @@ export function PfadSitzung() {
       key={knotenId}
       knotenId={knotenId}
       sitzung={sitzung}
-      sprache={daten!.kurs.sprache ?? 'zh-CN'}
+      engine={engine!}
+      sprache={stimmeVon(engine!, stand)}
       feld={feld}
       kursId={kursId}
       stand={stand}
       speichern={speichern}
       beenden={() => navigate(zurueck, { replace: true, state: { von: knotenId } })}
-      alleIds={daten ? alleKnoten(bauePfad(daten.einheiten, stand.endlos + 1)).map((k) => ({ id: k.id, einheit: k.einheit })) : []}
+      alleIds={alleKnoten(engine!.bauePfad(stand.endlos + 1)).map((k) => ({ id: k.id, einheit: k.einheit }))}
     />
   )
 }
@@ -63,6 +77,7 @@ export function PfadSitzung() {
 function Runde({
   knotenId,
   sitzung,
+  engine,
   sprache,
   stand,
   speichern,
@@ -74,7 +89,8 @@ function Runde({
   feld: string
   kursId: string
   knotenId: string
-  sitzung: NonNullable<ReturnType<typeof baueSitzung>>
+  sitzung: Sitzung
+  engine: Engine
   sprache: string
   stand: PfadStand
   speichern: ReturnType<typeof usePfadStand>['speichern']
@@ -96,7 +112,8 @@ function Runde({
   const [frage, setFrage] = useState(false)
   const start = useRef(Date.now())
   const wortStats = useRef<Record<string, { r: number; f: number }>>({})
-  const lob = useRef(LOB[0])
+  const lob = useRef(engine.lob[0])
+  const maxFehler = sitzung.maxFehler ?? 2
   const { aufgabe: lernAufgabe } = useLernzeit(
     ende
       ? null
@@ -110,7 +127,12 @@ function Runde({
         },
   )
 
-  const setPruefer = useCallback((p: Pruefer | null) => setPrueferState(() => p), [])
+  // Ref zusätzlich zum State: Enter direkt nach einer Auswahl soll schon die neue Prüffunktion treffen.
+  const prueferRef = useRef<Pruefer | null>(null)
+  const setPruefer = useCallback((p: Pruefer | null) => {
+    prueferRef.current = p
+    setPrueferState(() => p)
+  }, [])
   const eintrag = schlange[pos]
   const gesamt = sitzung.aufgaben.length
   const erledigtAnteil = Math.min(1, (pos + (ergebnis ? 1 : 0)) / schlange.length)
@@ -119,8 +141,9 @@ function Runde({
   const auswerten = useCallback(
     (e: Ergebnis) => {
       if (ergebnis || !eintrag) return
-      lob.current = LOB[Math.floor(Math.random() * LOB.length)]
+      lob.current = engine.lob[Math.floor(Math.random() * engine.lob.length)]
       setErgebnis(e)
+      prueferRef.current = null
       setPrueferState(null)
       const ok = e.status !== 'falsch'
       if (e.status !== 'neutral') lernAufgabe(ok)
@@ -148,19 +171,20 @@ function Runde({
   )
 
   const pruefen = useCallback(() => {
+    const pruefer = prueferRef.current
     if (!pruefer || ergebnis) return
-    if (eintrag?.a.typ === 'neu') {
+    if (eintrag?.a.typ === 'neu' || eintrag?.a.typ === 'vokabel') {
       // Neue Wörter: kein Feedback nötig, direkt weiter.
       if (pos + 1 >= schlange.length) abschliessenRef.current()
       else setPos((p) => p + 1)
       return
     }
     auswerten(pruefer())
-  }, [pruefer, ergebnis, auswerten, eintrag, pos, schlange.length])
+  }, [ergebnis, auswerten, eintrag, pos, schlange.length])
 
   const abschliessen = useCallback(() => {
     const sekunden = Math.round((Date.now() - start.current) / 1000)
-    const bestanden = !sprung || fehler <= 2
+    const bestanden = !sprung || fehler <= maxFehler
     const xp = bestanden ? (test ? 20 : 10) + (fehler === 0 ? 5 : 0) + Math.min(5, Math.floor(besteSerie / 5)) : 2
     speichern((s) => {
       const jetzt = new Date().toISOString()
@@ -170,12 +194,18 @@ function Runde({
         woerter[k] = { r: alt.r + v.r, f: alt.f + v.f, z: jetzt }
       }
       const erledigt = { ...s.erledigt }
+      let einstufung = s.einstufung
       const quote = Math.round((richtig / Math.max(1, richtig + fehler)) * 100)
       if (sprung) {
         if (bestanden) {
           const ziel = knotenId.slice(7)
           const bis = alleIds.findIndex((k) => k.einheit === ziel)
           for (const k of alleIds.slice(0, bis)) erledigt[k.id] ??= { mal: 1, best: quote, zuletzt: jetzt, uebersprungen: true }
+          // Kurse mit Niveaus: geschaffter Niveausprung hebt das Startniveau (steuert die Meisterrunden)
+          const niveaus = engine.niveaus?.map((n) => n.id) ?? []
+          const neu = sitzung.einheit.niveau
+          if (neu && niveaus.indexOf(neu) > niveaus.indexOf(s.einstufung?.niveau ?? ''))
+            einstufung = { ...s.einstufung, niveau: neu, datum: jetzt }
         }
       } else {
         const alt = erledigt[knotenId]
@@ -186,11 +216,11 @@ function Runde({
       const m = /^endlos-(\d+)\.test/.exec(knotenId)
       if (m) endlos = Math.max(endlos, Number(m[1]) + 1)
       const tag = heute()
-      return { ...s, xp: s.xp + xp, tage: { ...s.tage, [tag]: (s.tage[tag] ?? 0) + xp }, woerter, erledigt, endlos }
+      return { ...s, xp: s.xp + xp, tage: { ...s.tage, [tag]: (s.tage[tag] ?? 0) + xp }, woerter, erledigt, endlos, einstufung }
     })
     void sekunden
     setEnde({ xp, bestanden })
-  }, [speichern, knotenId, sprung, test, fehler, richtig, besteSerie, alleIds])
+  }, [speichern, knotenId, sprung, test, fehler, richtig, besteSerie, alleIds, maxFehler, engine, sitzung])
 
   const abschliessenRef = useRef(abschliessen)
   abschliessenRef.current = abschliessen
@@ -234,9 +264,11 @@ function Runde({
           </h1>
           <p className="muted">
             {!ende.bestanden
-              ? `Für den Sprung sind höchstens 2 Fehler erlaubt (du hattest ${fehler}). Lerne die Einheiten Schritt für Schritt – das lohnt sich!`
+              ? `Für den Sprung sind höchstens ${maxFehler} Fehler erlaubt (du hattest ${fehler}). Lerne die Einheiten Schritt für Schritt – das lohnt sich!`
               : sprung
-                ? 'Die vorherigen Einheiten sind freigeschaltet.'
+                ? engine.niveaus
+                  ? 'Die Einheiten davor sind als übersprungen markiert – du kannst sie trotzdem jederzeit öffnen.'
+                  : 'Die vorherigen Einheiten sind freigeschaltet.'
                 : 'Weiter so – jede Runde macht dich sicherer.'}
           </p>
           <div className="zf-werte">
@@ -249,7 +281,9 @@ function Runde({
             <div className="card zf-fehler">
               <strong>Das üben wir bald nochmal</strong>
               <span className="muted small">
-                {falscheWoerter.length} {falscheWoerter.length === 1 ? 'Wort kommt' : 'Wörter kommen'} im Knoten „Schwache Wörter üben“ wieder.
+                {engine.profil === 'sprache'
+                  ? `${falscheWoerter.length} ${falscheWoerter.length === 1 ? 'Eintrag kommt' : 'Einträge kommen'} bei „Schwache Stellen“ und in den Meisterrunden wieder.`
+                  : `${falscheWoerter.length} ${falscheWoerter.length === 1 ? 'Wort kommt' : 'Wörter kommen'} im Knoten „Schwache Wörter üben“ wieder.`}
               </span>
             </div>
           )}
@@ -284,7 +318,7 @@ function Runde({
         {eintrag && (
           <AufgabeAnzeige
             a={eintrag.a}
-            hilfe={eintrag.a.typ === 'neu' ? 'zeigen' : hilfe}
+            hilfe={eintrag.a.typ === 'neu' ? 'zeigen' : engine.profil === 'sprache' ? 'aus' : hilfe}
             sprache={sprache}
             fertig={!!ergebnis}
             setPruefer={setPruefer}
@@ -303,13 +337,13 @@ function Runde({
                   : ergebnis.status === 'fast'
                     ? '≈ Fast richtig'
                     : ergebnis.status === 'neutral'
-                      ? eintrag.a.typ === 'neu' ? '👍 Gemerkt?' : '👍 Gut gemacht'
+                      ? eintrag.a.typ === 'neu' || eintrag.a.typ === 'vokabel' ? '👍 Gemerkt?' : '👍 Gut gemacht'
                       : '✗ Nicht ganz'}
               </strong>
               {ergebnis.hinweis && <span>{ergebnis.hinweis}</span>}
               {ergebnis.status !== 'richtig' && ergebnis.loesung && (
                 <span>
-                  Richtig: <b lang="zh-CN">{ergebnis.loesung}</b>
+                  Richtig: <b lang={sprache}>{ergebnis.loesung}</b>
                 </span>
               )}
               {ergebnis.status !== 'richtig' && eintrag.a.erklaerung && <span className="erklaerung">💡 {eintrag.a.erklaerung}</span>}
@@ -327,7 +361,7 @@ function Runde({
           ) : (
             !selbstAbschliessend && eintrag?.a.typ !== 'sprechen' && (
               <button className="btn primary gross" disabled={!pruefbar} onClick={pruefen}>
-                {eintrag?.a.typ === 'neu' ? 'Weiter' : 'Prüfen'}
+                {eintrag?.a.typ === 'neu' || eintrag?.a.typ === 'vokabel' ? 'Weiter' : 'Prüfen'}
               </button>
             )
           )}
@@ -337,7 +371,7 @@ function Runde({
       {frage && (
         <div className="dialog-hintergrund" role="dialog" aria-modal="true" onClick={() => setFrage(false)}>
           <div className="card dialog" onClick={(e) => e.stopPropagation()}>
-            <span className="emoji">🐼</span>
+            <span className="emoji">{engine.maskottchen}</span>
             <strong>Wirklich aufhören?</strong>
             <span className="muted small">Der Fortschritt dieser Runde geht verloren. Noch {Math.max(0, schlange.length - pos)} von {gesamt} Aufgaben.</span>
             <button className="btn primary" onClick={() => setFrage(false)} autoFocus>Weiterlernen</button>
