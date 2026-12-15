@@ -1,0 +1,11 @@
+{
+  "lernfelder": [
+    {
+      "id": "sprachen",
+      "titel": "Sprachen",
+      "beschreibung": "Vokabeln, Grammatik und Hörverständnis – Schritt für Schritt.",
+      "emoji": "🌍",
+      "farbe": "#E63946"
+    }
+  ]
+}
